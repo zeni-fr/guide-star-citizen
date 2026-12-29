@@ -1,0 +1,253 @@
+---
+title: "Composants & Fitting"
+description: "Optimise ton vaisseau en Alpha 5.0 LIVE : pourquoi les Military/Stealth Grade A sont hors boutique, meilleurs Quantum Drives, boucliers et armement hybride."
+section: "04-vaisseaux"
+theme: "cyan"
+order: 2
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/img-components.webp"
+bannerAlt: "Composants internes de vaisseau dans Star Citizen"
+tldr:
+  goal: "Équiper ton vaisseau sans gaspiller tes aUEC dans des composants dépassés en Alpha 5.0."
+  keyAction: "Monte un Quantum Drive Civil/Compétition/Industriel, combine Lasers + Balistique/Distorsion, et simule ton build sur Erkul."
+  avoid: "Jouer en tout-balistique (bloqué par les boucliers 5.0) ou chercher du Military/Stealth Grade A en boutique (uniquement loot/craft)."
+externalTools:
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "INDISPENSABLE"
+    desc: "Simuler ton fitting complet, vérifier les vélocités d'armes et localiser les boutiques."
+    accent: "cyan"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "DONNÉES 5.0"
+    desc: "Comparer les courbes de boucliers, composants et armement issus des fichiers du jeu."
+    accent: "emerald"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX LIVE"
+    desc: "Vérifier les prix et disponibilités par station en temps réel."
+    accent: "amber"
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "BOUTIQUES"
+    desc: "Trouver la station la plus proche qui vend tes armes, missiles ou composants."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="GRADE A HORS-BOUTIQUE" />
+  <HudBadge type="profit" label="MÉTA HYBRIDE" />
+</div>
+
+Inutile de retenir les chiffres de 200 composants : **Erkul** et **SPViewer** le font mieux que n'importe quel tableau. Ce qu'il te faut ici, ce sont les **4 grandes règles du fitting Alpha 5.0** pour ne jamais te tromper de build.
+
+---
+
+## 1. Quel poste veux-tu optimiser sur ton vaisseau ?
+
+Clique sur le système que tu veux améliorer :
+
+<ProfileSwitcher
+  id="fitting-focus-selector"
+  label="Choisis le système à optimiser"
+  options={[
+    {
+      id: "qd",
+      eyebrow: "TRANSIT // VITESSE & PORTÉE",
+      label: "Quantum Drives",
+      hint: "Oublie les Military, passe au Civil/Compétition.",
+      accent: "emerald",
+    },
+    {
+      id: "weapons",
+      eyebrow: "COMBAT // MÉTA 5.0",
+      label: "Armes & Missiles",
+      hint: "Fin du tout-balistique : place à l'hybride.",
+      accent: "red",
+    },
+    {
+      id: "shields",
+      eyebrow: "SURVIE // GRADE A",
+      label: "Boucliers & Loot Grade A",
+      hint: "Refonte des 61 boucliers et où looter le Grade A.",
+      accent: "cyan",
+    },
+  ]}
+>
+  {/* PANNEAU QUANTUM DRIVES */}
+  <div data-switcher-panel="qd">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="S1 (Chasseurs &amp; Starters)"
+        subtitle="FOXFIRE · ATLAS · LIGHTFIRE · SPECTRE"
+        image="/images/img-arrow.webp"
+        imageAlt="Chasseur léger S1 prêt au saut Quantum"
+        verdict="PORTÉE &amp; VITESSE"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>FoxFire</strong> : vitesse S1 de pointe avec bonne portée (~102 Gm).</li>
+          <li><strong>Atlas</strong> (Civilian, ~18k aUEC) : valeur sûre polyvalente à cooldown court.</li>
+          <li><strong>LightFire</strong> : champion de l'autonomie (~122 Gm) ; évite <em>Beacon/VK-00</em> qui vident ton réservoir trop vite.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="S2 &amp; S3 (Moyens &amp; Gros Porteurs)"
+        subtitle="HEMERA · SUNFIRE · HURACAN · AGNI · EREBOS"
+        image="/images/img-zeus.webp"
+        imageAlt="RSI Zeus Mk II vaisseau moyen équipé d'un QD S2"
+        verdict="OUBLIE LE XL-1"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>En S2</strong> : <strong>Hemera</strong> (~38k aUEC) est le meilleur daily ; <strong>SunFire</strong> est le plus rapide ; <strong>Huracan</strong> est ultra-économique. Le <em>XL-1</em> militaire est surclassé en portée/vitesse.</li>
+          <li><strong>En S3</strong> : <strong>Agni</strong> (compromis parfait) ou <strong>Erebos</strong> (vitesse pure sur C2 / Carrack).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ARMES & MISSILES */}
+  <div data-switcher-panel="weapons" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Énergie : indispensable en ouverture"
+        subtitle="CF-SERIES (PVP) · M-SERIES (PVE / ATMO)"
+        image="/images/banner-combat.jpg"
+        imageAlt="Échange de tirs laser en combat spatial"
+        verdict="OBLIGATOIRE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Fin du tout-balistique</strong> : en 5.0, les boucliers absorbent jusqu'à 80 % du physique — seul le laser les vide vite.</li>
+          <li><strong>CF-337 Panther</strong> (~1 480 m/s) pour le 1v1 spatial ; <strong>Behring M-Series</strong> (~1 150 m/s) pour le PvE et les cibles lourdes.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Hybride Balistique / Distorsion + Missiles"
+        subtitle="DEADBOLT S4+ · REVENANT · MISSILES +145 %"
+        image="/images/img-ares-inferno.webp"
+        imageAlt="Crusader Ares Inferno armé d'une gatling balistique et de missiles"
+        verdict="MÉTA FINITION"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Finition boucliers tombés</strong> : couple tes lasers à des <strong>Deadbolt S4+ / Revenant</strong> (perce jusqu'aux composants internes) ou à de la <strong>Distorsion</strong> (éteint le vaisseau cible).</li>
+          <li><strong>Missiles boostés</strong> : <strong>+145 % de dégâts</strong> et PV doublés en 5.0 — ne néglige plus tes racks !</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU BOUCLIERS & GRADE A */}
+  <div data-switcher-panel="shields" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Refonte des 61 Boucliers"
+        subtitle="DÉLAI REGEN ×1,4–1,5 · PIPS = VITESSE REGEN"
+        image="/images/img-hornet-mk2.webp"
+        imageAlt="Anvil Hornet Mk II protégé par ses boucliers en Alpha 5.0"
+        verdict="ALPHA 5.0"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Pips boucliers</strong> : mettre <code>3/3</code> pips n'augmente pas tes HP max, mais fait passer ta régénération de <strong>70 % à 100 %</strong>.</li>
+          <li><strong>En boutique</strong> : <em>Armada</em> (~49,5k), <em>Aspis</em> (~99k), <em>ARMOR</em> (~120k), ou <em>VaporBlock</em> (Stealth S1, ~12k).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Où trouver le Military &amp; Stealth Grade A ?"
+        subtitle="ABSENT DES BOUTIQUES CLASSIQUES"
+        image="/images/img-contested-zone.webp"
+        imageAlt="Contested Zone de Pyro pour le loot de composants Grade A"
+        verdict="LOOT &amp; CRAFT"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Loot PvPvE</strong> : Contested Zones &amp; Executive Hangars (Pyro), sites Hathor OLP/PAF et Distribution Centres (Stanton), ou troc <em>Wikelo</em>.</li>
+          <li><strong>Crafting par Blueprints</strong> : ex. <em>XL-1</em> (21 min, drop mission hauling) ou <em>Main Powerplant S4</em> (43 min).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Les 5 classes de composants en un coup d'œil
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="BOUTIQUES aUEC"
+    title="Civilian, Industrial &amp; Competition"
+    subtitle="PLATINUM BAY · DUMPER'S DEPOT"
+    image="/images/img-hangar.webp"
+    imageAlt="Hangar de station pour monter ses composants standards"
+    verdict="ACCESSIBLE"
+    verdictTone="cyan"
+  >
+    <ul>
+      <li><strong>Civilian</strong> : équilibré et fiable au quotidien (ex. <em>Atlas</em>, <em>Hemera</em>).</li>
+      <li><strong>Industrial</strong> : robuste et économe en carburant (ex. <em>Huracan</em>), mais signature élevée.</li>
+      <li><strong>Competition</strong> : performances de pointe (ex. <em>SunFire</em>), mais fragile sous le feu.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="ENDGAME / LOOT"
+    title="Military &amp; Stealth (Grade A)"
+    subtitle="CONTROLE DES SIGNATURES &amp; RÉSISTANCE"
+    image="/images/img-firebird.webp"
+    imageAlt="Vaisseau furtif équipé de composants Stealth"
+    verdict="PRESTIGE"
+    verdictTone="amber"
+  >
+    <ul>
+      <li><strong>Military</strong> : gros HP, haute résistance à la distorsion et à la surchauffe (140 °C), mais énergivore.</li>
+      <li><strong>Stealth</strong> : réduit fortement tes signatures IR/EM, mais fragile en HP. Les grades B–D restent en boutique (ex. cooler <em>HeatSink</em> C).</li>
+    </ul>
+  </VisualCard>
+</div>
+
+---
+
+## 3. Règle d'or de visée &amp; piège de l'assurance
+
+<HudAccordion title="Aligne toujours les vélocités de tes armes !" tag="PRÉCISION" tone="cyan">
+  Si tu mélanges sur le même clic des armes à <code>1 480 m/s</code> (repeaters) et des canons à <code>1 100 m/s</code>, tu obtiens deux réticules de visée séparés et tu rates la moitié de tes tirs. Vérifie les vélocités sur <strong>Erkul</strong> avant d'acheter, ou sépare-les sur deux groupes d'armes distincts.
+</HudAccordion>
+
+<HudAccordion title="Protège tes composants Grade A lootés ou craftés" tag="ASSURANCE" tone="red">
+  Réapprovisionne toujours tes missiles et vérifie ton équipement avant de valider un stockage/assurance en hangar. En cas de claim buggé, certains composants lootés peuvent être perdus si le snapshot n'est pas propre — consulte <strong>Erkul</strong> pour garder une copie de ton build.
+</HudAccordion>
+
+---
+
+## 4. Checklist avant de valider ton fitting
+
+<Checklist
+  id="checklist-vaisseaux-fitting"
+  title="Validation Fitting Alpha 5.0"
+  items={[
+    "Simuler le build sur erkul.games (énergie, refroidissement, vélocités des armes)",
+    "Installer un Quantum Drive Civil, Compétition ou Industriel (FoxFire/Atlas S1, Hemera/Huracan S2, Agni S3)",
+    "Garder des armes énergie pour tomber les boucliers 5.0, complétées par du balistique S4+ ou de la distorsion",
+    "Réapprovisionner les missiles (+145 % dégâts en 5.0) avant de décoller"
+  ]}
+/>

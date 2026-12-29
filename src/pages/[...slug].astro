@@ -1,0 +1,270 @@
+---
+import { getCollection, render } from 'astro:content';
+import MobiGlasLayout from '../layouts/MobiGlasLayout.astro';
+import TldrStrip from '../components/TldrStrip.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import { ALL_GUIDE_PAGES, getSectionById, getSectionBySlug } from '../data/navigation';
+import { getExternalToolsForSection } from '../data/externalTools';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs
+    .filter((doc) => doc.id !== 'index')
+    .map((doc) => ({
+      params: { slug: doc.id },
+      props: { doc },
+    }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+
+const sectionMeta = getSectionBySlug(doc.id) ?? getSectionById(doc.data.section);
+const sectionId = sectionMeta?.id ?? doc.data.section ?? (doc.id.includes('/') ? doc.id.split('/')[0] : undefined);
+const pageMeta = ALL_GUIDE_PAGES.find((p) => p.slug === doc.id);
+
+const bannerSrc = doc.data.banner ?? pageMeta?.banner ?? sectionMeta?.banner;
+const bannerAlt =
+  doc.data.bannerAlt ??
+  pageMeta?.bannerAlt ??
+  sectionMeta?.bannerAlt ??
+  doc.data.title;
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const externalTools =
+  doc.data.externalTools && doc.data.externalTools.length > 0
+    ? doc.data.externalTools
+    : getExternalToolsForSection(sectionId);
+const showCockpitRail = doc.id !== 'test-da' && (tocHeadings.length > 0 || externalTools.length > 0);
+const totalGuides = ALL_GUIDE_PAGES.length;
+---
+
+<MobiGlasLayout
+  title={doc.data.title}
+  description={doc.data.description}
+  theme={doc.data.theme}
+  sectionId={sectionId}
+  currentSlug={doc.id}
+>
+  {bannerSrc && (
+    <header class="relative overflow-hidden hud-panel mb-6 min-h-[260px] sm:min-h-[340px] flex items-end border border-[var(--hud-border-strong)]">
+      <img
+        src={bannerSrc}
+        alt={bannerAlt}
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-[#060A12] via-[#060A12]/55 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[#060A12]/85 via-[#060A12]/30 to-transparent"
+        aria-hidden="true"
+      />
+      <div class="relative z-10 w-full p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          {sectionMeta && (
+            <span class="inline-flex items-center gap-1.5 font-[var(--hud-font-mono)] text-[11px] uppercase tracking-[0.14em] text-[var(--hud-accent)]">
+              <SectionIcon section={sectionMeta.id} class="w-4 h-4 shrink-0" />
+              <span>SECTEUR {sectionMeta.code} // {sectionMeta.title}</span>
+            </span>
+          )}
+          {doc.data.difficulty && (
+            <span class="px-2 py-0.5 bg-[#060A12]/80 border border-[var(--hud-border)] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E2E8F0]">
+              {doc.data.difficulty}
+            </span>
+          )}
+          {doc.data.readingTime && (
+            <span class="px-2 py-0.5 bg-[#060A12]/80 border border-[var(--hud-border)] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#94A3B8]">
+              ⏱ {doc.data.readingTime}
+            </span>
+          )}
+        </div>
+        <h1 class="font-[var(--hud-font-display)] text-2xl sm:text-4xl font-bold uppercase tracking-[0.06em] text-[#F8FAFC] leading-tight border-l-4 border-[var(--hud-accent)] pl-4 m-0">
+          {doc.data.title}
+        </h1>
+        {doc.data.description && (
+          <p class="mt-2.5 max-w-3xl text-sm sm:text-base text-[#CBD5E1] leading-relaxed m-0">
+            {doc.data.description}
+          </p>
+        )}
+      </div>
+    </header>
+  )}
+
+  {doc.data.tldr && (
+    <TldrStrip
+      goal={doc.data.tldr.goal}
+      keyAction={doc.data.tldr.keyAction}
+      avoid={doc.data.tldr.avoid}
+    />
+  )}
+
+  <div class:list={[showCockpitRail && 'grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_310px] gap-8 items-start']}>
+    <article class="hud-prose min-w-0">
+      {!bannerSrc && <h1>{doc.data.title}</h1>}
+      <Content />
+    </article>
+
+    {showCockpitRail && (
+      <aside aria-label="Copilote de fiche" class="xl:sticky xl:top-20 space-y-4">
+        {/* Mini-sommaire interactif */}
+        {tocHeadings.length > 0 && (
+          <nav aria-label="Plan de la fiche" class="hud-panel-sm p-4">
+            <div class="font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent)] mb-3">
+              ◈ NAVIGATION FICHE
+            </div>
+            <ul class="space-y-1.5 m-0 p-0 list-none" data-toc-list>
+              {tocHeadings.map((h) => (
+                <li>
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc-link={h.slug}
+                    class="block px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-[#13233B]/70 border-l-2 border-transparent transition-colors no-underline"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        {/* Progression Pilote (localStorage) */}
+        <div class="hud-panel-sm p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#10B981]">
+              ◈ CARNET DE PILOTE
+            </span>
+            <span
+              data-mastered-count
+              data-total={totalGuides}
+              class="font-[var(--hud-font-mono)] text-[10px] text-[#94A3B8]"
+            >
+              0/{totalGuides}
+            </span>
+          </div>
+          <button
+            type="button"
+            data-mastered-toggle={doc.id}
+            aria-pressed="false"
+            class="w-full px-3 py-2 text-xs font-[var(--hud-font-display)] font-semibold uppercase tracking-wider border border-[var(--hud-border)] bg-[#060A12]/80 text-[#E2E8F0] hover:border-[#10B981] hover:text-[#F8FAFC] transition-colors cursor-pointer [clip-path:var(--hud-clip-sm)]"
+          >
+            ○ Marquer cette fiche maîtrisée
+          </button>
+        </div>
+
+        {/* Outils externes Star Citizen contextuels */}
+        {externalTools.length > 0 && (
+          <section aria-label="Sites et outils Star Citizen utiles" class="hud-panel-sm p-4">
+            <div class="font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F59E0B] mb-3">
+              ◈ SITES SC UTILES (LIVE)
+            </div>
+            <div class="space-y-2.5">
+              {externalTools.map((tool) => (
+                <a
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-hud-theme={tool.accent ?? 'cyan'}
+                  class="block p-3 bg-[#060A12]/80 border border-[var(--hud-border)] border-l-2 border-l-[var(--hud-accent)] hover:bg-[#13233B] hover:border-[var(--hud-border-strong)] transition-colors no-underline [clip-path:var(--hud-clip-sm)]"
+                >
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-[var(--hud-font-display)] text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                      {tool.name} ↗
+                    </span>
+                    <span class="font-[var(--hud-font-mono)] text-[9px] uppercase tracking-wider text-[var(--hud-accent)]">
+                      {tool.tag}
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-[#94A3B8] leading-snug m-0">
+                    {tool.desc}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </aside>
+    )}
+  </div>
+</MobiGlasLayout>
+
+<script>
+  function initCockpitRail() {
+    // 1. Surlignage actif du mini-sommaire au scroll
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (tocLinks.length > 0) {
+      const headings = tocLinks
+        .map((link) => document.getElementById(link.dataset.tocLink || ''))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      const setActive = (slug: string) => {
+        tocLinks.forEach((link) => {
+          const isCur = link.dataset.tocLink === slug;
+          link.classList.toggle('border-[var(--hud-accent)]', isCur);
+          link.classList.toggle('bg-[var(--hud-accent-soft)]', isCur);
+          link.classList.toggle('text-[#F8FAFC]', isCur);
+          link.classList.toggle('font-semibold', isCur);
+          link.classList.toggle('border-transparent', !isCur);
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (visible?.target.id) setActive(visible.target.id);
+        },
+        { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+      if (headings[0]?.id) setActive(headings[0].id);
+    }
+
+    // 2. Bouton "Fiche maîtrisée" sauvegardé en localStorage
+    const STORAGE_KEY = 'sc-guide-mastered-v1';
+    const btn = document.querySelector<HTMLButtonElement>('[data-mastered-toggle]');
+    const counter = document.querySelector<HTMLElement>('[data-mastered-count]');
+    if (!btn) return;
+
+    const slug = btn.dataset.masteredToggle || '';
+    const loadSet = (): Set<string> => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    };
+
+    const renderState = () => {
+      const mastered = loadSet();
+      const isDone = mastered.has(slug);
+      btn.setAttribute('aria-pressed', String(isDone));
+      btn.textContent = isDone ? '✓ Fiche maîtrisée' : '○ Marquer cette fiche maîtrisée';
+      btn.classList.toggle('bg-[#10B981]/20', isDone);
+      btn.classList.toggle('border-[#10B981]', isDone);
+      btn.classList.toggle('text-[#34D399]', isDone);
+      if (counter) {
+        counter.textContent = `${mastered.size}/${counter.dataset.total || '36'}`;
+      }
+    };
+
+    renderState();
+    btn.addEventListener('click', () => {
+      const mastered = loadSet();
+      if (mastered.has(slug)) mastered.delete(slug);
+      else mastered.add(slug);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered]));
+      } catch {}
+      renderState();
+    });
+  }
+
+  initCockpitRail();
+  document.addEventListener('astro:after-swap', initCockpitRail);
+</script>

@@ -1,0 +1,277 @@
+---
+title: "Zones Contestées & PvP"
+description: "Maîtrise les 3 Contested Zones de Pyro, récupère les 7 Compboards et ouvre l'Executive Hangar (9 vaisseaux Grade A dont M80) sans perdre ton loot."
+section: "07-endgame"
+theme: "red"
+order: 2
+status: "complete"
+difficulty: "Expert"
+readingTime: "3 min"
+banner: "/images/img-contested-zone.webp"
+bannerAlt: "Couloirs sombres d'une Contested Zone PvPvE dans le système Pyro"
+tldr:
+  goal: "Collecter les 7 Compboards dans les 3 Contested Zones de Pyro pour débloquer un vaisseau gratuit équipé Grade A Military/Stealth à l'Executive Hangar."
+  keyAction: "Démarre par Checkmate (4 imprimantes Bleues sans clé Rouge), stocke chaque Compboard en station dès l'extraction et vérifie le timer des 5 LEDs avant d'ouvrir."
+  avoid: "Entrer dans une nouvelle CZ avec des Compboards dans ton sac (pillables sous Item Recovery T0) ou ouvrir l'Executive Hangar dans les 10 dernières minutes de phase verte."
+externalTools:
+  - name: "Exec Hangar Timer"
+    url: "https://exec.xyxyll.com/"
+    tag: "TIMER 185 MIN"
+    desc: "Suivi en direct du cycle de 185 min et des 5 LEDs de l'Executive Hangar."
+    accent: "red"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "REPÈRES PYRO"
+    desc: "Cartes et repères des stations Checkmate, Orbituary, Ruin et avant-postes Supervisor."
+    accent: "amber"
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "ÉQUIPEMENT FPS"
+    desc: "Où acheter ton armure lourde, tes fusibles et ton Panacea MedGel."
+    accent: "cyan"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="danger" label="PVPVE SANS ARMISTICE" />
+  <HudBadge type="warn" label="7 COMPBOARDS" />
+  <HudBadge type="profit" label="9 VAISSEAUX GRADE A" />
+</div>
+
+Les **Contested Zones (CZ)** sont trois donjons **PvPvE sans armistice** cachés dans les stations de Pyro. En récupérant leurs **7 Compboards**, tu ouvres l'**Executive Hangar (PYAM)** pour remporter gratuitement un vaisseau équipé de composants **Grade A Military ou Stealth** introuvables en boutique.
+
+---
+
+## 1. Choisis ta zone d'opération dans Pyro
+
+Clique sur la zone que tu prépares pour voir les clés requises, les Compboards présents et le piège à éviter :
+
+<ProfileSwitcher
+  id="cz-zone-selector"
+  label="Choisis ta Contested Zone"
+  options={[
+    {
+      id: "checkmate",
+      eyebrow: "BOARDS 1, 2 & 3 // DÉPART",
+      label: "Checkmate & Supervisor",
+      hint: "Meilleur point d'entrée : 4 imprimantes Bleues sans clé Rouge.",
+      accent: "emerald",
+    },
+    {
+      id: "orbituary",
+      eyebrow: "BOARDS 4 & 7 // CLÉ ROUGE",
+      label: "Orbituary (Bloom)",
+      hint: "Clé Supervisor Rouge et fusibles obligatoires dès l'entrée.",
+      accent: "amber",
+    },
+    {
+      id: "ruin",
+      eyebrow: "BOARDS 5 & 6 // ARÈNE",
+      label: "Ruin Station (Terminus)",
+      hint: "Ghost Arena en 3 ailes + Treasure Vault (1 min / 20 min).",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU CHECKMATE */}
+  <div data-switcher-panel="checkmate">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Avant-postes Supervisor"
+        subtitle="PYAM-SUPVISR-3-4 & 3-5 · PRÉALABLE"
+        image="/images/img-fps.webp"
+        imageAlt="Assaut FPS sur un avant-poste de surface dans Pyro"
+        verdict="CLÉS ROUGES"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Objectif :</strong> imprimer les <strong>Supervisor Red Keycards (Key 3-4 / 3-5)</strong>.</li>
+          <li><strong>Cooldown :</strong> 30 minutes par imprimante (aucun Compboard sur place).</li>
+          <li><strong>Risque :</strong> PvP fréquent en surface et en approche aérienne.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Checkmate Station"
+        subtitle="MONOX L4 · ROUGH & READY"
+        image="/images/img-checkmate.webp"
+        imageAlt="Station Checkmate dans le système Pyro"
+        verdict="BOARDS 1, 2 & 3"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Meilleur point d'entrée :</strong> 4 imprimantes de cartes Bleues accessibles <strong>sans clé Rouge</strong>.</li>
+          <li><strong>Board 1 :</strong> Hangar (porte Rouge) · <strong>Board 2 :</strong> Server Room (Bleue) · <strong>Board 3 :</strong> porte Rouge.</li>
+          <li><strong>Cooldown :</strong> 30 min par Compboard, 15–30 min pour les clés Bleues.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ORBITUARY */}
+  <div data-switcher-panel="orbituary" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Orbituary — Accès & Boards"
+        subtitle="ORBITE DE BLOOM · ROUGH & READY"
+        image="/images/spawn-orbituary.webp"
+        imageAlt="Station orbitale Orbituary dans le système Pyro"
+        verdict="BOARDS 4 & 7"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Board 4 :</strong> Storage Bay (porte <strong>Rouge</strong>).</li>
+          <li><strong>Board 7 :</strong> nécessite des <strong>fusibles</strong> + une porte <strong>Bleue</strong>.</li>
+          <li><strong>Piège :</strong> les imprimantes Bleues sont derrière des portes Rouges — viens impérativement équipé d'une Red Keycard et de fusibles.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Règle d'extraction rapide"
+        subtitle="STOCKAGE IMMÉDIAT EN STATION"
+        image="/images/img-hangar.webp"
+        imageAlt="Hangar sécurisé pour déposer ses Compboards"
+        verdict="PRIORITÉ"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Sous <strong>Item Recovery T0</strong>, ton armure portée est sauvée à la mort, mais ton <strong>sac à dos tombe sur ton corps</strong>.</li>
+          <li>Dépose chaque Compboard dans le stockage local avant d'enchaîner la CZ suivante.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU RUIN */}
+  <div data-switcher-panel="ruin" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Ruin Station — Ghost Arena"
+        subtitle="ORBITE DE TERMINUS · 3 AILES"
+        image="/images/spawn-ruin-station.webp"
+        imageAlt="Ruin Station en orbite de Terminus dans Pyro"
+        verdict="BOARD 5"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Fusibles requis</strong> pour ouvrir les 3 ailes : <em>The Crypt</em> (<strong>Board 5</strong> + tag Vert), <em>Last Resort</em> (tag Orange), <em>Wasteland</em> (tag Bleu).</li>
+          <li>Zone la plus disputée en PvP : privilégie un binôme ou une escouade.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="The Treasure Vault"
+        subtitle="OUVERTURE 1 MIN / 20 MIN"
+        image="/images/img-components.webp"
+        imageAlt="Composants de vaisseau Grade A récupérables dans la Vault"
+        verdict="BOARD 6 + GRADE A"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Contient le <strong>Board 6</strong> ainsi que des conteneurs de composants <strong>S1–S3 Military et Stealth</strong>.</li>
+          <li>La porte n'ouvre que <strong>1 minute toutes les 20 minutes</strong> : synchronise ton assaut.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. L'Executive Hangar (PYAM) en 4 réflexes
+
+Une fois tes 7 Compboards réunis en sécurité, prépare l'ouverture du hangar sur son cycle fixe de **185 minutes (3 h 05)** :
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Lis les 5 LEDs externes"
+    subtitle="CYCLE FIXE 185 MIN (3 H 05)"
+    image="/images/banner-pyro.jpg"
+    imageAlt="Approche orbitale de l'Executive Hangar dans Pyro"
+    verdict="TIMING CRITIQUE"
+    verdictTone="amber"
+  >
+    Vérifie le statut via <strong>Exec Hangar Timer</strong> (rail de droite) et les 5 LEDs sur place. <strong>N'ouvre jamais dans les 10 dernières minutes</strong> de phase verte (fermeture ou embuscade).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Envoie un éclaireur furtif"
+    subtitle="ANTI-EMBUSCADE ORBITALE"
+    image="/images/img-sabre.webp"
+    imageAlt="Aegis Sabre en reconnaissance furtive avant livraison des Compboards"
+    verdict="SÉCURITÉ"
+    verdictTone="red"
+  >
+    Les escouades PvP campent souvent l'orbite (ex. <em>Mantis + F7A + Eclipse</em>) et les ascenseurs de fret. Sécurise la zone avant d'apporter tes 7 Compboards.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Réclame 1 des 9 vaisseaux"
+    subtitle="NOUVEAUTÉ 5.0 : ORIGIN M80 STEALTH"
+    image="/images/img-f7a.webp"
+    imageAlt="Anvil F7A Mk II équipé de composants Grade A Military et Stealth"
+    verdict="GRADE A INCLUS"
+    verdictTone="emerald"
+  >
+    L'ajout de l'<strong>Origin M80</strong> (livré exclusivement en <strong>Stealth Grade A</strong>) porte le pool à <strong>9 vaisseaux</strong> tous équipés de composants Grade A hors boutique.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Contrôle ton MedGel"
+    subtitle="100 CSCU PAR RESPAWN"
+    image="/images/img-medgun.webp"
+    imageAlt="Équipement médical et régénération en zone hostile"
+    verdict="SURVIE PVP"
+    verdictTone="cyan"
+  >
+    Chaque cartouche <em>Panacea MedGel</em> coûte <strong>100 000 aUEC</strong> (`200 cSCU`). Contrôle la jauge directement sur le lit médical : la soute ne recharge pas le lit automatiquement.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Mémo survie PvP & MedBeds (Alpha 5.0 LIVE)
+
+Clique pour ouvrir les repères techniques utiles en combat :
+
+<HudAccordion title="Armures lourdes & capacité des sacs à dos en 5.0" tag="FPS 5.0" tone="red">
+  Les <strong>armures lourdes</strong> offrent désormais une résistance nettement accrue au <em>flinch</em>/recul sous le feu. Un ensemble complet tient dans un sac (légère <code>26 000 µSCU</code> ; moyenne <code>52 000 µSCU</code> dans sac léger ; lourde <code>102 000 µSCU</code> dans sac moyen ; super-lourde <code>148 000 µSCU</code> dans sac lourd ; impossible d'imbriquer deux sacs).
+</HudAccordion>
+
+<HudAccordion title="Portées & capacités des MedBeds (T3, T2, T1)" tag="MEDGEL" tone="amber">
+  <ul>
+    <li><strong>Tier 3</strong> (C8R Pisces 555k, Ursa Medivac, Cutlass Red, Starlancer TAC) : <strong>200 cSCU</strong> (2 respawns max), portée <strong>50 km</strong>, soin T3 = 5 cSCU.</li>
+    <li><strong>Tier 2</strong> (Terrapin Medic, Carrack, 890J, Polaris, Idris) : <strong>400 cSCU</strong> (4 respawns max), portée <strong>8 000 km</strong>, soin T2 = 10 cSCU.</li>
+    <li><strong>Tier 1</strong> (<strong>RSI Apollo</strong> 7,54 M à Teach's Levski module T1, hôpitaux) : <strong>600 cSCU</strong> (6 respawns max), portée <strong>système entier</strong>, soin T1 = 20 cSCU.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist Opération Contested Zones
+
+<Checklist
+  id="checklist-endgame-cz"
+  title="Préparation & Extraction Contested Zones"
+  items={[
+    "Équiper une armure lourde (résistance au flinch 5.0), fusil/LMG, MedGun et fusibles de rechange",
+    "Démarrer par Checkmate (4 imprimantes Bleues sans clé Rouge) ou farmer les Red Keycards aux avant-postes Supervisor",
+    "Déposer chaque Compboard en stockage local de station immédiatement après extraction (Item Recovery T0)",
+    "Vérifier la jauge de Panacea MedGel directement sur le MedBed du vaisseau (100 cSCU par respawn)",
+    "Envoyer un éclaireur furtif vérifier les 5 LEDs de l'Executive Hangar et éviter les 10 dernières minutes de phase verte"
+  ]}
+/>

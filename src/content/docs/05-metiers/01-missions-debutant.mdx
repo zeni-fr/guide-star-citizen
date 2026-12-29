@@ -1,0 +1,284 @@
+---
+title: "Missions Débutant"
+description: "Démarre sans capital en Alpha 5.0 LIVE grâce aux dotations Jour 1 (jusqu'à 135 000 aUEC) et à la Rental Leverage Loop pour louer un vaisseau métier dès ta première session."
+section: "05-metiers"
+theme: "emerald"
+order: 1
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/banner-starter-avenger-titan.jpg"
+bannerAlt: "Aegis Avenger Titan prêt au décollage dans Star Citizen"
+tldr:
+  goal: "Passer de ton starter à un vaisseau métier rentable dès le Jour 1 sans farmer des millions d'aUEC."
+  keyAction: "Complète le tutoriel (+45 000 aUEC), transfère ton imprint à Everus Harbor puis loue un vaisseau spécialisé (Golem, Fortune ou RAFT)."
+  avoid: "Rester en mode NAV dans une zone dangereuse ou couper tes Coolers (surchauffe et explosion garanties)."
+externalTools:
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "ÉQUIPEMENT"
+    desc: "Trouver immédiatement où acheter ton kit de départ (P4-AR, Multi-Tool, Cruz Lux)."
+    accent: "emerald"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "ÉCONOMIE LIVE"
+    desc: "Consulter les tarifs de location, prix des vaisseaux et routes rentables en temps réel."
+    accent: "cyan"
+  - name: "SC Cargo Deck"
+    url: "https://sccargodeck.com/"
+    tag: "HAULING"
+    desc: "Planifier tes premiers contrats de transport sans capital et empiler tes livraisons."
+    accent: "amber"
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "LOADOUTS"
+    desc: "Optimiser l'armement et les composants de ton starter avant de partir en combat."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="info" label="DÉBUTANT" />
+  <HudBadge type="profit" label="JUSQU'À 135K JOUR 1" />
+  <HudBadge type="profit" label="RENTAL LOOP" />
+</div>
+
+En **Alpha 5.0 LIVE**, inutile de farmer des dizaines d'heures avec ton vaisseau starter (`Aurora MKII` sur le store RSI). En cumulant tes **dotations Jour 1** (`40 000` base + `45 000` tutoriel + `50 000` referral à l'inscription) et la **location 24 h**, tu pilotes un vaisseau industriel rentable dès ta première soirée.
+
+---
+
+## 1. Choisis ta première boucle rentable
+
+Clique sur le style de jeu qui t'attire le plus pour voir les meilleures boucles Jour 1 :
+
+<ProfileSwitcher
+  id="debutant-loop-selector"
+  label="Quelle première boucle veux-tu lancer ?"
+  options={[
+    {
+      id: "hauling",
+      eyebrow: "0 aUEC DE MISE // SÛR",
+      label: "Hauling & Logistique",
+      hint: "Zéro risque de capital, contrats empilables.",
+      accent: "emerald",
+    },
+    {
+      id: "industrie",
+      eyebrow: "RENTAL LOOP // RENTABLE",
+      label: "Minage & Salvage loués",
+      hint: "Location rentabilisée dès la première vente.",
+      accent: "amber",
+    },
+    {
+      id: "combat",
+      eyebrow: "ACTION DIRECTE // REP",
+      label: "Bounties & Bunkers FPS",
+      hint: "Combat spatial VLRT ou contrats Mercenary.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU HAULING */}
+  <div data-switcher-panel="hauling">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Contrats Hauling Rookie"
+        subtitle="STARTER · 0 aUEC DE CAPITAL"
+        image="/images/img-cargo.webp"
+        imageAlt="Conteneurs cargo prêts pour les contrats de Hauling"
+        verdict="ZÉRO RISQUE"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Mise de départ :</strong> 0 aUEC (la marchandise est fournie par le contrat).</li>
+          <li><strong>Progression rapide :</strong> empile plusieurs petits trajets dans Stanton pour monter tes rangs Covalex.</li>
+          <li><strong>Prochaine étape :</strong> loue un <em>ARGO RAFT</em> (~70 000 aUEC/j à Lorville) dès que tu passes sur de plus gros volumes.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Refueling 2.0 (Balises PNJ)"
+        subtitle="NICHE CALME · FAIBLE CONCURRENCE"
+        image="/images/img-starfarer.webp"
+        imageAlt="MISC Starfarer en mission de ravitaillement en carburant"
+        verdict="ALTERNATIVE"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Forte demande PNJ :</strong> les balises de ravitaillement carburant offrent un revenu calme et régulier.</li>
+          <li><strong>Prérequis :</strong> nécessite un vaisseau ravitailleur (<em>MISC Starlite</em> ou <em>Starfarer</em>) à viser en second temps.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU INDUSTRIE */}
+  <div data-switcher-panel="industrie" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Minage en location (Golem / Prospector)"
+        subtitle="15K À 69,5K aUEC / JOUR · VANTAGE RENTALS"
+        image="/images/img-prospector.webp"
+        imageAlt="MISC Prospector en vol pour le minage spatial"
+        verdict="TRÈS RENTABLE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Drake Golem :</strong> le ticket d'entrée le plus bas (<code>15 082 aUEC/j</code>, <code>32 SCU</code>), parfait dès le Jour 1.</li>
+          <li><strong>MISC Prospector :</strong> <code>69 575 aUEC/j</code> — une seule cargaison raffinée rembourse largement la journée.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Salvage en location (MISC Fortune)"
+        subtitle="28 350 aUEC / JOUR · FAIBLE RISQUE"
+        image="/images/img-fortune.webp"
+        imageAlt="MISC Fortune prêt pour le salvage en solo"
+        verdict="FLUIDE SOLO"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Éjection automatique :</strong> buffer de <code>14 SCU</code> avec gestion simplifiée des caisses en solo.</li>
+          <li><strong>Revenu immédiat :</strong> gratte des panneaux <em>RMC</em> en espace calme et revends directement sans raffinage.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU COMBAT */}
+  <div data-switcher-panel="combat" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Bounty Hunting (VLRT → ERT)"
+        subtitle="AURORA MKII / AVENGER TITAN · COMBAT SPATIAL"
+        image="/images/img-gladius.webp"
+        imageAlt="Chasseur léger Aegis Gladius en combat spatial"
+        verdict="PROGRESSION REP"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Prise en main :</strong> débute sur les primes <em>VLRT</em> et <em>Ship Battles V3</em> pour monter ta réputation.</li>
+          <li><strong>Conseil :</strong> vérifie toujours les primes dynamiques dans ton mobiGlas et reste en mode <strong>SCM</strong> avant le contact.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Contrats Mercenary & Guild Halls"
+        subtitle="STANTON & NYX I · COMBAT FPS"
+        image="/images/img-fps.webp"
+        imageAlt="Opérateur équipé d'une armure et d'un fusil en mission Mercenary"
+        verdict="LOOT & BLUEPRINTS"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Équipement léger suffisant :</strong> un <em>P4-AR</em>, des med-pens et une caisse <code>1 SCU</code> dans la soute.</li>
+          <li><strong>Discipline de tir :</strong> ne tire jamais sur les marqueurs blancs (gardes alliés) sous peine de CrimeStat.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. La « Rental Leverage Loop » en 4 étapes
+
+Suis ce parcours dès ta première connexion pour maximiser ton capital et éliminer les trajets inutiles :
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Sécurise ton capital Jour 1"
+    subtitle="JUSQU'À 135 000 aUEC + KIT DE BASE"
+    image="/images/img-multitool.webp"
+    imageAlt="Multi-Tool Greycat et équipement de départ"
+    verdict="40K + 45K + 50K"
+    verdictTone="emerald"
+  >
+    Ne passe pas le <strong>tutoriel</strong> (<code>+45 000 aUEC</code> en plus des <code>40 000</code> de base et des <code>50 000</code> du parrainage). Achète un kit minimal : <strong>P4-AR</strong>, <strong>Multi-Tool</strong> (<code>Tractor Beam</code>, <code>Cambio-Lite</code>, <code>OreBit</code>) et des boissons <strong>Cruz Lux</strong>.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Installe-toi à Everus Harbor"
+    subtitle="LORVILLE (OU NEW BABBAGE → PORT TRESSLER)"
+    image="/images/spawn-everus-harbor.webp"
+    imageAlt="Station orbitale Everus Harbor au-dessus d'Hurston"
+    verdict="BASE CENTRALE"
+    verdictTone="cyan"
+  >
+    Décolle vers la station orbitale de ta planète, passe à la clinique et active <strong>Transfer Imprint</strong>. Stocke une armure, une arme et des med-pens dans l'inventaire local pour repartir instantanément en cas de mort.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Loue un vaisseau métier (24 h)"
+    subtitle="VANTAGE RENTALS (LORVILLE) & RAFFINERIES"
+    image="/images/img-golem.webp"
+    imageAlt="Drake Golem disponible à la location dès le Jour 1"
+    verdict="EFFET DE LEVIER"
+    verdictTone="amber"
+  >
+    Investis une fraction de ton capital dans une location 24 h : <strong>Drake Golem</strong> (<code>15k/j</code>), <strong>MISC Fortune</strong> (<code>28,3k/j</code>), <strong>Prospector</strong> (<code>69,5k/j</code>) ou <strong>ARGO RAFT</strong> (<code>~70k/j</code>).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Capitalise vers ton premier achat"
+    subtitle="AVANTAGE IMMÉDIAT EN aUEC"
+    image="/images/img-cutlass.webp"
+    imageAlt="Drake Cutlass Black polyvalent en vol"
+    verdict="RENTABILISÉ"
+    verdictTone="emerald"
+  >
+    Ta location est remboursée dès ta première vente ou série de contrats. Enchaîne les runs pour acheter définitivement ton premier vaisseau polyvalent (<em>Avenger Titan</em>, <em>Cutlass Black</em> ou <em>Vulture</em>) en jeu.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Raccourcis vitaux & règle de survie Alpha 5.0
+
+<HudAccordion title="Les 5 touches de survie à connaître dès le Jour 1" tag="RACCOURCIS" tone="emerald">
+  <ul>
+    <li><strong>Allumer / Éteindre les moteurs :</strong> <Keybind keys={["I"]} /> (à couper systématiquement après atterrissage).</li>
+    <li><strong>Retirer / Remettre le casque :</strong> <Keybind keys={["Alt", "H"]} /> (indispensable pour boire ton <em>Cruz Lux</em> sans ouvrir l'inventaire).</li>
+    <li><strong>Vision nocturne (LAMP) :</strong> <Keybind keys={["R-Alt", "L"]} /> en approche de nuit depuis le siège pilote.</li>
+    <li><strong>Mode Scan :</strong> <Keybind keys={["V"]} /> pour repérer roches minables, panneaux de salvage et épaves.</li>
+    <li><strong>Interaction &amp; Bed Logging :</strong> maintenir <Keybind keys={["F"]} /> → <code>Lie Down</code>, puis maintenir <Keybind keys={["F"]} /> → <code>Log Out</code>.</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Règle critique : ne jamais couper les Coolers & vérifier SCM" tag="DANGER" tone="red">
+  <ul>
+    <li><strong>Ne coupe jamais les Coolers :</strong> sans refroidissement, ton vaisseau surchauffe et explose rapidement.</li>
+    <li><strong>Discipline Master Modes :</strong> bascule toujours en mode <strong>SCM</strong> avant d'approcher une zone de combat — en mode <strong>NAV</strong>, tes boucliers et tes armes sont totalement coupés.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist Démarrage Sans Capital
+
+<Checklist
+  id="checklist-metiers-debutant"
+  title="Checklist Démarrage Alpha 5.0 (Jour 1)"
+  items={[
+    "Tutoriel complété (+45 000 aUEC) et résidence principale choisie à Lorville ou New Babbage",
+    "Kit de base acheté : P4-AR, Multi-Tool (Tractor Beam, Cambio-Lite, OreBit) et boissons Cruz Lux",
+    "Imprint médical transféré en station orbitale (Everus Harbor / Port Tressler) + kit de secours stocké",
+    "Première boucle choisie (Hauling Rookie à 0 aUEC ou location Golem / Fortune / Prospector / RAFT)",
+    "Mode SCM activé avant tout danger et Coolers laissés allumés en permanence"
+  ]}
+/>

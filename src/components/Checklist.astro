@@ -1,0 +1,132 @@
+---
+/**
+ * Checklist.astro — Bloc Récapitulatif visuel « À retenir » en fin de fiche.
+ * Remplace les cases à cocher par des points clés numérotés ultra-lisibles.
+ */
+interface Props {
+  id: string;
+  title?: string;
+  items: string[];
+}
+
+const { id, title = 'Récapitulatif à retenir', items } = Astro.props;
+const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
+---
+
+<section class="hud-recap" id={id} aria-labelledby={`${id}-title`}>
+  <header class="hud-recap__header">
+    <div>
+      <span class="hud-recap__eyebrow">◈ RÉCAP EXPRESS // À RETENIR</span>
+      <h3 class="hud-recap__title" id={`${id}-title`}>{displayTitle}</h3>
+    </div>
+    <span class="hud-recap__badge">{items.length} POINTS CLÉS</span>
+  </header>
+
+  <ol class="hud-recap__grid">
+    {items.map((item, idx) => (
+      <li class="hud-recap__item">
+        <span class="hud-recap__num">0{idx + 1}</span>
+        <span class="hud-recap__text">{item}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .hud-recap {
+    background: var(--hud-surface);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--hud-border);
+    border-left: 3px solid var(--hud-accent);
+    clip-path: var(--hud-clip);
+    padding: 1.25rem 1.35rem;
+    margin-block: 1.5rem;
+  }
+
+  .hud-recap__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--hud-border);
+  }
+
+  .hud-recap__eyebrow {
+    display: block;
+    font-family: var(--hud-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--hud-accent);
+    margin-bottom: 0.15rem;
+  }
+
+  .hud-recap__title {
+    margin: 0 !important;
+    font-family: var(--hud-font-display);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--hud-white) !important;
+  }
+
+  .hud-recap__badge {
+    font-family: var(--hud-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--hud-accent);
+    background: var(--hud-accent-soft);
+    border: 1px solid var(--hud-border);
+    padding: 0.25rem 0.6rem;
+    clip-path: var(--hud-clip-sm);
+  }
+
+  .hud-recap__grid {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 768px) {
+    .hud-recap__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hud-recap__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0 !important;
+    padding: 0.75rem 0.9rem;
+    background: rgba(6, 10, 18, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    clip-path: var(--hud-clip-sm);
+  }
+
+  .hud-recap__num {
+    flex-shrink: 0;
+    font-family: var(--hud-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #060A12;
+    background: var(--hud-accent);
+    padding: 0.15rem 0.42rem;
+    line-height: 1.3;
+    margin-top: 0.1rem;
+    clip-path: var(--hud-clip-sm);
+  }
+
+  .hud-recap__text {
+    color: var(--hud-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>

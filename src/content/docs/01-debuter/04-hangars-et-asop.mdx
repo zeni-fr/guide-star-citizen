@@ -1,0 +1,254 @@
+---
+title: "Hangars & Bornes ASOP"
+description: "Utilise ton hangar personnel sans bug, comprends la refonte d'assurance sans Expedite, enregistre ton Insured Loadout et évite l'Item Bricking."
+section: "01-debuter"
+theme: "cyan"
+order: 4
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-hangar.webp"
+bannerAlt: "Hangar personnel spacieux avec vaisseau posé sur la plateforme dans Star Citizen"
+tldr:
+  goal: "Appeler tes vaisseaux sans erreur ASOP et sauvegarder tes composants personnalisés grâce à l'Insured Loadout."
+  keyAction: "Utilise toujours le terminal ASOP à l'intérieur de ton hangar personnel et confirme ton snapshot après chaque upgrade."
+  avoid: "Lancer un Claim sans décharger ton cargo, ou écraser ton snapshot si un bug rend temporairement un vaisseau en stock."
+externalTools:
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "LOADOUT"
+    desc: "Planifier tes armes et composants avant de valider ton Insured Loadout."
+    accent: "cyan"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "STATS VAISSEAUX"
+    desc: "Consulter les performances et tailles de hangars de chaque vaisseau."
+    accent: "emerald"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Suivre les correctifs en cours sur les hangars instanciés et les bornes ASOP."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="EXPEDITE SUPPRIMÉ" />
+  <HudBadge type="info" label="ITEM BRICKING" />
+  <HudBadge type="info" label="GUIDE VISUEL" />
+</div>
+
+Ton **hangar personnel** à ta *Primary Residence* rassemble tout au même endroit : **Storage Access Kiosks**, **Freight Manager** et **borne ASOP interne**. Astuce numéro un : utilise toujours la **borne ASOP à l'intérieur du hangar** plutôt que celles du lobby pour éviter les erreurs `Unable to deal with your request`.
+
+---
+
+## 1. Manufacturer Claim vs Insured Claim
+
+Depuis la refonte d'assurance (Alpha 4.8+, active en 5.0), l'ancienne option payante **Expedite** n'existe plus. Tu as désormais le choix entre deux modes de réclamation clairs :
+
+<ProfileSwitcher
+  id="claim-mode-selector"
+  label="Choisis ton mode de réclamation ASOP"
+  options={[
+    {
+      id: "manufacturer",
+      eyebrow: "STOCK // GRATUIT",
+      label: "Manufacturer Claim",
+      hint: "0 aUEC, configuration d'usine, timer plus long.",
+      accent: "cyan",
+    },
+    {
+      id: "insured",
+      eyebrow: "CUSTOM // PAYANT",
+      label: "Insured Claim",
+      hint: "Restitue ton loadout personnalisé, timer plus court.",
+      accent: "emerald",
+    },
+    {
+      id: "bricking-pledge",
+      eyebrow: "RÈGLES // PLEDGE",
+      label: "Item Bricking & LTI",
+      hint: "Anti-duplication et fonctionnement des assurances pledge.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU MANUFACTURER */}
+  <div data-switcher-panel="manufacturer">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Manufacturer Claim (Stock)"
+        subtitle="CONFIGURATION D'USINE GRATUITE"
+        image="/images/banner-starter-cutter.png"
+        imageAlt="Vaisseau starter Drake Cutter en configuration d'usine"
+        verdict="GRATUIT"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Coût :</strong> 0 aUEC, mais <strong>temps d'attente plus long</strong>.</li>
+          <li>Restitue les armes, boucliers, QT, tête minière et missiles <strong>d'origine</strong>.</li>
+          <li><strong>Bon à savoir :</strong> le timer tourne dès le Claim et progresse en jeu — un vaisseau gardé longtemps en vie se remplace presque instantanément.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Ce qui n'est JAMAIS restitué"
+        subtitle="CARGAISON & OBJETS À BORD"
+        image="/images/img-cargo.webp"
+        imageAlt="Cargaison et véhicules en soute"
+        verdict="À DÉCHARGER"
+        verdictTone="amber"
+      >
+        <ul>
+          <li>La cargaison, les véhicules embarqués et les objets posés à bord ne sont <strong>jamais</strong> restaurés par un Claim.</li>
+          <li>Récupère tout ce qui peut l'être avant de réclamer ton vaisseau.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU INSURED */}
+  <div data-switcher-panel="insured" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Insured Claim (Loadout)"
+        subtitle="SNAPSHOT PERSONNALISÉ"
+        image="/images/img-components.webp"
+        imageAlt="Composants améliorés installés sur un vaisseau"
+        verdict="PLUS RAPIDE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Coût :</strong> payant en aUEC (selon la coque + composants assurés), mais <strong>timer plus court</strong>.</li>
+          <li>Restitue exactement le dernier <strong>snapshot</strong> validé à l'ASOP.</li>
+          <li><strong>Attention :</strong> les missiles et bombes ne sont <strong>pas</strong> réapprovisionnés automatiquement.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Fin définitive d'Expedite"
+        subtitle="REFONTE ASSURANCE 4.8+"
+        image="/images/img-zeus.webp"
+        imageAlt="RSI Zeus soumis au nouveau système d'assurance sans Expedite"
+        verdict="OBSOLÈTE"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li>L'accélération payante <strong>Expedite</strong> a été supprimée du jeu.</li>
+          <li>Ignore les anciens tableaux communautaires qui affichent encore des frais Expedite.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU BRICKING & LTI */}
+  <div data-switcher-panel="bricking-pledge" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Item Bricking (Anti-dupe)"
+        subtitle="COMPOSANTS LIÉS AU VAISSEAU"
+        image="/images/img-multitool.webp"
+        imageAlt="Démontage de composants soumis au contrôle anti-duplication"
+        verdict="ACTIF"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Après un Claim, les anciennes copies de tes composants entrent en compte à rebours puis deviennent <strong>bricked</strong>.</li>
+          <li>Un composant bricked est inutilisable, invendable en boutique et non démontable.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="LTI, 120 mois, 6 mois & CCU"
+        subtitle="ASSURANCE PLEDGE EN LIVE"
+        image="/images/banner-starter-avenger-titan.jpg"
+        imageAlt="Aegis Avenger Titan dans son hangar"
+        verdict="IDENTIQUES EN LIVE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Aucune différence aujourd'hui en LIVE : le décompte ne démarrera qu'à la sortie 1.0, et un vaisseau <em>pledge</em> ne peut pas être perdu définitivement.</li>
+          <li>Sur un <strong>CCU</strong>, le vaisseau final garde l'assurance du vaisseau d'origine.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Sauvegarder ton *Insured Loadout* en 3 réflexes
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Équipe au mobiGlas"
+    subtitle="VEHICLE LOADOUT MANAGER"
+    image="/images/img-mobiglas.webp"
+    imageAlt="Interface Vehicle Loadout Manager sur mobiGlas"
+    verdict="MÊME PORT"
+    verdictTone="cyan"
+  >
+    Installe tes armes et composants via le mobiGlas au port où ces pièces sont stockées.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Confirme à l'ASOP"
+    subtitle="INSURE LOADOUT / SNAPSHOT"
+    image="/images/img-port-tressler.webp"
+    imageAlt="Station orbitale Port Tressler et ses terminaux ASOP"
+    verdict="INDISPENSABLE"
+    verdictTone="emerald"
+  >
+    Ouvre <strong>Insure Loadout</strong> sur la borne ASOP, vérifie la liste et le montant aUEC affiché, puis <strong>valide</strong>.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Ne l'écrase jamais"
+    subtitle="SI UN BUG RESTITUE DU STOCK"
+    image="/images/img-hornet-mk2.webp"
+    imageAlt="Chasseur équipé dont le snapshot Insured Loadout est protégé"
+    verdict="SÉCURITÉ"
+    verdictTone="amber"
+  >
+    Si un bug te rend temporairement un vaisseau en configuration stock, <strong>n'écrase surtout pas le snapshot</strong> pour garder ta sauvegarde intacte.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Fonctionnement des hangars en Alpha 5.0
+
+<HudAccordion title="Plafond physique du hangar & retour automatique (5 heures)" tag="ALPHA 5.0" tone="cyan">
+  <ul>
+    <li><strong>Plafond physique :</strong> chaque hangar instancié applique une limite de stockage physique. Si tu l'atteins, tu peux <em>scrapper</em> un vaisseau pour libérer la place : il reste réclamable dans ton catalogue.</li>
+    <li><strong>Retour automatique :</strong> depuis Alpha 4.9, un vaisseau abandonné retourne en principe à ton inventaire après <strong>5 heures d'inactivité</strong>.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist Hangar & ASOP
+
+<Checklist
+  id="checklist-hangar-asop"
+  title="Vérifications Hangar & ASOP avant modification de flotte"
+  items={[
+    "Utiliser le terminal ASOP interne du hangar personnel pour appeler son vaisseau",
+    "Récupérer toute cargaison ou véhicule embarqué avant de lancer un Claim",
+    "Après chaque changement d'armes ou composants, confirmer le snapshot Insured Loadout à l'ASOP",
+    "Ne jamais écraser le snapshot si un vaisseau réapparaît temporairement en configuration stock"
+  ]}
+/>

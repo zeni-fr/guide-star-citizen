@@ -1,0 +1,274 @@
+---
+title: "Système Médical"
+description: "Comprends vite les blessures T3 à T1, le niveau de drogue (BDL), les règles MedGel Alpha 5.0 et les portées de respawn de tes vaisseaux médicaux."
+section: "03-survie-loi"
+theme: "amber"
+order: 2
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/spawn-regeneration.png"
+bannerAlt: "Baie de régénération médicale dans Star Citizen"
+tldr:
+  goal: "Te soigner sous le feu sans faire d'overdose et sécuriser ton point de respawn (MedGel)."
+  keyAction: "Équipe un CureLife ParaMed + 2 MedPens Hemozal, garde ton BDL sous 50 % et vérifie que ton lit a au moins 100 cSCU de MedGel."
+  avoid: "Enchaîner les injections au-delà de 50 % BDL (overdose) ou mourir hors portée de ton lit médical (50 km en T3)."
+externalTools:
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "PHARMACIES"
+    desc: "Localiser rapidement ParaMed, MedPens, DeconPen et cartouches MedGel."
+    accent: "amber"
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "VAISSEAUX"
+    desc: "Vérifier les capacités et équipements des vaisseaux médicaux."
+    accent: "cyan"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Suivre les correctifs liés aux balises médicales et à la régénération."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="MEDGEL &amp; BDL" />
+  <HudBadge type="info" label="ITEM RECOVERY T0" />
+</div>
+
+En Alpha 5.0, la règle d'or est simple : la numérotation médicale est **inversée**. **Tier 3 (T3)** = blessure légère, **Tier 1 (T1)** = blessure grave (et lit le plus puissant). Grâce à **Item Recovery T0**, ton armure et tes armes portées survivent à la mort — seuls les objets dans ton sac à dos et tes poches restent sur ton cadavre.
+
+---
+
+## 1. Quelle situation médicale gères-tu ?
+
+Clique sur ton besoin du moment pour afficher uniquement l'essentiel :
+
+<ProfileSwitcher
+  id="medical-role-selector"
+  label="Choisis ta situation médicale"
+  options={[
+    {
+      id: "field",
+      eyebrow: "SUR LE TERRAIN // FPS",
+      label: "Soins d'urgence & BDL",
+      hint: "MedPen, ParaMed et éviter l'overdose.",
+      accent: "amber",
+    },
+    {
+      id: "beds",
+      eyebrow: "RESPAWN // MEDGEL",
+      label: "Lits médicaux & Portées",
+      hint: "T3 (50 km), T2 (8 000 km), T1 (750 Gm).",
+      accent: "cyan",
+    },
+    {
+      id: "injuries",
+      eyebrow: "DIAGNOSTIC // T3 → T1",
+      label: "Comprendre les blessures",
+      hint: "Malus par membre et comment les guérir.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU TERRAIN */}
+  <div data-switcher-panel="field">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="CureLife ParaMed (MedGun)"
+        subtitle="1 500 aUEC · OUTIL PRINCIPAL"
+        image="/images/img-medgun.webp"
+        imageAlt="Pistolet médical CureLife ParaMed"
+        verdict="INDISPENSABLE"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Mode Basic</strong> : injecte de l'<em>Hemozal</em> (stoppe saignement, remonte les HP, réanime).</li>
+          <li><strong>Mode Advanced</strong> (<Keybind keys={["F"]} /> sur l'écran) : diagnostic par membre + 5 drogues (dont <em>Resurgera</em> pour purger le BDL).</li>
+          <li><strong>Limite</strong> : ne gère pas les radiations (emporte 1 <em>DeconPen</em>).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="MedPens &amp; Seuil d'Overdose (BDL)"
+        subtitle="TOUCHE C · RESTE SOUS 50 % BDL"
+        image="/images/img-fps.webp"
+        imageAlt="Intervention médicale en combat FPS"
+        verdict="SOUS LE FEU"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>MedPen (Hemozal)</strong> : instantané en combat (<Keybind keys={["C"]} /> puis Clic gauche sur soi / Clic droit sur allié).</li>
+          <li><strong>Seuil BDL</strong> : dès <strong>50 %</strong>, tu passes en <em>Overdose</em> (vision floue, lenteur) ; à <strong>100 %</strong> tu tombes inconscient.</li>
+          <li><strong>Purge rapide</strong> : utilise <em>Resurgera</em> (DetoxPen ou ParaMed Adv.) pour diviser le temps de purge par 2+.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU LITS & MEDGEL */}
+  <div data-switcher-panel="beds" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Lits T3 — Proximité FPS (50 km)"
+        subtitle="C8R PISCES · CUTLASS RED · URSA MEDIVAC · CLIPPER"
+        image="/images/img-cutlass-red.webp"
+        imageAlt="Drake Cutlass Red équipé de deux lits médicaux T3"
+        verdict="50 KM · 200 cSCU"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Respawn actif</strong> dans un rayon de <strong>50 km</strong> (idéal garé près d'un bunker).</li>
+          <li><strong>Soigne les T3</strong> et stabilise gratuitement les T2/T1 le temps d'évacuer.</li>
+          <li><strong>Réserve</strong> : <code>200 cSCU</code> de MedGel (1 cartouche = 2 respawns).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Lits T2 &amp; T1 — Orbite &amp; Flotte"
+        subtitle="TERRAPIN MEDIC · CARRACK · POLARIS · APOLLO"
+        image="/images/img-apollo.webp"
+        imageAlt="RSI Apollo vaisseau médical équipé de lits T1 et T2"
+        verdict="8 000 KM / 750 GM"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Tier 2 (8 000 km · 400 cSCU)</strong> : Terrapin Medic, Carrack, 890 Jump, Polaris, Idris — soigne T3 + T2.</li>
+          <li><strong>Tier 1 (750 Gm · 600 cSCU)</strong> : Apollo Triage/Medivac, Galaxy Med — soigne tout (T3/T2/T1).</li>
+          <li><strong>Hôpitaux &amp; Cliniques</strong> : gratuits (<code>0 MedGel</code>) et portée illimitée.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU BLESSURES */}
+  <div data-switcher-panel="injuries" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="T3 (Mineure) &amp; T2 (Modérée)"
+        subtitle="COÛT MEDGEL : 5 cSCU (T3) · 10 cSCU (T2)"
+        image="/images/img-ursa-medivac.webp"
+        imageAlt="RSI Ursa Medivac de soutien médical au sol pour stabiliser les blessures T3 et T2"
+        verdict="STABILISABLE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>T3 (Mineure)</strong> : baisse de HP max, visée ou vitesse réduite. Soignable sur n'importe quel lit (T3+).</li>
+          <li><strong>T2 (Modérée)</strong> : boiterie, crachats de sang, lancer limité. Masquable temporairement par drogues, guérison sur lit <strong>T2+</strong>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="T1 (Grave) — Urgence absolue"
+        subtitle="COÛT MEDGEL : 20 cSCU · LIT T1 OU HÔPITAL"
+        image="/images/img-carrack.webp"
+        imageAlt="Infirmerie embarquée de l'Anvil Carrack pour prise en charge d'urgence"
+        verdict="CRITIQUE"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Bras T1</strong> : <em>arm lock</em> (impossible de tenir une arme).</li>
+          <li><strong>Jambes T1</strong> : position couchée forcée (<em>prone</em>).</li>
+          <li><strong>Seule issue terrain</strong> : injecter du <em>Roxaphen</em> (OpioPen / ParaMed Adv.) pour lever le blocage le temps d'atteindre un lit T1 ou un hôpital.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Les 4 règles vitales du MedGel &amp; des secours
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="RÈGLE 01"
+    title="1 Respawn = 100 cSCU de MedGel"
+    subtitle="CARTOUCHE PANCEA : 200 cSCU (~100K aUEC)"
+    image="/images/img-nursa.webp"
+    imageAlt="Ursa Medivac équipé d'un lit de régénération MedGel"
+    verdict="VÉRIFIE AVANT VOL"
+    verdictTone="amber"
+  >
+    Chaque respawn sur un vaisseau consomme <strong>100 cSCU</strong> (2 respawns par cartouche). La guérison de blessures est facturée une seule fois au tarif du tier le plus grave (<code>5 / 10 / 20 cSCU</code>).
+  </VisualCard>
+
+  <VisualCard
+    step="RÈGLE 02"
+    title="3 causes de retour forcé en ville"
+    subtitle="ÉCHEC DE RÉGÉNÉRATION"
+    image="/images/spawn-area18.webp"
+    imageAlt="Ville de résidence principale avec hôpital de régénération"
+    verdict="ATTENTION"
+    verdictTone="red"
+  >
+    Tu retournes à ta Primary Residence si ton lit est détruit, s'il a moins de <strong>100 cSCU</strong> de MedGel, ou si tu meurs hors portée (<code>50 km</code> en T3, <code>8 000 km</code> en T2).
+  </VisualCard>
+
+  <VisualCard
+    step="RÈGLE 03"
+    title="Balise médicale (Maintenir M)"
+    subtitle="PRIME STANDARD : 50–56K aUEC"
+    image="/images/img-pisces-c8x.webp"
+    imageAlt="Vaisseau léger Anvil Pisces répondant à une balise médicale"
+    verdict="ENTRAIDE"
+    verdictTone="cyan"
+  >
+    Si tu es <em>Incapacitated</em>, maintiens <Keybind keys={["M"]} /> pour publier un contrat de sauvetage. <strong>Astuce secouriste</strong> : réanime toujours le patient au MedPen/ParaMed sur place (le lit de ton vaisseau ne valide pas toujours la balise).
+  </VisualCard>
+
+  <VisualCard
+    step="RÈGLE 04"
+    title="Raccourcis médicaux express"
+    subtitle="SOI-MÊME &amp; ALLIÉS"
+    image="/images/img-mobiglas.webp"
+    imageAlt="Interface mobiGlas et raccourcis médicaux en jeu"
+    verdict="KEYBINDS"
+    verdictTone="emerald"
+  >
+    <Keybind keys={["C"]} /> équipe un MedPen (maintenir pour la roue). Avec le ParaMed en main : <strong>Clic gauche</strong> soigne un allié, <Keybind keys={["B"]} /> te soigne toi-même, et maintenir <Keybind keys={["Backspace"]} /> force la régénération.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Mémo des 6 drogues (si tu utilises le mode Advanced)
+
+<HudAccordion title="Quelle drogue injecter selon le symptôme ?" tag="PARAMED ADV." tone="cyan">
+  <ul>
+    <li><strong>Hemozal (MedPen)</strong> : stoppe les saignements, remonte les HP et réanime.</li>
+    <li><strong>Demexatrine (AdrenaPen)</strong> : calme les tremblements de visée et la commotion (tête).</li>
+    <li><strong>Roxaphen (OpioPen)</strong> : débloque temporairement un bras verrouillé ou une jambe paralysée (T1/T2).</li>
+    <li><strong>Sterogen (CorticoPen)</strong> : soulage l'essoufflement (torse) et la vision floue.</li>
+    <li><strong>Resurgera (DetoxPen)</strong> : <strong>fait baisser le BDL</strong> 2× plus vite en cas d'overdose.</li>
+    <li><strong>Canoiodide (DeconPen)</strong> : anti-radiations uniquement en stylo (absent du ParaMed).</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist trousse médicale
+
+<Checklist
+  id="checklist-medical-terrain"
+  title="Préparation Médicale avant Mission"
+  items={[
+    "Équiper un CureLife ParaMed (1 500 aUEC) chargé à 200 doses + 2 MedPens Hemozal en accès rapide",
+    "Glisser 1 DeconPen (265 aUEC) si tu pars sur un site irradié (ASD / Lazarus)",
+    "Garder un œil sur le BDL (< 50 %) et purger au Resurgera si nécessaire",
+    "Vérifier que le lit médical du vaisseau dispose d'au moins 100 cSCU de MedGel",
+    "Rester dans la portée de ton lit (50 km en T3, 8 000 km en T2) et sécuriser ton loot précieux hors poches"
+  ]}
+/>

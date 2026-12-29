@@ -1,0 +1,115 @@
+---
+/**
+ * VisualCard.astro — Carte illustrée grand format avec image officielle Star Citizen,
+ * badge verdict coloré et zoom plein écran via <dialog> natif.
+ */
+interface Props {
+  title: string;
+  subtitle?: string;
+  image: string;
+  imageAlt: string;
+  verdict?: string;
+  verdictTone?: 'emerald' | 'cyan' | 'amber' | 'red';
+  step?: string;
+  lowPriority?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  image,
+  imageAlt,
+  verdict,
+  verdictTone = 'cyan',
+  step,
+  lowPriority = false,
+} = Astro.props;
+
+const toneClasses: Record<string, string> = {
+  emerald: 'bg-[#10B981]/25 text-[#34D399] border-[#10B981]/70',
+  cyan: 'bg-[#38BDF8]/25 text-[#7DD3FC] border-[#38BDF8]/70',
+  amber: 'bg-[#F59E0B]/25 text-[#FCD34D] border-[#F59E0B]/70',
+  red: 'bg-[#EF4444]/25 text-[#FCA5A5] border-[#EF4444]/70',
+};
+---
+
+<article class="visual-card group hud-panel-sm overflow-hidden flex flex-col border border-[var(--hud-border)] hover:border-[var(--hud-border-strong)] transition-colors">
+  <button
+    type="button"
+    data-lightbox-open
+    data-lightbox-src={image}
+    data-lightbox-alt={imageAlt}
+    data-lightbox-title={title}
+    data-lightbox-subtitle={subtitle ?? ''}
+    aria-label={`Agrandir l'image : ${title}`}
+    class="relative block w-full aspect-[16/10] min-h-[210px] sm:min-h-[245px] overflow-hidden bg-[#060A12] text-left cursor-zoom-in border-0 p-0 focus-visible:outline-2 focus-visible:outline-[var(--hud-accent)] focus-visible:outline-offset-[-2px]"
+  >
+    <img
+      src={image}
+      alt={imageAlt}
+      loading="lazy"
+      decoding="async"
+      fetchpriority={lowPriority ? 'low' : undefined}
+      class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060A12]/90 via-[#060A12]/15 to-transparent"
+      aria-hidden="true"
+    />
+
+    {step && (
+      <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-[#060A12]/85 border border-[var(--hud-accent)] font-[var(--hud-font-mono)] text-[11px] font-bold tracking-wider text-[var(--hud-accent)] [clip-path:var(--hud-clip-sm)]">
+        {step}
+      </span>
+    )}
+
+    {verdict && (
+      <span
+        class:list={[
+          'absolute top-3 right-3 px-2.5 py-0.5 border backdrop-blur-sm font-[var(--hud-font-mono)] text-[10px] font-bold uppercase tracking-[0.08em] [clip-path:var(--hud-clip-sm)]',
+          toneClasses[verdictTone],
+        ]}
+      >
+        {verdict}
+      </span>
+    )}
+
+    <span
+      aria-hidden="true"
+      class="absolute bottom-3 right-3 px-2 py-1 bg-[#060A12]/80 border border-[var(--hud-border)] font-[var(--hud-font-mono)] text-[10px] text-[#CBD5E1] opacity-80 group-hover:opacity-100 group-hover:border-[var(--hud-accent)] group-hover:text-[#F8FAFC] transition-all [clip-path:var(--hud-clip-sm)]"
+    >
+      ⤢ AGRANDIR
+    </span>
+
+    <div class="absolute bottom-3 left-3.5 right-28">
+      {subtitle && (
+        <div class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.12em] text-[#CBD5E1] opacity-95">
+          {subtitle}
+        </div>
+      )}
+      <h3 class="font-[var(--hud-font-display)] text-lg sm:text-xl font-bold uppercase tracking-[0.05em] text-[#F8FAFC] leading-tight m-0 drop-shadow">
+        {title}
+      </h3>
+    </div>
+  </button>
+
+  <div class="p-4 flex-1 text-sm text-[#CBD5E1] leading-relaxed visual-card__body">
+    <slot />
+  </div>
+</article>
+
+<style>
+  .visual-card__body :global(ul) {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .visual-card__body :global(li) {
+    margin-bottom: 0.35rem;
+  }
+  .visual-card__body :global(li:last-child) {
+    margin-bottom: 0;
+  }
+  .visual-card__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

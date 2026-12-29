@@ -1,0 +1,245 @@
+---
+import { TOP_NAV_TABS, GUIDE_SECTIONS, ALL_GUIDE_PAGES } from '../data/navigation';
+import SectionIcon from './SectionIcon.astro';
+
+interface Props {
+  activeSection?: string;
+}
+
+const { activeSection } = Astro.props;
+
+const searchIndex = [
+  {
+    title: 'Tableau de bord — Accueil',
+    slug: '',
+    sectionTitle: 'ACCUEIL',
+    theme: 'cyan',
+    href: '/',
+  },
+  ...ALL_GUIDE_PAGES.map((p) => {
+    const sec = GUIDE_SECTIONS.find((s) => s.id === p.section);
+    return {
+      title: p.title,
+      slug: p.slug,
+      sectionTitle: sec ? `${sec.code}. ${sec.shortTitle}` : p.section,
+      theme: p.theme,
+      href: `/${p.slug}/`,
+    };
+  }),
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--hud-border)] bg-[#060A12]/90 backdrop-blur-md">
+  <div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+    <!-- Gauche : Logo mobiGlas -->
+    <a
+      href="/"
+      class="flex items-center gap-3 shrink-0 group no-underline focus-visible:outline-2 focus-visible:outline-[var(--hud-accent)] focus-visible:outline-offset-2"
+    >
+      <span class="w-9 h-9 flex items-center justify-center border border-[var(--hud-border-strong)] bg-[var(--hud-accent-soft)] [clip-path:var(--hud-clip-sm)]">
+        <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M 13 21 A 22 22 0 0 1 43 13" stroke="var(--hud-accent)" stroke-width="3" stroke-linecap="round" />
+          <path d="M 51 43 A 22 22 0 0 1 21 51" stroke="var(--hud-accent)" stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-24 32 32)" stroke="var(--hud-accent)" stroke-width="2" stroke-opacity="0.7" />
+          <path d="M 32 10 L 36 28 L 54 32 L 36 36 L 32 54 L 28 36 L 10 32 L 28 28 Z" fill="var(--hud-accent)" />
+          <circle cx="32" cy="32" r="2.8" fill="#060A12" />
+        </svg>
+      </span>
+      <div class="flex flex-col leading-tight">
+        <span class="font-[var(--hud-font-display)] font-bold text-sm sm:text-base tracking-[0.08em] text-[#F8FAFC] uppercase group-hover:text-[var(--hud-accent)] transition-colors">
+          COMPAGNON STAR CITIZEN
+        </span>
+        <span class="font-[var(--hud-font-mono)] text-[10px] tracking-[0.12em] text-[var(--hud-accent)] uppercase">
+          // MOBI_OS v4.1
+        </span>
+      </div>
+    </a>
+
+    <!-- Centre : Onglets horizontaux -->
+    <nav aria-label="Navigation principale" class="hidden xl:flex items-center gap-1">
+      {TOP_NAV_TABS.map((tab) => {
+        const isActive = activeSection ? tab.sections.includes(activeSection) : false;
+        return (
+          <a
+            href={tab.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'inline-flex items-center gap-1.5 px-2.5 py-2 font-[var(--hud-font-display)] text-xs font-semibold tracking-[0.07em] uppercase transition-all border-b-2 no-underline',
+              isActive
+                ? 'text-[#F8FAFC] border-[var(--hud-accent)] bg-[var(--hud-accent-soft)]'
+                : 'text-[#94A3B8] border-transparent hover:text-[#F8FAFC] hover:bg-[#13233B]/60 hover:border-[var(--hud-border-strong)]',
+            ]}
+          >
+            <SectionIcon section={tab.id} class="w-3.5 h-3.5 text-[var(--hud-accent)] shrink-0" />
+            <span>{tab.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Droite : Recherche [Ctrl+K] + Badge Status -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <button
+        type="button"
+        id="hud-search-trigger"
+        class="flex items-center gap-2.5 px-3 py-1.5 bg-[#0C1626]/90 hover:bg-[#13233B] border border-[var(--hud-border)] hover:border-[var(--hud-accent)] text-xs font-[var(--hud-font-mono)] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer [clip-path:var(--hud-clip-sm)]"
+        aria-label="Ouvrir la recherche rapide (Ctrl+K)"
+      >
+        <svg class="w-3.5 h-3.5 text-[var(--hud-accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <span class="hidden sm:inline">RECHERCHE</span>
+        <kbd class="text-[var(--hud-accent)] font-semibold">[Ctrl+K]</kbd>
+      </button>
+
+      <div
+        class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 bg-[#10B981]/10 border border-[#10B981]/40 font-[var(--hud-font-mono)] text-[11px] font-semibold tracking-[0.08em] text-[#10B981] uppercase [clip-path:var(--hud-clip-sm)]"
+        title="Statut du terminal mobiGlas local"
+      >
+        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" aria-hidden="true"></span>
+        <span>ONLINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre d'onglets compacte sur écrans < xl -->
+  <nav aria-label="Navigation principale mobile" class="xl:hidden border-t border-[var(--hud-border)]/60 overflow-x-auto">
+    <div class="max-w-[1600px] mx-auto px-6 flex items-center gap-1 py-1.5 whitespace-nowrap">
+      {TOP_NAV_TABS.map((tab) => {
+        const isActive = activeSection ? tab.sections.includes(activeSection) : false;
+        return (
+          <a
+            href={tab.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'inline-flex items-center gap-1.5 px-3 py-1.5 font-[var(--hud-font-display)] text-[11px] font-semibold tracking-[0.08em] uppercase no-underline transition-colors',
+              isActive
+                ? 'text-[#F8FAFC] bg-[var(--hud-accent-soft)] border border-[var(--hud-accent)]'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC]',
+            ]}
+          >
+            <SectionIcon section={tab.id} class="w-3.5 h-3.5 text-[var(--hud-accent)] shrink-0" />
+            <span>{tab.label}</span>
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>
+
+<!-- Modale de recherche rapide [Ctrl+K] (native <dialog closedby="any"> + fallback) -->
+<dialog
+  id="hud-search-dialog"
+  closedby="any"
+  class="hud-search-dialog"
+  aria-labelledby="hud-search-title"
+>
+  <div class="flex flex-col max-h-[80vh]">
+    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--hud-border)] bg-[#0A1424]">
+      <div class="flex items-center gap-2.5 flex-1">
+        <svg class="w-4 h-4 text-[var(--hud-accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <label id="hud-search-title" for="hud-search-input" class="sr-only">
+          Rechercher une fiche du guide Star Citizen
+        </label>
+        <input
+          id="hud-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Rechercher une fiche (ex: vol, pyro, minage, klescher, atc)..."
+          class="w-full bg-transparent text-[#F8FAFC] placeholder-[#94A3B8] text-sm font-[var(--hud-font-sans)] focus:outline-none"
+        />
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="px-2.5 py-1 text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-[#F8FAFC] border border-[var(--hud-border)] hover:border-[var(--hud-accent)] cursor-pointer"
+        >
+          ESC
+        </button>
+      </form>
+    </div>
+
+    <ul id="hud-search-results" class="overflow-y-auto divide-y divide-[var(--hud-border)]/40 p-2 max-h-[58vh]">
+      {searchIndex.map((item) => (
+        <li data-search-item data-search-text={`${item.title} ${item.sectionTitle} ${item.slug}`.toLowerCase()}>
+          <a
+            href={item.href}
+            class="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-[#13233B] text-sm text-[#E2E8F0] hover:text-[#F8FAFC] no-underline transition-colors"
+          >
+            <span class="font-medium">{item.title}</span>
+            <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent)] shrink-0">
+              [{item.sectionTitle}]
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="px-5 py-2.5 border-t border-[var(--hud-border)] bg-[#060A12]/80 flex items-center justify-between text-[11px] font-[var(--hud-font-mono)] text-[#94A3B8]">
+      <span>36 FICHES INDEXÉES // MOBI_OS SEARCH</span>
+      <span>[ESC] FERMER</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  function initHudSearch() {
+    const dialog = document.getElementById('hud-search-dialog') as HTMLDialogElement | null;
+    const trigger = document.getElementById('hud-search-trigger');
+    const input = document.getElementById('hud-search-input') as HTMLInputElement | null;
+    const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-search-item]'));
+
+    if (!dialog || !trigger || !input) return;
+
+    const openSearch = () => {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      input.value = '';
+      filterItems('');
+      requestAnimationFrame(() => input.focus());
+    };
+
+    const filterItems = (query: string) => {
+      const q = query.trim().toLowerCase();
+      items.forEach((li) => {
+        const hay = li.dataset.searchText || '';
+        li.style.display = !q || hay.includes(q) ? '' : 'none';
+      });
+    };
+
+    trigger.addEventListener('click', openSearch);
+    input.addEventListener('input', () => filterItems(input.value));
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          openSearch();
+        }
+      }
+    });
+
+    // Fallback light-dismiss pour les navigateurs sans support natif de closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isInside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!isInside) dialog.close();
+      });
+    }
+  }
+
+  initHudSearch();
+</script>

@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-29T15:01:18.310Z",
+  "source": "https://starcitizen.tools (MediaWiki API)",
+  "count": 6,
+  "images": [
+    {
+      "id": "starter-avenger-titan",
+      "category": "Vaisseaux starters",
+      "label": "Aegis Avenger Titan — Vaisseau Starter polyvalent",
+      "file": "/images/banner-starter-avenger-titan.jpg",
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 741143,
+      "sourceTitle": "File:Avenger Titan Renegade Landed 01.jpg",
+      "sourceUrl": "https://starcitizen.tools/File:Avenger_Titan_Renegade_Landed_01.jpg",
+      "validated": true
+    },
+    {
+      "id": "starter-cutter",
+      "category": "Vaisseaux starters",
+      "label": "Drake Cutter — Vaisseau Starter exploration",
+      "file": "/images/banner-starter-cutter.png",
+      "format": "png",
+      "mime": "image/png",
+      "width": 2208,
+      "height": 1242,
+      "bytes": 2628695,
+      "sourceTitle": "File:Cutter Aspire - Landed in hangar - Isometric - Cut.png",
+      "sourceUrl": "https://starcitizen.tools/File:Cutter_Aspire_-_Landed_in_hangar_-_Isometric_-_Cut.png",
+      "validated": true
+    },
+    {
+      "id": "stanton",
+      "category": "Stanton",
+      "label": "Système Stanton — Horizon planétaire",
+      "file": "/images/banner-stanton.jpg",
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 2331853,
+      "sourceTitle": "File:Microtech-port-tressler-01.jpg",
+      "sourceUrl": "https://starcitizen.tools/File:Microtech-port-tressler-01.jpg",
+      "validated": true
+    },
+    {
+      "id": "pyro",
+      "category": "Pyro",
+      "label": "Système Pyro — Secteur sans loi",
+      "file": "/images/banner-pyro.jpg",
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 778879,
+      "sourceTitle": "File:Pyro III Descent.jpg",
+      "sourceUrl": "https://starcitizen.tools/File:Pyro_III_Descent.jpg",
+      "validated": true
+    },
+    {
+      "id": "minage",
+      "category": "Minage",
+      "label": "Minage — MISC Prospector & extraction minière",
+      "file": "/images/banner-minage.jpg",
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 693427,
+      "sourceTitle": "File:MISC Odyssey Promo mining with prospector.jpg",
+      "sourceUrl": "https://starcitizen.tools/File:MISC_Odyssey_Promo_mining_with_prospector.jpg",
+      "validated": true
+    },
+    {
+      "id": "combat",
+      "category": "Combat",
+      "label": "Combat spatial — Dogfight & chasseurs",
+      "file": "/images/banner-combat.jpg",
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 455486,
+      "sourceTitle": "File:F7C Hornet in space - Front.jpg",
+      "sourceUrl": "https://starcitizen.tools/File:F7C_Hornet_in_space_-_Front.jpg",
+      "validated": true
+    }
+  ]
+}

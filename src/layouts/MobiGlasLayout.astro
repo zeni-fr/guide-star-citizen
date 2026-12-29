@@ -1,0 +1,377 @@
+---
+import '@fontsource/chakra-petch/400.css';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/mobiglas.css';
+
+import Header from '../components/Header.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import {
+  GUIDE_SECTIONS,
+  ALL_GUIDE_PAGES,
+  getSectionById,
+  type HudTheme,
+} from '../data/navigation';
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: HudTheme;
+  sectionId?: string;
+  currentSlug?: string;
+  isHome?: boolean;
+}
+
+const {
+  title,
+  description = 'Compagnon Web Star Citizen — Guide tactique mobiGlas (FR)',
+  theme = 'cyan',
+  sectionId,
+  currentSlug,
+  isHome = false,
+} = Astro.props;
+
+const activeSection = getSectionById(sectionId);
+
+const currentIndex = currentSlug
+  ? ALL_GUIDE_PAGES.findIndex((p) => p.slug === currentSlug)
+  : -1;
+const prevPage = currentIndex > 0 ? ALL_GUIDE_PAGES[currentIndex - 1] : null;
+const nextPage =
+  currentIndex >= 0 && currentIndex < ALL_GUIDE_PAGES.length - 1
+    ? ALL_GUIDE_PAGES[currentIndex + 1]
+    : null;
+---
+
+<!doctype html>
+<html lang="fr" data-hud-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{isHome ? title : `${title} — Compagnon Star Citizen`}</title>
+  </head>
+  <body data-hud-theme={theme} class="min-h-screen flex flex-col">
+    <Header activeSection={sectionId} />
+
+    <main class="flex-1 w-full max-w-[1600px] mx-auto px-6 py-6">
+      {/* Bandeau horizontal compact de section (remplace la sidebar 3 colonnes) */}
+      {activeSection && (
+        <div class="mb-6 hud-panel-sm px-4 py-3 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-[var(--hud-font-mono)]">
+            <div class="flex items-center gap-2 text-[#94A3B8]">
+              <a href="/" class="hover:text-[var(--hud-accent)] no-underline text-[#94A3B8]">
+                ACCUEIL
+              </a>
+              <span class="opacity-50">/</span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--hud-accent)] font-semibold uppercase">
+                <SectionIcon section={activeSection.id} class="w-3.5 h-3.5 shrink-0" />
+                <span>{activeSection.code}. {activeSection.title}</span>
+              </span>
+            </div>
+          </div>
+
+          <nav aria-label="Fiches de la section" class="flex flex-wrap items-center gap-1.5">
+            {activeSection.pages.map((page, idx) => {
+              const isCurrent = page.slug === currentSlug;
+              return (
+                <a
+                  href={`/${page.slug}/`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class:list={[
+                    'px-3 py-1.5 text-xs font-[var(--hud-font-display)] uppercase tracking-[0.04em] border no-underline transition-colors [clip-path:var(--hud-clip-sm)]',
+                    isCurrent
+                      ? 'bg-[var(--hud-accent)] text-[#060A12] border-[var(--hud-accent)] font-bold'
+                      : 'bg-[#060A12]/70 text-[#CBD5E1] border-[var(--hud-border)] hover:border-[var(--hud-accent)] hover:text-[#F8FAFC]',
+                  ]}
+                >
+                  <span class="font-[var(--hud-font-mono)] opacity-70 mr-1.5">
+                    0{idx + 1}
+                  </span>
+                  {page.title}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+
+      <slot />
+
+      {/* Navigation Précédent / Suivant en bas de fiche */}
+      {(prevPage || nextPage) && (
+        <nav
+          aria-label="Navigation entre fiches"
+          class="mt-12 pt-6 border-t border-[var(--hud-border)] grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          <div>
+            {prevPage && (
+              <a
+                href={`/${prevPage.slug}/`}
+                class="hud-panel-sm p-4 flex flex-col gap-1 hover:bg-[#13233B] hover:border-[var(--hud-accent)] transition-colors no-underline"
+              >
+                <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#94A3B8]">
+                  ◀ FICHE PRÉCÉDENTE
+                </span>
+                <span class="font-[var(--hud-font-display)] font-bold text-sm uppercase tracking-wider text-[#F8FAFC]">
+                  {prevPage.title}
+                </span>
+              </a>
+            )}
+          </div>
+          <div class="sm:text-right">
+            {nextPage && (
+              <a
+                href={`/${nextPage.slug}/`}
+                class="hud-panel-sm p-4 flex flex-col gap-1 sm:items-end hover:bg-[#13233B] hover:border-[var(--hud-accent)] transition-colors no-underline"
+              >
+                <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent)]">
+                  FICHE SUIVANTE ▶
+                </span>
+                <span class="font-[var(--hud-font-display)] font-bold text-sm uppercase tracking-wider text-[#F8FAFC]">
+                  {nextPage.title}
+                </span>
+              </a>
+            )}
+          </div>
+        </nav>
+      )}
+
+      {/* Transition automatique au scroll vers la fiche suivante */}
+      {nextPage && (
+        <div
+          id="hud-autonext"
+          data-next-href={`/${nextPage.slug}/`}
+          class="mt-14 mb-4 hud-panel-sm p-4 border border-[var(--hud-border)] flex flex-col gap-2.5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#CBD5E1]">
+              <span class="w-2 h-2 rounded-full bg-[var(--hud-accent)]" aria-hidden="true"></span>
+              <span data-autonext-status>
+                CONTINUE DE SCROLLER POUR PASSER À : <strong class="text-[#F8FAFC]">{nextPage.title}</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              data-autonext-toggle
+              aria-pressed="true"
+              class="px-2.5 py-1 bg-[#060A12]/80 border border-[var(--hud-border)] hover:border-[var(--hud-accent)] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[var(--hud-accent)] cursor-pointer [clip-path:var(--hud-clip-sm)]"
+            >
+              AUTO-SCROLL : ON
+            </button>
+          </div>
+          <div class="w-full h-1.5 bg-[#060A12] border border-[var(--hud-border)]/60 overflow-hidden">
+            <div
+              data-autonext-bar
+              class="h-full w-0 bg-[var(--hud-accent)] transition-[width] duration-100 ease-linear"
+            ></div>
+          </div>
+        </div>
+      )}
+    </main>
+
+    <footer class="mt-10 border-t border-[var(--hud-border)] bg-[#060A12]/80">
+      <div class="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs font-[var(--hud-font-mono)] text-[#94A3B8]">
+        <span>COMPAGNON STAR CITIZEN // ALPHA 5.0 LIVE — 100 % LOCAL</span>
+        <div class="flex items-center gap-4">
+          <a href="/08-outils/03-glossaire-et-outils-externes/" class="hover:text-[var(--hud-accent)] no-underline text-[#94A3B8]">
+            [SITES &amp; OUTILS SC]
+          </a>
+          <span>{GUIDE_SECTIONS.length} ÉTAPES · {ALL_GUIDE_PAGES.length} FICHES</span>
+        </div>
+      </div>
+    </footer>
+
+    {/* Visionneuse plein écran native <dialog> pour toutes les images VisualCard */}
+    <dialog
+      id="hud-lightbox"
+      class="hud-lightbox p-0 m-auto bg-transparent border-0 max-w-[94vw] max-h-[92vh] overflow-visible"
+      aria-labelledby="hud-lightbox-title"
+    >
+      <div class="hud-panel border border-[var(--hud-border-strong)] bg-[#060A12]/95 p-3 sm:p-4 flex flex-col gap-3 max-w-[1400px]">
+        <div class="flex items-center justify-between gap-4 border-b border-[var(--hud-border)] pb-2.5">
+          <div>
+            <div id="hud-lightbox-subtitle" class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.14em] text-[var(--hud-accent)]"></div>
+            <h2 id="hud-lightbox-title" class="font-[var(--hud-font-display)] text-base sm:text-lg font-bold uppercase tracking-wider text-[#F8FAFC] m-0"></h2>
+          </div>
+          <button
+            type="button"
+            data-lightbox-close
+            aria-label="Fermer l'image agrandie"
+            class="px-3 py-1.5 bg-[#0C1626] hover:bg-[#13233B] border border-[var(--hud-border)] hover:border-[var(--hud-accent)] font-[var(--hud-font-mono)] text-xs text-[#E2E8F0] cursor-pointer [clip-path:var(--hud-clip-sm)]"
+          >
+            ✕ FERMER [ESC]
+          </button>
+        </div>
+        <div class="relative overflow-hidden bg-[#060A12] flex items-center justify-center">
+          <img
+            id="hud-lightbox-img"
+            src=""
+            alt=""
+            class="max-w-[90vw] max-h-[78vh] w-auto h-auto object-contain"
+          />
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      function initLightbox() {
+        const dialog = document.getElementById('hud-lightbox') as HTMLDialogElement | null;
+        const img = document.getElementById('hud-lightbox-img') as HTMLImageElement | null;
+        const titleEl = document.getElementById('hud-lightbox-title');
+        const subEl = document.getElementById('hud-lightbox-subtitle');
+        if (!dialog || !img || dialog.dataset.bound === 'true') return;
+        dialog.dataset.bound = 'true';
+
+        document.addEventListener('click', (e) => {
+          const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-open]');
+          if (trigger) {
+            img.src = trigger.dataset.lightboxSrc || '';
+            img.alt = trigger.dataset.lightboxAlt || '';
+            if (titleEl) titleEl.textContent = trigger.dataset.lightboxTitle || '';
+            if (subEl) subEl.textContent = trigger.dataset.lightboxSubtitle || '';
+            dialog.showModal();
+            return;
+          }
+          if ((e.target as HTMLElement | null)?.closest('[data-lightbox-close]') || e.target === dialog) {
+            dialog.close();
+          }
+        });
+      }
+
+      initLightbox();
+      document.addEventListener('astro:after-swap', initLightbox);
+
+      function initAutoNextScroll() {
+        const box = document.getElementById('hud-autonext');
+        if (!box || box.dataset.bound === 'true') return;
+        box.dataset.bound = 'true';
+
+        const nextHref = box.dataset.nextHref;
+        const bar = box.querySelector<HTMLElement>('[data-autonext-bar]');
+        const toggleBtn = box.querySelector<HTMLButtonElement>('[data-autonext-toggle]');
+        if (!nextHref || !bar || !toggleBtn) return;
+
+        const STORAGE_KEY = 'sc-guide-autonext-v1';
+        let enabled = true;
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'off') enabled = false;
+        } catch {}
+
+        const syncBtn = () => {
+          toggleBtn.setAttribute('aria-pressed', String(enabled));
+          toggleBtn.textContent = enabled ? 'AUTO-SCROLL : ON' : 'AUTO-SCROLL : OFF';
+          toggleBtn.classList.toggle('opacity-60', !enabled);
+          if (!enabled) resetProgress();
+        };
+
+        let hasScrolled = false;
+        let navigating = false;
+        let progress = 0;
+        let timer: number | null = null;
+
+        const isAtBottom = () =>
+          window.scrollY > 120 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+
+        const resetProgress = () => {
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+          progress = 0;
+          bar.style.width = '0%';
+        };
+
+        const goNext = () => {
+          if (navigating) return;
+          navigating = true;
+          bar.style.width = '100%';
+          window.location.href = nextHref;
+        };
+
+        const startFill = () => {
+          if (!enabled || !hasScrolled || navigating || timer !== null) return;
+          timer = window.setInterval(() => {
+            if (!enabled || !isAtBottom()) {
+              resetProgress();
+              return;
+            }
+            progress = Math.min(100, progress + 6);
+            bar.style.width = `${progress}%`;
+            if (progress >= 100) {
+              resetProgress();
+              goNext();
+            }
+          }, 95);
+        };
+
+        toggleBtn.addEventListener('click', () => {
+          enabled = !enabled;
+          try {
+            localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
+          } catch {}
+          syncBtn();
+        });
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            hasScrolled = true;
+            if (!enabled) return;
+            if (isAtBottom()) {
+              startFill();
+            } else {
+              resetProgress();
+            }
+          },
+          { passive: true }
+        );
+
+        // Un coup de molette supplémentaire tout en bas accélère la transition
+        window.addEventListener(
+          'wheel',
+          (e) => {
+            if (!enabled || navigating) return;
+            if (e.deltaY > 0 && isAtBottom()) {
+              hasScrolled = true;
+              progress = Math.min(100, progress + 25);
+              bar.style.width = `${progress}%`;
+              if (progress >= 100) {
+                resetProgress();
+                goNext();
+              } else {
+                startFill();
+              }
+            } else if (e.deltaY < 0) {
+              resetProgress();
+            }
+          },
+          { passive: true }
+        );
+
+        syncBtn();
+      }
+
+      initAutoNextScroll();
+      document.addEventListener('astro:after-swap', initAutoNextScroll);
+    </script>
+
+    <style>
+      .hud-lightbox::backdrop {
+        background: rgba(3, 7, 15, 0.86);
+        backdrop-filter: blur(6px);
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,270 @@
+---
+title: "Raffinage & Vente"
+description: "Transforme tes minerais et matériaux de salvage en profits doublés en Alpha 5.0 LIVE : choix parmi les 20 raffineries, top 3 méthodes à 45 %, tri sélectif Crafting T0 et vente optimale."
+section: "05-metiers"
+theme: "emerald"
+order: 5
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/img-hangar.webp"
+bannerAlt: "Hangar d'une station de raffinerie prêt pour le transfert de cargaison"
+tldr:
+  goal: "Doubler tes revenus de minage (et transformer ton salvage Rubble/Pieces/Salvage en CMAT) grâce au bon duo station + méthode à 45 %."
+  keyAction: "Applique le tri sélectif 5.0 (Work Order uniquement sur la qualité >750–800+, vente immédiate du reste à l'Ore Terminal) et choisis Dinyx, Ferron ou Pyrometric."
+  avoid: "Utiliser les hangars de Levski en Alpha 5.0 (bug critique pouvant engloutir vaisseau et cargaison malgré ses gros bonus)."
+externalTools:
+  - name: "SCMiner"
+    url: "https://scminer.rocks/"
+    tag: "20 RAFFINERIES"
+    desc: "Consulter les bonus exacts de chaque station (Stanton, Pyro, Nyx) et comparer les 9 méthodes."
+    accent: "emerald"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "MEILLEURS ACHETEURS"
+    desc: "Trouver en direct le terminal qui rachète ton Quantainium, Stileron, Savrilium ou CMAT au meilleur prix."
+    accent: "cyan"
+  - name: "SC Cargo Deck"
+    url: "https://sccargodeck.com/"
+    tag: "LOGISTIQUE"
+    desc: "Planifier le trajet de ton vaisseau cargo pour liquider plusieurs lots raffinés."
+    accent: "amber"
+  - name: "SCCrafter"
+    url: "https://sccrafter.com/"
+    tag: "QUALITÉ CRAFT"
+    desc: "Identifier quels lots haute qualité garder pour le crafting plutôt que de les vendre aux PNJ."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="info" label="20 RAFFINERIES" />
+  <HudBadge type="profit" label="PALIER 45 % MAX" />
+  <HudBadge type="warn" label="TRI QUALITÉ 5.0" />
+</div>
+
+L'**Alpha 5.0** compte **20 stations de raffinage** (`12` dans Stanton, `5` dans Pyro, `3` dans Nyx). Raffiner double en moyenne le gain de tes minerais de vaisseau et reste **obligatoire** pour transformer les débris de salvage (`Rubble`, `Pieces`, `Salvage`) en **CMAT** vendable.
+
+---
+
+## 1. Choisis ta stratégie de raffinage
+
+Sélectionne ton rythme de jeu pour retenir immédiatement la bonne méthode et le bon flux :
+
+<ProfileSwitcher
+  id="raffinage-mode-selector"
+  label="Quelle est ta fenêtre de jeu aujourd'hui ?"
+  options={[
+    {
+      id: "nuit",
+      eyebrow: "FIN DE SESSION // PROFIT MAX",
+      label: "Lancer avant de quitter",
+      hint: "Rendement 45 % et frais minimums (Dinyx / Ferron).",
+      accent: "emerald",
+    },
+    {
+      id: "rapide",
+      eyebrow: "MÊME JOURNÉE // 45 %",
+      label: "Enchaîner plusieurs runs",
+      hint: "Rotation rapide sans sacrifier le palier des 45 %.",
+      accent: "amber",
+    },
+    {
+      id: "crafting",
+      eyebrow: "CRAFTING T0 // QUALITÉ",
+      label: "Tri sélectif Alpha 5.0",
+      hint: "Isoler les lots >750–800+ et liquider le reste en brut.",
+      accent: "cyan",
+    },
+  ]}
+>
+  {/* PANNEAU NUIT */}
+  <div data-switcher-panel="nuit">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Dinyx Solventation"
+        subtitle="RENDEMENT 45,0 % · FRAIS TRÈS BAS"
+        image="/images/banner-minage.jpg"
+        imageAlt="Minerais extraits prêts pour le raffinage Dinyx Solventation"
+        verdict="PROFIT MAX"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Idéal en fin de soirée :</strong> durée très longue (<code>~19h</code> pour 32 SCU) mais coût dérisoire (<code>2 560 aUEC</code>) pour le rendement maximal.</li>
+          <li><strong>Tu récupères le lendemain :</strong> ton lot attend tranquillement en station jusqu'à ta prochaine connexion.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Ferron Exchange"
+        subtitle="RENDEMENT 45,0 % · FRAIS MODÉRÉS"
+        image="/images/spawn-everus-harbor.webp"
+        imageAlt="Station orbitale illuminée dans Stanton"
+        verdict="MEILLEUR COMPROMIS"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>2× plus rapide que Dinyx :</strong> <code>~9h 36m</code> pour 32 SCU avec le même rendement de <code>45,0 %</code>.</li>
+          <li><strong>Référence polyvalente :</strong> parfaite si tu rejoues le lendemain matin.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU RAPIDE */}
+  <div data-switcher-panel="rapide" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Pyrometric Chromalysis"
+        subtitle="RENDEMENT 45,0 % · ~3H 44M (32 SCU)"
+        image="/images/img-port-tressler.webp"
+        imageAlt="Station orbitale Port Tressler pour le raffinage rapide"
+        verdict="RAPIDE & 45 %"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Zéro compromis sur le rendement :</strong> conserve les <code>45,0 %</code> de sortie malgré une durée divisée par 5 face à Dinyx.</li>
+          <li><strong>Rentable sur minerais chers :</strong> le léger surcoût de frais est vite absorbé sur du Quantainium, Stileron ou Savrilium.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Méthodes d'urgence (38,25 % / 31,5 %)"
+        subtitle="GASKIN · CORMACK · XCR REACTION"
+        image="/images/banner-stanton.jpg"
+        imageAlt="Transit rapide entre stations dans Stanton"
+        verdict="URGENCE SEULEMENT"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>À réserver aux urgences :</strong> <em>Gaskin Process</em> (<code>38,25 %</code>) ou <em>XCR Reaction</em> (<code>31,5 %</code>, quasi instantané) sacrifient beaucoup de matière.</li>
+          <li><strong>Comparatif complet :</strong> retrouve les 9 méthodes sur <strong>SCMiner</strong> dans le rail de droite.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU CRAFTING */}
+  <div data-switcher-panel="crafting" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Branche A : Work Order Qualité"
+        subtitle="SEUIL >750 / 800+ · CRAFTING T0"
+        image="/images/img-prospector.webp"
+        imageAlt="MISC Prospector revenant avec une soute de minerais triés"
+        verdict="HAUTE QUALITÉ"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Cochage sélectif :</strong> au terminal de raffinerie, coche <strong>uniquement</strong> les minerais haute qualité (<code>&gt;750</code> ou <code>800+</code>) pour ton ordre de raffinage.</li>
+          <li><strong>Préserve la pureté :</strong> évite de diluer tes meilleurs lots avec du minerai médiocre.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Branche B : Vente directe Ore Terminal"
+        subtitle="BASSE QUALITÉ · CASH IMMÉDIAT"
+        image="/images/img-golem.webp"
+        imageAlt="Drake Golem liquidant ses minerais basse qualité à l'Ore Terminal"
+        verdict="ZÉRO ATTENTE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Liquidation instantanée :</strong> passe ensuite à l'<code>Ore Terminal</code>, sélectionne ton vaisseau minier et vends immédiatement tout le reste basse qualité pour du cash direct.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Le circuit complet en 4 étapes
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Choisis une raffinerie à bonus"
+    subtitle="MIC-L5 · MIC-L2 · ARC-L1 (20 STATIONS)"
+    image="/images/img-baijini.webp"
+    imageAlt="Station orbitale de raffinage dans le système Stanton"
+    verdict="BONUS +%"
+    verdictTone="emerald"
+  >
+    Le bonus de la station s'ajoute au rendement de base ! Dans Stanton, <strong>MIC-L5</strong> (Titanium <code>+13 %</code>, Bexalite <code>+12 %</code>, Borase <code>+9 %</code>) et <strong>MIC-L2</strong> (Bexalite/Gold/Tungsten <code>+9 %</code>) dominent. Vérifie le tableau exact de ton minerai sur <strong>SCMiner</strong>.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Lance ton Work Order sélectif"
+    subtitle="TRI QUALITÉ 5.0 + MÉTHODE 45 %"
+    image="/images/img-mole.webp"
+    imageAlt="ARGO MOLE déchargeant ses sacs de minerai pour un Work Order"
+    verdict="45 % MAX"
+    verdictTone="cyan"
+  >
+    Isole tes lots haute qualité en <em>Work Order</em> avec <strong>Dinyx</strong>, <strong>Ferron</strong> ou <strong>Pyrometric</strong>, puis liquide instantanément les résidus basse qualité à l'<code>Ore Terminal</code>.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Transfère dans un transporteur"
+    subtitle="CARGO ADAPTÉ AU VOLUME RAFFINÉ"
+    image="/images/img-c2-hercules.webp"
+    imageAlt="Crusader C2 Hercules prêt à charger des lots raffinés"
+    verdict="TRANSPORT"
+    verdictTone="amber"
+  >
+    Une fois l'ordre terminé, charge-le directement dans la soute d'un vaisseau cargo (<em>Cutlass</em>, <em>Taurus</em>, <em>Starlancer MAX</em>, <em>C2</em>) pour regrouper plusieurs ordres en un seul trajet de vente.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Vends au meilleur terminal"
+    subtitle="JUSQU'À 170 000 aUEC / SCU"
+    image="/images/spawn-orison.webp"
+    imageAlt="Plateformes commerciales d'Orison pour la vente finale"
+    verdict="LIQUIDATION"
+    verdictTone="emerald"
+  >
+    Pics de vente LIVE 5.0 : <strong>Quantainium</strong> à <em>Orison</em> (<code>170k/SCU</code>), <strong>Stileron</strong> à <em>Deakins Research Outpost</em> (<code>150k/SCU</code>), <strong>Savrilium</strong> à <em>The Golden Riviera</em> (Pyro, <code>150k/SCU</code>) et <strong>CMAT</strong> à <em>MIC-L5 / HUR-L4</em> (<code>13k/SCU</code>).
+  </VisualCard>
+</div>
+
+---
+
+## 3. Alerte station & astuce Pyro / Nyx
+
+<HudAccordion title="ALERTE 5.0 : pourquoi éviter Levski malgré ses meilleurs bonus ?" tag="DANGER" tone="red">
+  Sur le papier, <strong>Levski (Nyx)</strong> est la meilleure raffinerie du jeu (bonus positifs partout : <code>+10 % Ice</code>, <code>+9 % Tin / CM Rubble</code>, <code>+8 % CM Salvage</code>, zéro pénalité). En pratique, en Alpha 5.0, le trajet expose aux pirates vers Stanton et surtout au <strong>bug des hangars de Levski</strong> qui peut engloutir ton vaisseau et ta soute. Privilégie <strong>MIC-L5</strong>, <strong>MIC-L2</strong> ou <strong>ARC-L1</strong> en attendant le correctif.
+</HudAccordion>
+
+<HudAccordion title="Profil des raffineries de Pyro & passerelles Nyx" tag="INFO 5.0" tone="cyan">
+  Les 5 raffineries de <strong>Pyro</strong> (<em>Checkmate</em>, <em>Orbituary</em>, <em>Ruin Station</em>, <em>Stanton GW</em>, <em>Nyx GW</em>) et les 2 passerelles de Nyx partagent un profil orienté <code>Tungsten +4 %</code>, <code>Quantainium +2 %</code> et <code>Laranite +2 %</code>, mais pénalisent fortement l'Agricium, le Copper et le Gold.
+</HudAccordion>
+
+---
+
+## 4. Checklist Raffinage & Vente
+
+<Checklist
+  id="checklist-metiers-raffinage"
+  title="Checklist Raffinage Sélectif & Liquidation"
+  items={[
+    "Station choisie selon le bonus positif du minerai visé (ex. MIC-L5, MIC-L2, ARC-L1 ; éviter Levski en 5.0)",
+    "Tri Crafting 5.0 appliqué : lots >750–800+ en Work Order, reste basse qualité vendu à l'Ore Terminal",
+    "Méthode du palier 45 % sélectionnée (Dinyx, Ferron ou Pyrometric selon la fenêtre de jeu)",
+    "Lots terminés transférés dans un cargo de capacité suffisante",
+    "Prix et demande vérifiés sur UEX avant la vente finale (Orison, Deakins, Golden Riviera, MIC-L5)"
+  ]}
+/>

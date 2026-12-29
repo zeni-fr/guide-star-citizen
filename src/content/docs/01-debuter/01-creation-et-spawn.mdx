@@ -1,0 +1,312 @@
+---
+title: "Création & Spawn"
+description: "Choisis ton point de départ idéal dans Stanton, Pyro ou Nyx et adopte les 4 réflexes visuels pour bien démarrer ta session."
+section: "01-debuter"
+theme: "cyan"
+order: 1
+status: "complete"
+difficulty: "Débutant"
+readingTime: "2 min"
+banner: "/images/banner-stanton.jpg"
+bannerAlt: "Vue panoramique du système Stanton dans Star Citizen"
+tldr:
+  goal: "Choisir ta Primary Residence (verrouillée jusqu'au prochain patch majeur) sans te piéger dans des trajets interminables."
+  keyAction: "Décolle vite vers la station orbitale au-dessus de ta ville (Everus ou Port Tressler) et transfère ton imprint médical."
+  avoid: "Rester basé en ville (métro + atmosphère à chaque mort) ou choisir Orison / PSS Delta si tu débutes."
+externalTools:
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "CARTE 3 SYSTÈMES"
+    desc: "Carte interactive des villes, boutiques et stations (Stanton, Pyro, Nyx I)."
+    accent: "cyan"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "EXPLORATION"
+    desc: "Guides visuels des planètes, lunes, climats et repères de navigation."
+    accent: "emerald"
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "ÉQUIPEMENT"
+    desc: "Savoir immédiatement où acheter ton armure, ton arme ou ton boîtier mobiGlas."
+    accent: "amber"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Vérifier en direct les pannes connues (RRR, hangars, auto-loading)."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="info" label="STANTON · PYRO · NYX" />
+  <HudBadge type="profit" label="20 000 aUEC DÉPART" />
+  <HudBadge type="info" label="GUIDE VISUEL" />
+</div>
+
+Ta **Primary Residence** fixe ton point d'apparition initial et l'entrepôt de départ de tes vaisseaux. Bonne nouvelle : ton **point de réapparition médical (*imprint*)** peut ensuite être déplacé à tout moment vers une station orbitale.
+
+---
+
+## 1. Choisis ton point de départ
+
+Clique sur le système qui correspond à ton style de jeu pour n'afficher que les lieux pertinents :
+
+<ProfileSwitcher
+  id="spawn-selector"
+  label="Choisis ton système de départ"
+  options={[
+    {
+      id: "stanton",
+      eyebrow: "SÉCURISÉ // RECOMMANDÉ",
+      label: "Débuter dans Stanton",
+      hint: "Idéal pour apprendre, sécurisé et complet.",
+      accent: "cyan",
+    },
+    {
+      id: "pyro",
+      eyebrow: "HORS-LA-LOI // PVP",
+      label: "Action directe dans Pyro",
+      hint: "Stations orbitales sans métro, zéro sécurité.",
+      accent: "red",
+    },
+    {
+      id: "nyx",
+      eyebrow: "FRONTIÈRE // EXPLORATION",
+      label: "Aventure dans Nyx",
+      hint: "Ambiance frontière, raffinerie et accès Nyx I.",
+      accent: "amber",
+    },
+  ]}
+>
+  {/* PANNEAU STANTON */}
+  <div data-switcher-panel="stanton">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Lorville"
+        subtitle="HURSTON · STATION : EVERUS HARBOR"
+        image="/images/spawn-lorville.webp"
+        imageAlt="Skyline industrielle de Lorville sur Hurston"
+        verdict="RECOMMANDÉ"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Position centrale</strong> : trajets courts vers tout Stanton.</li>
+          <li><strong>Concession sur place</strong> (New Deal &amp; locations) et garages véhicules.</li>
+          <li><strong>Point faible</strong> : métro obligatoire tant que tu n'es pas basé à Everus.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="New Babbage"
+        subtitle="MICROTECH · STATION : PORT TRESSLER"
+        image="/images/spawn-new-babbage.webp"
+        imageAlt="Ville futuriste enneigée de New Babbage sur microTech"
+        verdict="ALTERNATIVE"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Hangars propres</strong> et accès terrestre très simple pour sortir un véhicule.</li>
+          <li><strong>Boutiques complètes</strong> (boîtiers mobiGlas, armures, armes).</li>
+          <li><strong>Point faible</strong> : planète excentrée et tempêtes glaciales.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Area18"
+        subtitle="ARCCORP · STATION : BAIJINI POINT"
+        image="/images/spawn-area18.webp"
+        imageAlt="Mégalopole lumineuse d'Area18 sur ArcCorp"
+        verdict="HUB DENSE"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>Sortie d'atmosphère rapide</strong> et trajet hôpital → hangar très court.</li>
+          <li><strong>Ambiance cyberpunk</strong> et commerces concentrés sur la place.</li>
+          <li><strong>Point faible</strong> : repérage moins évident pour une première session.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Orison"
+        subtitle="CRUSADER · STATION : SERAPHIM STATION"
+        image="/images/spawn-orison.webp"
+        imageAlt="Plateformes flottantes d'Orison dans les nuages de Crusader"
+        verdict="DÉCONSEILLÉ"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Visuellement splendide</strong> et siège des vaisseaux Crusader.</li>
+          <li><strong>À éviter au début</strong> : sortie d'atmosphère très longue, navettes lentes et nuages gourmands en FPS.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU PYRO */}
+  <div data-switcher-panel="pyro" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Orbituary"
+        subtitle="STATION ORBITALE CENTRALE · PYRO"
+        image="/images/spawn-orbituary.webp"
+        imageAlt="Station orbitale Orbituary dans le système Pyro"
+        verdict="RAPIDE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Zéro métro, zéro atmosphère</strong> : du lit au hangar en quelques secondes.</li>
+          <li><strong>Position centrale</strong> pour rayonner dans Pyro et les <em>Contested Zones</em>.</li>
+          <li><strong>Risque</strong> : aucune loi, PvP possible dès la sortie de station.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Ruin Station"
+        subtitle="ORBITE DE TERMINUS · PYRO"
+        image="/images/spawn-ruin-station.webp"
+        imageAlt="Ruin Station en orbite de Terminus dans Pyro"
+        verdict="VÉTÉRANS PVP"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Base avancée</strong> très fréquentée pour les combats et le loot endgame.</li>
+          <li><strong>Environnement hostile</strong> : réservé aux joueurs déjà équipés et prêts au PvP.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU NYX */}
+  <div data-switcher-panel="nyx" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Levski"
+        subtitle="DELAMAR · HUB FRONTALIER NYX"
+        image="/images/spawn-levski.webp"
+        imageAlt="Complexe minier de Levski sur l'astéroïde Delamar dans Nyx"
+        verdict="HUB FRONTIÈRE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Zone armistice stricte</strong> protégée par des tourelles lourdes.</li>
+          <li><strong>Raffinerie sur place</strong> et accès rapide aux Jump Gates Stanton / Pyro.</li>
+          <li><strong>Attention</strong> : patrouilles Vanduul présentes dans le système.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Stations PSS & Pyro Gateway"
+        subtitle="ORBITE DE NYX I · ALTERNATIVES CALMES"
+        image="/images/img-delamar.webp"
+        imageAlt="Astéroïde Delamar et orbite frontalière dans le système Nyx"
+        verdict="ACCÈS NYX I"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>PSS Alpha / Lambda / Theta</strong> : calmes et à 1–3 min de vol de Nyx I.</li>
+          <li><strong>Pyro Gateway (Nyx)</strong> : boutiques complètes, raffinerie et composants <em>stealth</em>.</li>
+          <li><strong>Évite PSS Delta</strong> temporairement (congestion et pannes RRR).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Tes 4 premiers réflexes au démarrage
+
+Une fois ton personnage créé, suis simplement ce parcours visuel pour être opérationnel en moins de 10 minutes :
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Équipe-toi au Kiosk"
+    subtitle="CHAMBRE & TERMINAL DE STOCKAGE"
+    image="/images/img-fps.webp"
+    imageAlt="Équipement de combinaison et armure au Storage Access Kiosk"
+    verdict="INVENTAIRE"
+    verdictTone="cyan"
+  >
+    Ouvre le <strong>Storage Access Kiosk</strong> de ton hangar ou de la zone de spawn pour récupérer ta combinaison, ton casque et vérifier tes <strong>20 000 aUEC</strong> de départ.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Monte en station orbitale"
+    subtitle="EVERUS HARBOR OU PORT TRESSLER"
+    image="/images/spawn-everus-harbor.webp"
+    imageAlt="Station orbitale Everus Harbor au-dessus d'Hurston"
+    verdict="GAIN DE TEMPS"
+    verdictTone="emerald"
+  >
+    Quitte l'atmosphère dès ton premier vol et pose-toi sur la <strong>station orbitale</strong> juste au-dessus de ta ville. Fini les trajets en métro à chaque session !
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Transfère ton Imprint"
+    subtitle="CLINIQUE MÉDICALE DE LA STATION"
+    image="/images/spawn-regeneration.png"
+    imageAlt="Lit médical de régénération dans une clinique Star Citizen"
+    verdict="ESSENTIEL"
+    verdictTone="amber"
+  >
+    Passe à la clinique de la station et enregistre ton <strong>imprint médical</strong> sur la borne : en cas de mort, tu réapparaîtras directement en orbite à 30 secondes de ton hangar.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Lance ta première mission"
+    subtitle="PRÊT POUR LE VERSE"
+    image="/images/banner-starter-avenger-titan.jpg"
+    imageAlt="Aegis Avenger Titan prêt au décollage"
+    verdict="EN ROUTE"
+    verdictTone="cyan"
+  >
+    Ton vaisseau est prêt et ton respawn sécurisé. Tu peux enchaîner sur la fiche <a href="/01-debuter/05-decollage-vol-et-atterrissage/">Décollage &amp; Vol</a> ou ouvrir <strong>Location Finder</strong> dans le rail de droite pour repérer les boutiques.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Points d'attention Alpha 5.0
+
+Clique uniquement si tu prévois de quitter Stanton :
+
+<HudAccordion title="Règle vitale d'imprint sur Pyro & Nyx I" tag="SURVIE" tone="amber">
+  Sur <strong>Nyx I</strong>, les cliniques de surface soignent tes blessures mais <strong>n'enregistrent pas d'imprint</strong>, et il n'existe aucun service RRR (carburant/réparation) au sol. Fixe toujours ton respawn sur une station orbitale (<em>Levski</em>, <em>PSS Alpha/Lambda/Theta</em>, <em>Pyro Gateway</em> ou <em>Orbituary</em>) avant d'atterrir.
+</HudAccordion>
+
+<HudAccordion title="Alerte temporaire : éviter PSS Delta & auto-loading" tag="ALPHA 5.0" tone="red">
+  <ul>
+    <li><strong>PSS Delta (Nyx I)</strong> : forte congestion et services RRR souvent hors service — préfère <em>PSS Alpha/Lambda/Theta</em> ou <em>Levski</em>.</li>
+    <li><strong>Auto-loading cargo</strong> : signalé instable sur <em>Baijini Point</em> et <em>Seraphim Station</em> (consulte <em>RSI Known Issues</em> dans le rail de droite pour le statut en direct).</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist de premier démarrage
+
+<Checklist
+  id="checklist-creation-spawn"
+  title="Mise en place initiale du personnage"
+  items={[
+    "Choisir Lorville (recommandé) ou New Babbage (alternative) comme Primary Residence",
+    "Récupérer combinaison et casque dans le Storage Access Kiosk",
+    "Décoller vers la station orbitale liée (Everus Harbor ou Port Tressler)",
+    "Transférer son imprint médical à la clinique de la station",
+    "Avant d'aller vers Pyro ou Nyx I, fixer un imprint sur une station orbitale calme"
+  ]}
+/>

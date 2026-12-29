@@ -1,0 +1,307 @@
+---
+title: Compagnon Star Citizen — Guide Complet Alpha 5.0
+description: Guide tactique visuel de A à Z pour Star Citizen (Stanton, Pyro & Nyx) — parcours De Zéro à Pro.
+theme: cyan
+status: complete
+---
+
+import HudBadge from '../../components/HudBadge.astro';
+import HudCard from '../../components/HudCard.astro';
+import VisualCard from '../../components/VisualCard.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
+import Keybind from '../../components/Keybind.astro';
+import { GUIDE_SECTIONS } from '../../data/navigation';
+
+{/* GRAND PANORAMA SPATIAL HUD */}
+<section class="relative overflow-hidden hud-panel p-6 sm:p-10 mb-8 border border-[var(--hud-border-strong)]">
+  {/* Fond photo HD Stanton (Port Tressler / microTech) */}
+  <img
+    src="/images/banner-stanton.jpg"
+    alt="Station orbitale Port Tressler au-dessus de microTech dans le système Stanton"
+    loading="eager"
+    decoding="async"
+    class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-35"
+  />
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060A12] via-[#060A12]/80 to-[#060A12]/35"
+    aria-hidden="true"
+  />
+
+  {/* Fond panorama spatial vectoriel SVG */}
+  <svg
+    class="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+    viewBox="0 0 1400 460"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <radialGradient id="sc-planet-glow" cx="78%" cy="48%" r="42%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+        <stop offset="55%" stop-color="#0C1626" stop-opacity="0.1" />
+        <stop offset="100%" stop-color="#060A12" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="sc-amber-sun" cx="92%" cy="18%" r="28%">
+        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#060A12" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <rect width="1400" height="460" fill="url(#sc-planet-glow)" />
+    <rect width="1400" height="460" fill="url(#sc-amber-sun)" />
+
+    {/* Orbites tactiques */}
+    <ellipse cx="1060" cy="240" rx="340" ry="115" transform="rotate(-14 1060 240)" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="6 6" />
+    <ellipse cx="1060" cy="240" rx="220" ry="74" transform="rotate(-14 1060 240)" fill="none" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="1" />
+    <circle cx="1060" cy="240" r="112" fill="#081324" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" />
+    <path d="M 960 210 Q 1060 265 1168 228" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" />
+
+    {/* Réticule HUD de visée orbitale */}
+    <g stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1">
+      <line x1="1060" y1="95" x2="1060" y2="118" />
+      <line x1="1060" y1="362" x2="1060" y2="385" />
+      <line x1="915" y1="240" x2="938" y2="240" />
+      <line x1="1182" y1="240" x2="1205" y2="240" />
+      <circle cx="1235" cy="148" r="5" fill="#F59E0B" stroke="none" />
+      <circle cx="875" cy="298" r="3.5" fill="#38BDF8" stroke="none" />
+    </g>
+
+    {/* Repères de télémétrie */}
+    <g fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="11" opacity="0.75">
+      <text x="955" y="92">SYS // STANTON-IV (MICROTECH)</text>
+      <text x="1248" y="152" fill="#F59E0B">JP-PYRO [ACTIF]</text>
+      <text x="820" y="318">ORBITAL-REF // 04.82 GM</text>
+    </g>
+  </svg>
+
+  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-8">
+      <div class="hud-badge-row">
+        <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+        <HudBadge type="info" label="STANTON · PYRO · NYX" />
+        <HudBadge type="profit" label="36 FICHES VISUELLES" />
+      </div>
+
+      <h1 class="font-[var(--hud-font-display)] text-3xl sm:text-5xl font-bold uppercase tracking-[0.06em] text-[#F8FAFC] leading-tight mb-4 border-l-4 border-[var(--hud-accent)] pl-4">
+        COMPAGNON STAR CITIZEN
+      </h1>
+
+      <p class="text-[#CBD5E1] text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
+        Votre mémo opérationnel de <strong class="text-[#F8FAFC]">A à Z</strong> conçu pour le second écran : procédures de vol Master Modes, métiers rentables en aUEC, survie médicale, combat spatial et checklists pré-vol interactives.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/01-debuter/06-controles-et-reglages/" class="hud-btn hud-btn--primary">
+          ▶ Commencer (Étape 01)
+        </a>
+        <a href="/01-debuter/05-decollage-vol-et-atterrissage/" class="hud-btn">
+          ✈ Accès Page Pilote (Vol)
+        </a>
+        <a href="/08-outils/03-glossaire-et-outils-externes/" class="hud-btn">
+          ◈ Sites &amp; Outils SC
+        </a>
+      </div>
+    </div>
+
+    {/* Panneau télémétrie rapide à droite */}
+    <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+      <div class="bg-[#060A12]/80 border border-[var(--hud-border)] p-4 [clip-path:var(--hud-clip-sm)]">
+        <div class="font-[var(--hud-font-mono)] text-[11px] text-[#94A3B8] uppercase">ARCHITECTURE</div>
+        <div class="font-[var(--hud-font-display)] text-2xl font-bold text-[#38BDF8] mt-1">7 ÉTAPES</div>
+        <div class="font-[var(--hud-font-mono)] text-[11px] text-[#CBD5E1] mt-1">36 fiches ordonnées</div>
+      </div>
+
+      <div class="bg-[#060A12]/80 border border-[var(--hud-border)] p-4 [clip-path:var(--hud-clip-sm)]">
+        <div class="font-[var(--hud-font-mono)] text-[11px] text-[#94A3B8] uppercase">VISUELS OFFICIELS</div>
+        <div class="font-[var(--hud-font-display)] text-2xl font-bold text-[#10B981] mt-1">112 IMAGES</div>
+        <div class="font-[var(--hud-font-mono)] text-[11px] text-[#CBD5E1] mt-1">Zoom plein écran inclus</div>
+      </div>
+
+      <div class="col-span-2 bg-[#060A12]/80 border border-[var(--hud-border)] p-4 [clip-path:var(--hud-clip-sm)] flex items-center justify-between gap-3">
+        <div>
+          <div class="font-[var(--hud-font-mono)] text-[11px] text-[#F59E0B] uppercase">RECHERCHE INSTANTANÉE</div>
+          <div class="text-xs text-[#CBD5E1] mt-0.5">Accédez à n'importe quelle fiche depuis le clavier</div>
+        </div>
+        <Keybind keys={["Ctrl", "K"]} />
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* PARCOURS GUIDÉ : DE ZÉRO À PRO (INSPIRÉ DU GUIDE COMPLET DE THE LORD TYLER) */}
+<section aria-labelledby="zero-to-pro-heading" class="mb-10">
+  <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+    <div>
+      <div class="font-[var(--hud-font-mono)] text-xs uppercase tracking-[0.12em] text-[#10B981]">
+        // PARCOURS PROGRESSIF RECOMMANDÉ
+      </div>
+      <h2 id="zero-to-pro-heading" class="font-[var(--hud-font-display)] text-xl sm:text-2xl font-bold uppercase tracking-[0.06em] text-[#F8FAFC] m-0">
+        De ZÉRO à PRO — Ton Parcours en 6 Étapes
+      </h2>
+    </div>
+    <a
+      href="https://www.youtube.com/watch?v=3Y_pxwT6MB4"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#EF4444]/15 border border-[#EF4444]/50 hover:border-[#EF4444] text-xs font-[var(--hud-font-mono)] text-[#FCA5A5] hover:text-[#F8FAFC] no-underline transition-colors [clip-path:var(--hud-clip-sm)]"
+    >
+      <span>▶</span>
+      <span>VIDÉO RÉFÉRENCE : DE ZÉRO À PRO (THE LORD TYLER) ↗</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <VisualCard
+      step="ÉTAPE 01"
+      title="Premiers Pas & Spawn"
+      subtitle="CHOIX DE RÉSIDENCE & MOBIGLAS"
+      image="/images/spawn-lorville.webp"
+      imageAlt="Skyline de Lorville sur Hurston dans Star Citizen"
+      verdict="DÉPART"
+      verdictTone="cyan"
+    >
+      <p class="mb-2.5">Choisis une résidence pratique dans Stanton, prends en main ton mobiGlas et configure tes touches sans perdre de temps.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/01-debuter/01-creation-et-spawn/" class="text-xs font-[var(--hud-font-mono)] text-[#38BDF8] hover:underline">→ Création &amp; Spawn</a>
+        <a href="/01-debuter/02-interface-et-mobiglas/" class="text-xs font-[var(--hud-font-mono)] text-[#38BDF8] hover:underline">→ mobiGlas</a>
+      </div>
+    </VisualCard>
+
+    <VisualCard
+      step="ÉTAPE 02"
+      title="Réglages & Équipement"
+      subtitle="CONFORT DE JEU & INVENTAIRE"
+      image="/images/img-fps.webp"
+      imageAlt="Équipement et armement de personnage Star Citizen"
+      verdict="PRÉPARATION"
+      verdictTone="cyan"
+    >
+      <p class="mb-2.5">Optimise tes options graphiques/AZERTY et récupère combinaison, Multi-Tool et kit médical au Kiosk.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/01-debuter/06-controles-et-reglages/" class="text-xs font-[var(--hud-font-mono)] text-[#38BDF8] hover:underline">→ Contrôles</a>
+        <a href="/01-debuter/03-inventaire-et-equipement/" class="text-xs font-[var(--hud-font-mono)] text-[#38BDF8] hover:underline">→ Inventaire</a>
+      </div>
+    </VisualCard>
+
+    <VisualCard
+      step="ÉTAPE 03"
+      title="Hangar, Vol & Quantum"
+      subtitle="ASOP · MASTER MODES · STARMAP"
+      image="/images/img-hangar.webp"
+      imageAlt="Vaisseau stationné dans un hangar Star Citizen"
+      verdict="ESSENTIEL"
+      verdictTone="emerald"
+    >
+      <p class="mb-2.5">Appelle ton vaisseau sur borne ASOP, maîtrise le décollage ATC, les modes SCM/NAV et le Saut Quantique.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/01-debuter/04-hangars-et-asop/" class="text-xs font-[var(--hud-font-mono)] text-[#10B981] hover:underline">→ Hangars</a>
+        <a href="/01-debuter/05-decollage-vol-et-atterrissage/" class="text-xs font-[var(--hud-font-mono)] text-[#10B981] hover:underline">→ Vol &amp; QT</a>
+        <a href="/02-univers/01-starmap-et-navigation/" class="text-xs font-[var(--hud-font-mono)] text-[#10B981] hover:underline">→ Starmap</a>
+      </div>
+    </VisualCard>
+
+    <VisualCard
+      step="ÉTAPE 04"
+      title="Survie & Imprint Médical"
+      subtitle="SANTÉ · CLINIQUE · LOI"
+      image="/images/spawn-regeneration.png"
+      imageAlt="Lit médical de régénération dans une clinique Star Citizen"
+      verdict="SURVIE"
+      verdictTone="amber"
+    >
+      <p class="mb-2.5">Déplace ton respawn en station orbitale, gère l'hydratation/température et évite les pièges du CrimeStat.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/03-survie-loi/01-besoins-et-environnements/" class="text-xs font-[var(--hud-font-mono)] text-[#F59E0B] hover:underline">→ Survie</a>
+        <a href="/03-survie-loi/02-systeme-medical/" class="text-xs font-[var(--hud-font-mono)] text-[#F59E0B] hover:underline">→ Médical</a>
+      </div>
+    </VisualCard>
+
+    <VisualCard
+      step="ÉTAPE 05"
+      title="Gagner tes Premiers aUEC"
+      subtitle="MISSIONS · CARGO · MINAGE · SALVAGE"
+      image="/images/img-cargo.webp"
+      imageAlt="Transport de fret et caisses SCU dans Star Citizen"
+      verdict="RENTABLE"
+      verdictTone="emerald"
+    >
+      <p class="mb-2.5">Lance tes premières boucles lucratives sans risque : hauling, bunkers FPS, minage ou salvage en location.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/05-metiers/01-missions-debutant/" class="text-xs font-[var(--hud-font-mono)] text-[#10B981] hover:underline">→ Missions</a>
+        <a href="/05-metiers/03-cargo-et-hauling/" class="text-xs font-[var(--hud-font-mono)] text-[#10B981] hover:underline">→ Cargo</a>
+        <a href="/05-metiers/04-minage-complet/" class="text-xs font-[var(--hud-font-mono)] text-[#10B981] hover:underline">→ Minage</a>
+      </div>
+    </VisualCard>
+
+    <VisualCard
+      step="ÉTAPE 06"
+      title="Passer au Niveau PRO"
+      subtitle="FITTING · VAISSEAUX · PYRO & ENDGAME"
+      image="/images/img-polaris.webp"
+      imageAlt="Corvette RSI Polaris en vol spatial dans Star Citizen"
+      verdict="ENDGAME"
+      verdictTone="red"
+    >
+      <p class="mb-2.5">Améliore tes composants (via Erkul), achète tes vaisseaux en aUEC et pars à la conquête de Pyro, Nyx et du PvP.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/04-vaisseaux/02-composants-et-fitting/" class="text-xs font-[var(--hud-font-mono)] text-[#EF4444] hover:underline">→ Fitting</a>
+        <a href="/04-vaisseaux/05-progression-achat-vaisseaux/" class="text-xs font-[var(--hud-font-mono)] text-[#EF4444] hover:underline">→ Vaisseaux</a>
+        <a href="/07-endgame/01-meta-rentabilite-auec/" class="text-xs font-[var(--hud-font-mono)] text-[#EF4444] hover:underline">→ Endgame</a>
+      </div>
+    </VisualCard>
+  </div>
+</section>
+
+{/* SECTION DALLES DE NAVIGATION BENTO — 8 PILIERS */}
+<section aria-labelledby="bento-pillars-heading">
+  <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+    <div>
+      <div class="font-[var(--hud-font-mono)] text-xs uppercase tracking-[0.12em] text-[var(--hud-accent)]">
+        // MODULES OPÉRATIONNELS
+      </div>
+      <h2 id="bento-pillars-heading" class="font-[var(--hud-font-display)] text-xl sm:text-2xl font-bold uppercase tracking-[0.06em] text-[#F8FAFC] m-0">
+        Navigation Chronologique — 7 Étapes
+      </h2>
+    </div>
+    <span class="font-[var(--hud-font-mono)] text-xs text-[#94A3B8]">
+      DE ZÉRO À PRO · 36 FICHES
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+    {GUIDE_SECTIONS.map((sec, idx) => {
+      const spanClass = idx < 2 ? 'lg:col-span-6' : idx < 5 ? 'lg:col-span-4' : 'lg:col-span-6';
+      const targetHref = `/${sec.pages[0].slug}/`;
+
+      return (
+        <HudCard
+          eyebrow={`ÉTAPE ${sec.code} // ${sec.shortTitle.toUpperCase()}`}
+          title={sec.title}
+          meta={`${sec.pages.length} FICHES`}
+          accent={sec.theme}
+          href={targetHref}
+          class={spanClass}
+        >
+          <div class="flex items-start gap-3 mb-3">
+            <span class="w-9 h-9 shrink-0 flex items-center justify-center bg-[#060A12]/80 border border-[var(--hud-border-strong)] text-[var(--hud-accent)] [clip-path:var(--hud-clip-sm)]">
+              <SectionIcon section={sec.id} class="w-5 h-5" />
+            </span>
+            <p class="m-0">{sec.description}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--hud-border)]/60">
+            {sec.pages.slice(0, 4).map((p) => (
+              <span class="font-[var(--hud-font-mono)] text-[11px] px-2 py-0.5 bg-[#060A12]/70 border border-[var(--hud-border)] text-[#CBD5E1]">
+                {p.isPilot ? `★ ${p.title}` : p.title}
+              </span>
+            ))}
+            {sec.pages.length > 4 && (
+              <span class="font-[var(--hud-font-mono)] text-[11px] px-2 py-0.5 text-[var(--hud-accent)]">
+                +{sec.pages.length - 4} autres
+              </span>
+            )}
+          </div>
+        </HudCard>
+      );
+    })}
+  </div>
+</section>

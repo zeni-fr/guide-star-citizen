@@ -1,0 +1,103 @@
+---
+title: Styleguide HUD mobiGlas — Validation DA
+description: Page de test unique pour valider la Direction Artistique mobiGlas Pur, les 4 thèmes contextuels et tous les composants HUD.
+theme: cyan
+status: styleguide
+---
+
+import ThemeSwitcherDemo from '../../components/ThemeSwitcherDemo.astro';
+import Keybind from '../../components/Keybind.astro';
+import HudBadge from '../../components/HudBadge.astro';
+import HudCard from '../../components/HudCard.astro';
+import HudCallout from '../../components/HudCallout.astro';
+import Checklist from '../../components/Checklist.astro';
+
+<ThemeSwitcherDemo />
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="MOBIGLAS FULL-WIDTH" />
+  <HudBadge type="info" label="ASTRO + TAILWIND" />
+  <HudBadge type="profit" label="LOCAL 100 %" />
+  <HudBadge type="warn" label="STYLEGUIDE" />
+</div>
+
+Cette page sert de **Styleguide HUD** pour valider visuellement la Direction Artistique du compagnon web Star Citizen. Utilisez le sélecteur ci-dessus pour basculer instantanément entre les thèmes `cyan`, `emerald`, `amber` et `red`.
+
+---
+
+## 1. Hiérarchie Typographique & Lisibilité
+
+Les titres principaux utilisent **`Chakra Petch`** en majuscules avec un interlettrage tactique (`letter-spacing: 0.05em`), tandis que le corps de texte repose sur **`Inter`** avec un interligne confortable (`1.75`) pensé pour de longues sessions de lecture sur second écran.
+
+### Sous-section H3 — Exemple de texte technique
+
+Lors d'une approche sur **Area18** ou **New Babbage**, vérifiez que le limiteur de vitesse (`SCM`) reste sous les `120 m/s` et que le transpondeur de la station affiche le code `ATC-CLEAR`. Les références techniques comme `data-hud-theme="cyan"`, `aUEC/h` ou `SCU` sont affichées en **`JetBrains Mono`**.
+
+---
+
+## 2. Composants HUD Réutilisables
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="SOLO" />
+  <HudBadge type="info" label="STANTON" />
+  <HudBadge type="profit" label="RENTABLE — aUEC" />
+  <HudBadge type="warn" label="SURVIE / MÉDICAL" />
+  <HudBadge type="danger" label="PYRO" />
+  <HudBadge type="danger" label="RISQUE ÉLEVÉ" />
+</div>
+
+- Mettre le vaisseau en état de vol (*Flight Ready*) : <Keybind keys={["R"]} /> ou <Keybind keys={["U"]} />.
+- Contacter le contrôle aérien (ATC) : <Keybind keys={["Alt", "N"]} />.
+- Basculer entre les modes de vol **SCM** et **NAV** : maintien de <Keybind keys={["B"]} />.
+- Combinaison avancée : <Keybind keys={["Ctrl", "Alt", "R"]} />.
+
+<Checklist
+  id="test-da-prevol"
+  title="Checklist Pré-Vol — Test Interactif"
+  items={[
+    "Vérifier casque, combinaison de vol et bouteille d'eau (Cruz Lux).",
+    "Récupérer le vaisseau sur une borne ASOP et noter le numéro du hangar.",
+    "Activer Flight Ready (R) et vérifier le niveau de carburant Hydrogène & Quantum.",
+    "Contacter l'ATC (Alt + N) et attendre l'ouverture complète des portes.",
+    "Décoller doucement (Espace) et rentrer le train d'atterrissage (N)."
+  ]}
+/>
+
+---
+
+## 3. Encarts HUD (`<HudCallout />`)
+
+<HudCallout type="note" title="Briefing Tactique">
+  Les encarts standards adoptent la couleur d'accent du thème contextuel actif (`cyan`, `emerald`, `amber` ou `red`) ainsi que les coins biseautés mobiGlas.
+</HudCallout>
+
+<HudCallout type="tip" title="Astuce de Pilote">
+  Avant de quitter une station spatiale, achetez toujours 2 ou 3 boissons <strong>Cruz Lux</strong> : elles restaurent simultanément la soif et la faim.
+</HudCallout>
+
+<HudCallout type="caution" title="Avertissement Master Modes">
+  En passant en mode <strong>NAV</strong> (<Keybind keys={["B"]} />), vos boucliers se déchargent complètement et vos armes sont désactivées.
+</HudCallout>
+
+<HudCallout type="danger" title="Zone Non Sécurisée — Pyro">
+  Aucune couverture Comm-Array dans ce secteur : gardez un point de saut quantique pré-aligné.
+</HudCallout>
+
+---
+
+## 4. Cartes Biseautées (`<HudCard />`) & Tableau Tactique
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <HudCard eyebrow="SECTEUR 01" title="01. Démarrage & Vol" meta="THÈME : CYAN" accent="cyan" href="/01-debuter/05-decollage-vol-et-atterrissage/">
+    Accéder directement à la Page Pilote complète (Master Modes, schéma vectoriel de vol et checklist).
+  </HudCard>
+  <HudCard eyebrow="SECTEUR 05" title="05. Métiers & aUEC" meta="THÈME : EMERALD" accent="emerald" href="/05-metiers/01-missions-debutant/">
+    Bunkers FPS, hauling cargo, minage astéroïdal, raffinage optimal et boucles de salvage rentables.
+  </HudCard>
+</div>
+
+| Vaisseau | Constructeur | Rôle principal | Cargo (SCU) | Équipage | Prix indicatif (aUEC) |
+| :--- | :--- | :--- | :---: | :---: | ---: |
+| **Avenger Titan** | Aegis Dynamics | Polyvalent débutant | `8` | `1` | `1 358 280` |
+| **Cutlass Black** | Drake Interplanetary | Multi-rôle / Cargo / Combat | `46` | `1–2` | `2 116 800` |
+| **Constellation Taurus** | Roberts Space Industries | Hauling / Bounty PvE | `174` | `1–3` | `8 043 840` |

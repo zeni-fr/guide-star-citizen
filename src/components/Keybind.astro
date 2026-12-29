@@ -1,0 +1,58 @@
+---
+/**
+ * Keybind.astro — Affiche un raccourci clavier stylisé HUD mobiGlas.
+ * Exemple : <Keybind keys={["Alt", "N"]} />
+ */
+interface Props {
+  keys: string[];
+}
+
+const { keys } = Astro.props;
+---
+
+<span class="hud-keybind" aria-label={`Raccourci clavier : ${keys.join(' plus ')}`}>
+  {keys.map((key, index) => (
+    <>
+      <kbd class="hud-keybind__key">{key}</kbd>
+      {index < keys.length - 1 && (
+        <span class="hud-keybind__sep" aria-hidden="true">+</span>
+      )}
+    </>
+  ))}
+</span>
+
+<style>
+  .hud-keybind {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+
+  .hud-keybind__key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.65em;
+    padding: 0.1rem 0.45rem;
+    font-family: var(--hud-font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--hud-white);
+    background: #0A1322;
+    border: 1px solid var(--hud-border);
+    border-bottom: 2px solid var(--hud-accent);
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    letter-spacing: 0.03em;
+  }
+
+  .hud-keybind__sep {
+    font-family: var(--hud-font-mono);
+    font-size: 0.75rem;
+    color: var(--hud-text-muted);
+    padding-inline: 0.05rem;
+  }
+</style>

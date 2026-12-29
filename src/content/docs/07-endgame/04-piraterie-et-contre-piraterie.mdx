@@ -1,0 +1,248 @@
+---
+title: "Piraterie & Contre-Piraterie"
+description: "Comprends les bulles Quantum Snare vs Dampener, déjoue les pièges avec le Dogleg Jump, maîtrise la distorsion Engineering 5.0 et repère les terminaux NQA."
+section: "07-endgame"
+theme: "red"
+order: 4
+status: "complete"
+difficulty: "Avancé"
+readingTime: "3 min"
+banner: "/images/img-crimestat.webp"
+bannerAlt: "Alerte Crimestat et opérations de piraterie dans Star Citizen"
+tldr:
+  goal: "Survivre aux interdictions quantiques et abordages en Alpha 5.0 LIVE, ou maîtriser les mécaniques QED, distorsion et recel NQA."
+  keyAction: "Casse les axes directs avec un Dogleg Jump, verrouille toujours tes portes (R-Alt + K au relâchement) et reste en mode SCM sous bulle Dampener."
+  avoid: "Passer en mode NAV à l'intérieur d'un Quantum Dampener (tes boucliers tombent à zéro sans te donner la vitesse NAV)."
+externalTools:
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "DISTORSION & QED"
+    desc: "Compare les armes à distorsion, boucliers et vaisseaux d'interdiction."
+    accent: "red"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "VITESSES SCM"
+    desc: "Vérifie les vitesses SCM/Boost pour sortir d'une bulle Dampener."
+    accent: "cyan"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "TERMINAUX NQA"
+    desc: "Consulte les prix et emplacements des terminaux No Questions Asked."
+    accent: "amber"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="danger" label="SNARE VS DAMPENER" />
+  <HudBadge type="warn" label="ENGINEERING 5.0" />
+  <HudBadge type="info" label="ANTI-PIRATERIE" />
+</div>
+
+En **Alpha 5.0 LIVE**, la piraterie repose sur deux leviers : l'**interdiction quantique (QED)** pour stopper une proie, et la **distorsion sous Engineering** pour éteindre ses composants sans faire exploser sa soute.
+
+---
+
+## 1. Choisis ton camp : Contre-Piraterie ou Intercepteur
+
+Clique sur ton rôle pour afficher uniquement les tactiques qui te concernent :
+
+<ProfileSwitcher
+  id="piracy-role-selector"
+  label="Choisis ton rôle tactique"
+  options={[
+    {
+      id: "defense",
+      eyebrow: "SURVIE // TRANSIT SÛR",
+      label: "Défense & Anti-Piraterie",
+      hint: "Dogleg Jump, portes verrouillées et sortie de bulle Dampener.",
+      accent: "emerald",
+    },
+    {
+      id: "qed",
+      eyebrow: "INTERDICTION // 5 CHÂSSIS",
+      label: "Vaisseaux QED (Snare / QD)",
+      hint: "Mantis, Antares, Guardian QI, Cutlass Blue et statut Zeus MR.",
+      accent: "red",
+    },
+    {
+      id: "recel",
+      eyebrow: "ABORDAGE // TERMINAUX NQA",
+      label: "Distorsion & Recel NQA",
+      hint: "Éteindre sans détruire et revendre sans questions.",
+      accent: "amber",
+    },
+  ]}
+>
+  {/* PANNEAU DEFENSE */}
+  <div data-switcher-panel="defense">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        step="RÉFLEXE 01"
+        title="Fais un Dogleg Jump"
+        subtitle="BRISER LES AXES DIRECTS CAMPÉS"
+        image="/images/banner-stanton.jpg"
+        imageAlt="Navigation quantique latérale hors des axes directs"
+        verdict="ANTI-SNARE"
+        verdictTone="emerald"
+      >
+        Ne vole jamais en ligne droite entre stations majeures et Jump Gates : saute vers un <strong>OM ou une lune latérale</strong>, coupe ton QT en vol, puis réaligne vers ta destination hors du cône de Snare.
+      </VisualCard>
+
+      <VisualCard
+        step="RÉFLEXE 02"
+        title="Verrouille tes portes"
+        subtitle="ANTI-ABORDAGE DISCRET"
+        image="/images/img-hangar.webp"
+        imageAlt="Vaisseau cargo sécurisé sur un pad d'atterrissage"
+        verdict="R-ALT + K"
+        verdictTone="cyan"
+      >
+        Appuie sur <Keybind keys={["R-Alt", "K"]} /> (déclenchement <strong>au relâchement</strong> en 5.0) dès l'atterrissage ou le décollage pour bloquer l'accès à ta rampe.
+      </VisualCard>
+
+      <VisualCard
+        step="RÉFLEXE 03"
+        title="Reste en mode SCM !"
+        subtitle="SOUS BULLE DAMPENER"
+        image="/images/img-c2-hercules.webp"
+        imageAlt="Crusader C2 Hercules manœuvrant en mode SCM sous boucliers"
+        verdict="NE PAS PASSER NAV"
+        verdictTone="red"
+      >
+        Ne bascule <strong>jamais</strong> en <strong>NAV Mode</strong> (<Keybind keys={["B"]} />) dans un Dampener : tes boucliers tombent à 0 sans que tu puisses accélérer en vitesse NAV.
+      </VisualCard>
+
+      <VisualCard
+        step="RÉFLEXE 04"
+        title="Focus Mantis ou Boost"
+        subtitle="SORTIR DES 4–12 KM"
+        image="/images/img-f8c.webp"
+        imageAlt="Escorte ciblant un intercepteur en combat spatial"
+        verdict="FUITE / CONTRE"
+        verdictTone="amber"
+      >
+        Concentre tes tourelles sur le <strong>Mantis</strong> (très fragile) ou fuis hors bulle (4–5 km QD / 12 km Mantis) avec <strong>Boost</strong> (<Keybind keys={["L-Shift"]} />), pips moteurs (<Keybind keys={["F6"]} />), <strong>Decoys</strong> (<Keybind keys={["H"]} />) et <strong>Noise</strong> (<Keybind keys={["J"]} />).
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU QED */}
+  <div data-switcher-panel="qed" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="RSI Mantis (Snare + QD)"
+        subtitle="3 231 900 aUEC (NEW DEAL LORVILLE)"
+        image="/images/img-mantis.webp"
+        imageAlt="RSI Mantis en position d'interdiction quantique QED"
+        verdict="SEUL SNARE 5.0"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Quantum Snare S3 :</strong> arrache en plein QT sur <strong>10–20 km</strong> (charge ~90 s, <em>Greenzone</em> 30 km). Ne capture que les sauts lancés <strong>après</strong> activation.</li>
+          <li><strong>Dampener :</strong> 12 km instantané. Très fragile : escorte obligatoire.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Guardian QI & Cutlass Blue"
+        subtitle="DAMPENERS PILOTE SOLO (4–4,5 KM)"
+        image="/images/img-guardian.webp"
+        imageAlt="Mirai Guardian QI en poursuite d'interdiction rapprochée"
+        verdict="DAMPENER INSTANTANÉ"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Mirai Guardian QI :</strong> S3 QD (4,5 km), 2× S5, SCM 210 m/s, opéré par le pilote.</li>
+          <li><strong>Drake Cutlass Blue :</strong> S1 QD (4 km), <strong>3 519 180 aUEC</strong>, cellules et tourelle.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Scorpius Antares & Zeus MR"
+        subtitle="MULTICREW & STATUT CONCEPT"
+        image="/images/img-scorpius.webp"
+        imageAlt="RSI Scorpius en patrouille d'interdiction"
+        verdict="COPILOTE / CONCEPT"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>RSI Scorpius Antares :</strong> QD 5 km + <strong>EMP</strong> — <strong>copilote obligatoire</strong> pour les activer.</li>
+          <li><strong>RSI Zeus Mk II MR :</strong> <strong>NON PILOTABLE en 5.0 LIVE</strong> (encore en Concept).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU RECEL */}
+  <div data-switcher-panel="recel" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Distorsion sous Engineering 5.0"
+        subtitle="ÉTEINDRE SANS EXPLOSER LA SOUTE"
+        image="/images/img-components.webp"
+        imageAlt="Composants internes d'un vaisseau neutralisés par distorsion"
+        verdict="SHUTDOWN 0 EM"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>L'ancien <em>soft death</em> garanti ayant disparu au profit d'explosions à 0 PV coque, combine <strong>Énergie</strong> (boucliers) + <strong>Distorsion</strong> (extinction Power Plant/propulseurs).</li>
+          <li><strong>Contre 5.0 :</strong> l'<strong>Origin M60</strong> dispose d'un blindage <em>Distortion-Resistant Plating</em>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Terminaux NQA (Recel)"
+        subtitle="NO QUESTIONS ASKED"
+        image="/images/img-grimhex.webp"
+        imageAlt="Station Grim HEX abritant des terminaux de recel NQA"
+        verdict="DÉCOTE VOLÉ"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Où vendre :</strong> <strong>Grim HEX</strong> (Yela), <strong>CRU-L4</strong> (<em>Locker Room</em>), <strong>CRU-L5</strong> (<em>Maintenance Room</em>), ferrailleurs Stanton (<em>Devlin</em>, <em>Samson &amp; Son's</em>) et terminaux <strong>Admin de Pyro</strong> (hors Jump Gates).</li>
+          <li><strong>Limite connue :</strong> certains lots de contrats de hauling renvoient <em>Price per unit mismatch</em> et restent invendables.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Astuces & contournements QED (Alpha 5.0)
+
+<HudAccordion title="Workaround si les commandes QED disparaissent" tag="BUG QED" tone="amber">
+  Si l'interface de ton QED disparaît après un saut Quantum, lance un <strong>second saut quantique bref</strong> puis réactive ton dispositif.
+</HudAccordion>
+
+<HudAccordion title="Différence clé : Greenzone Snare (30 km) vs Dampener (4 km)" tag="MÉCANIQUE" tone="cyan">
+  Un <strong>Quantum Dampener</strong> s'active instantanément sans cooldown dès <strong>4 km</strong> hors zone armistice et empêche tout saut QT. Un <strong>Quantum Snare</strong> (Mantis) exige <strong>30 km</strong> de marge (cumulée à l'armistice) et jusqu'à <strong>90 s</strong> de charge, mais arrache les cibles en plein transit quantique.
+</HudAccordion>
+
+---
+
+## 3. Checklist Anti-Piraterie & Transit Sûr
+
+<Checklist
+  id="checklist-endgame-antipiraterie"
+  title="Protocole Transit Sécurisé — Alpha 5.0"
+  items={[
+    "Verrouiller les portes dès le décollage ou l'atterrissage (R-Alt + K au relâchement en 5.0)",
+    "Éviter les lignes droites entre stations et Jump Gates : faire un Dogleg Jump via un OM ou une lune latérale",
+    "En cas d'interdiction, rester impérativement en mode SCM (ne jamais passer en NAV sous bulle Dampener)",
+    "Cibler le Mantis en priorité ou fuir hors bulle (Boost L-Shift, pips F6, Decoys H, Noise J)",
+    "En solo sans escorte, privilégier les contrats Hauling à 0 aUEC de mise plutôt que le Commodity Trading"
+  ]}
+/>

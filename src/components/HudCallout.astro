@@ -1,0 +1,96 @@
+---
+/**
+ * HudCallout.astro — Encart tactique biseauté (note, tip, caution, danger).
+ */
+interface Props {
+  type?: 'note' | 'tip' | 'caution' | 'danger';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const defaultTitles: Record<string, string> = {
+  note: 'Briefing Tactique',
+  tip: 'Astuce de Pilote',
+  caution: 'Avertissement',
+  danger: 'Alerte Critique',
+};
+
+const resolvedTitle = title ?? defaultTitles[type];
+---
+
+<aside class:list={['hud-callout', `hud-callout--${type}`]}>
+  <div class="hud-callout__title">
+    <span class="hud-callout__dot" aria-hidden="true"></span>
+    <span>{resolvedTitle}</span>
+  </div>
+  <div class="hud-callout__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .hud-callout {
+    background: var(--hud-surface);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--callout-border);
+    border-left: 3px solid var(--callout-accent);
+    clip-path: var(--hud-clip);
+    padding: 1.1rem 1.35rem;
+    margin-block: 1.4rem;
+  }
+
+  .hud-callout--note {
+    --callout-accent: var(--hud-accent);
+    --callout-border: var(--hud-border);
+    background: linear-gradient(90deg, var(--hud-accent-soft) 0%, var(--hud-surface) 38%);
+  }
+
+  .hud-callout--tip {
+    --callout-accent: var(--hud-success);
+    --callout-border: rgba(16, 185, 129, 0.32);
+    background: linear-gradient(90deg, var(--hud-success-soft) 0%, var(--hud-surface) 38%);
+  }
+
+  .hud-callout--caution {
+    --callout-accent: var(--hud-amber);
+    --callout-border: rgba(245, 158, 11, 0.34);
+    background: linear-gradient(90deg, var(--hud-amber-soft) 0%, var(--hud-surface) 38%);
+  }
+
+  .hud-callout--danger {
+    --callout-accent: var(--hud-danger);
+    --callout-border: rgba(239, 68, 68, 0.36);
+    background: linear-gradient(90deg, var(--hud-danger-soft) 0%, var(--hud-surface) 38%);
+  }
+
+  .hud-callout__title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--hud-font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--callout-accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .hud-callout__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--callout-accent);
+    display: inline-block;
+  }
+
+  .hud-callout__body {
+    color: var(--hud-text);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .hud-callout__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

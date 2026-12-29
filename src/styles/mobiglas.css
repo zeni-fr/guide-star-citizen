@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   DESIGN SYSTEM — MOBIGLAS PUR (FULL-WIDTH EDITION)
+   Compagnon Web Star Citizen — Direction Artistique HUD
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces & Fonds */
+  --hud-bg: #060A12;
+  --hud-bg-elevated: #0A1120;
+  --hud-surface: rgba(12, 22, 38, 0.85);
+  --hud-surface-hover: #13233B;
+  --hud-border: rgba(56, 189, 248, 0.25);
+  --hud-border-strong: rgba(56, 189, 248, 0.55);
+
+  /* Couleur d'accent par défaut : Cyan mobiGlas */
+  --hud-accent: #38BDF8;
+  --hud-accent-soft: rgba(56, 189, 248, 0.12);
+  --hud-accent-glow: rgba(56, 189, 248, 0.35);
+
+  /* Couleurs sémantiques */
+  --hud-amber: #F59E0B;
+  --hud-amber-soft: rgba(245, 158, 11, 0.14);
+  --hud-danger: #EF4444;
+  --hud-danger-soft: rgba(239, 68, 68, 0.14);
+  --hud-success: #10B981;
+  --hud-success-soft: rgba(16, 185, 129, 0.14);
+
+  /* Texte */
+  --hud-white: #F8FAFC;
+  --hud-text: #E2E8F0;
+  --hud-text-muted: #94A3B8;
+
+  /* Polices */
+  --hud-font-display: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+  --hud-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --hud-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Géométrie HUD (coins biseautés) */
+  --hud-clip: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  --hud-clip-sm: polygon(
+    0 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% 100%,
+    7px 100%,
+    0 calc(100% - 7px)
+  );
+}
+
+/* ==========================================================================
+   THÈMES CONTEXTUELS (data-hud-theme)
+   ========================================================================== */
+
+[data-hud-theme='cyan'] {
+  --hud-accent: #38BDF8;
+  --hud-accent-soft: rgba(56, 189, 248, 0.12);
+  --hud-accent-glow: rgba(56, 189, 248, 0.35);
+  --hud-border: rgba(56, 189, 248, 0.25);
+  --hud-border-strong: rgba(56, 189, 248, 0.55);
+}
+
+[data-hud-theme='emerald'] {
+  --hud-accent: #10B981;
+  --hud-accent-soft: rgba(16, 185, 129, 0.12);
+  --hud-accent-glow: rgba(16, 185, 129, 0.35);
+  --hud-border: rgba(16, 185, 129, 0.28);
+  --hud-border-strong: rgba(16, 185, 129, 0.58);
+}
+
+[data-hud-theme='amber'] {
+  --hud-accent: #F59E0B;
+  --hud-accent-soft: rgba(245, 158, 11, 0.12);
+  --hud-accent-glow: rgba(245, 158, 11, 0.35);
+  --hud-border: rgba(245, 158, 11, 0.28);
+  --hud-border-strong: rgba(245, 158, 11, 0.58);
+}
+
+[data-hud-theme='red'] {
+  --hud-accent: #EF4444;
+  --hud-accent-soft: rgba(239, 68, 68, 0.12);
+  --hud-accent-glow: rgba(239, 68, 68, 0.35);
+  --hud-border: rgba(239, 68, 68, 0.28);
+  --hud-border-strong: rgba(239, 68, 68, 0.58);
+}
+
+/* ==========================================================================
+   BASE & GRILLE TACTIQUE 3%
+   ========================================================================== */
+
+html {
+  background-color: var(--hud-bg);
+  color: var(--hud-text);
+  font-family: var(--hud-font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--hud-bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, var(--hud-accent-soft), transparent 70%),
+    linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+  color: var(--hud-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   UTILITAIRES HUD RÉUTILISABLES
+   ========================================================================== */
+
+.hud-panel {
+  background: var(--hud-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hud-border);
+  clip-path: var(--hud-clip);
+}
+
+.hud-panel-sm {
+  background: var(--hud-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hud-border);
+  clip-path: var(--hud-clip-sm);
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--hud-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--hud-accent-soft);
+  color: var(--hud-accent);
+  border: 1px solid var(--hud-border-strong);
+  clip-path: var(--hud-clip-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.hud-btn:hover {
+  background: var(--hud-accent);
+  color: #060A12;
+  box-shadow: 0 0 16px var(--hud-accent-glow);
+}
+
+.hud-btn--primary {
+  background: var(--hud-accent);
+  color: #060A12;
+  border-color: var(--hud-accent);
+}
+
+.hud-btn--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 20px var(--hud-accent-glow);
+}
+
+.hud-btn:focus-visible {
+  outline: 2px solid var(--hud-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHIE DES CONTENUS MDX (.hud-prose)
+   ========================================================================== */
+
+.hud-prose {
+  color: var(--hud-text);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.hud-prose h1,
+.hud-prose h2,
+.hud-prose h3,
+.hud-prose h4 {
+  font-family: var(--hud-font-display);
+  color: var(--hud-white);
+  font-weight: 700;
+}
+
+.hud-prose h1 {
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-left: 4px solid var(--hud-accent);
+  padding-left: 0.9rem;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.hud-prose h2 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--hud-border);
+  margin-top: 2.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.hud-prose h3 {
+  font-size: 1.12rem;
+  letter-spacing: 0.03em;
+  color: var(--hud-accent);
+  margin-top: 1.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.hud-prose p {
+  margin-bottom: 1.05rem;
+}
+
+.hud-prose strong {
+  color: var(--hud-white);
+  font-weight: 600;
+}
+
+.hud-prose ul,
+.hud-prose ol {
+  margin-bottom: 1.2rem;
+  padding-left: 1.4rem;
+}
+
+.hud-prose ul {
+  list-style-type: square;
+}
+
+.hud-prose ol {
+  list-style-type: decimal;
+}
+
+.hud-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.hud-prose li::marker {
+  color: var(--hud-accent);
+}
+
+.hud-prose hr {
+  border: none;
+  border-top: 1px solid var(--hud-border);
+  margin-block: 2rem;
+}
+
+.hud-prose a:not(.hud-btn):not(.hud-card-link) {
+  color: var(--hud-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--hud-border-strong);
+  text-underline-offset: 3px;
+}
+
+.hud-prose a:not(.hud-btn):not(.hud-card-link):hover {
+  text-decoration-color: var(--hud-accent);
+}
+
+.hud-prose :not(pre) > code {
+  font-family: var(--hud-font-mono);
+  font-size: 0.86em;
+  background: rgba(15, 29, 51, 0.95);
+  border: 1px solid var(--hud-border);
+  border-radius: 2px;
+  padding: 0.12em 0.4em;
+  color: var(--hud-accent);
+}
+
+/* Tableaux tactiques */
+.hud-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--hud-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hud-border);
+  font-size: 0.93rem;
+  margin-block: 1.4rem;
+}
+
+.hud-prose thead {
+  background: #0A1628;
+  border-bottom: 2px solid var(--hud-accent);
+}
+
+.hud-prose th {
+  font-family: var(--hud-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hud-white);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: 1px solid var(--hud-border);
+}
+
+.hud-prose td {
+  padding: 0.72rem 1rem;
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text);
+  vertical-align: middle;
+}
+
+.hud-prose tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.hud-prose tbody tr:hover {
+  background-color: var(--hud-surface-hover);
+}
+
+/* Conteneur schéma SVG HUD */
+.hud-diagram {
+  background: var(--hud-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hud-border);
+  clip-path: var(--hud-clip);
+  padding: 1.25rem;
+  margin-block: 1.5rem;
+  overflow-x: auto;
+}
+
+.hud-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hud-diagram__caption {
+  font-family: var(--hud-font-mono);
+  font-size: 0.76rem;
+  color: var(--hud-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 0.75rem;
+  text-align: right;
+}
+
+.hud-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem 1.25rem;
+}
+
+/* ==========================================================================
+   MODALE DE RECHERCHE [Ctrl+K]
+   ========================================================================== */
+
+dialog.hud-search-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 680px);
+  max-height: 80vh;
+  background: #08111F;
+  color: var(--hud-text);
+  border: 1px solid var(--hud-border-strong);
+  clip-path: var(--hud-clip);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+dialog.hud-search-dialog::backdrop {
+  background: rgba(3, 6, 12, 0.76);
+  backdrop-filter: blur(6px);
+}

@@ -1,0 +1,263 @@
+---
+title: "Multicrew & Organisations"
+description: "Coordonne ton équipage sous Resource Network (Engineering 5.0 LIVE) : les 5 rôles clés, les codes couleurs MFD, les fabricateurs actifs et les 4 règles vitales."
+section: "07-endgame"
+theme: "amber"
+order: 5
+status: "complete"
+difficulty: "Avancé"
+readingTime: "3 min"
+banner: "/images/img-polaris.webp"
+bannerAlt: "Corvette RSI Polaris en opération multi-équipage dans Star Citizen"
+tldr:
+  goal: "Transformer ton vaisseau multi-équipage en plateforme increvable grâce au Resource Network et à l'Engineering MFD 5.0."
+  keyAction: "Place un Ingénieur dédié sur la console Engineering (Cambio-Lite SRT + RMC + fusibles) et protège le Power Plant avant tout pour éviter le Thermal Runaway."
+  avoid: "Laisser le Power Plant tomber à 0 % (autodestruction) ou compter sur une réparation en vol pour un composant S3+ ou détruit deux fois."
+externalTools:
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "MULTICREW FIT"
+    desc: "Calcule tes power pips, boucliers (max 2 actifs) et tourelles avant le raid."
+    accent: "amber"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "STATS VAISSEAUX"
+    desc: "Compare les PV de tourelles, emplacements de composants S1–S3 et MedBeds."
+    accent: "cyan"
+  - name: "SC Crafter"
+    url: "https://sccrafter.com/"
+    tag: "FABRICATEURS 5.0"
+    desc: "Recettes et blueprints compatibles avec les fabricateurs actifs (Carrack, Ironclad Assault, Clipper)."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="RESOURCE NETWORK" />
+  <HudBadge type="profit" label="5 RÔLES ÉQUIPAGE" />
+  <HudBadge type="danger" label="THERMAL RUNAWAY" />
+</div>
+
+En **Alpha 5.0 LIVE**, la console **Engineering MFD** affiche désormais la jauge d'armure en direct. La survie d'un vaisseau multi-équipage dépend avant tout de ton **Ingénieur**, de la discipline des **Artilleurs** et du respect de quatre règles système.
+
+---
+
+## 1. Les 5 rôles à bord (Resource Network 5.0)
+
+Clique sur le pôle d'équipage pour voir son rôle exact et ses réflexes en combat :
+
+<ProfileSwitcher
+  id="multicrew-role-selector"
+  label="Choisis un pôle d'équipage"
+  options={[
+    {
+      id: "pont",
+      eyebrow: "PILOTE & COPILOTE // COMMANDE",
+      label: "Pont & Systèmes",
+      hint: "Trajectoire, arcs de tir, Remote Turrets et QED/EMP.",
+      accent: "cyan",
+    },
+    {
+      id: "ingenieur",
+      eyebrow: "RÔLE PIVOT // SURVIE",
+      label: "Ingénieur & MFD 5.0",
+      hint: "Codes couleurs, Cambio-Lite SRT, fusibles et incendies.",
+      accent: "amber",
+    },
+    {
+      id: "combat-log",
+      eyebrow: "TOURELLES & SOUTIEN // FLOTTE",
+      label: "Artilleurs & Logistique",
+      hint: "Tourelles ×3,9 PV, MedGel et fabricateurs actifs 5.0.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU PONT */}
+  <div data-switcher-panel="pont">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Pilote"
+        subtitle="POSITIONNEMENT & ARCS DE TIR"
+        image="/images/img-constellation.webp"
+        imageAlt="RSI Constellation en manœuvre de combat multi-équipage"
+        verdict="CHEF DE VOL"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li>Ouvre les <strong>arcs de tir</strong> aux tourelles et gère l'exposition des faces de boucliers.</li>
+          <li>Régule les pics de consommation (Boost/Armes) en lien direct avec l'Ingénieur pour éviter surchauffe et incendies.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Copilote / Systèmes"
+        subtitle="REMOTE TURRETS · MISSILES · QED"
+        image="/images/img-scorpius.webp"
+        imageAlt="RSI Scorpius géré en binôme pilote et opérateur systèmes"
+        verdict="SUPPORT TACTIQUE"
+        verdictTone="amber"
+      >
+        <ul>
+          <li>Opère les tourelles déportées, les salves de missiles/torpilles et le <strong>QED/EMP</strong> (obligatoire sur <em>Scorpius Antares</em>).</li>
+          <li><strong>Confort 5.0 :</strong> l'entrée en <em>Remote Turret</em> filtre automatiquement les commandes de vol au profit du tir.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU INGENIEUR */}
+  <div data-switcher-panel="ingenieur" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Console Engineering MFD"
+        subtitle="CODES COULEURS & ARMURE 5.0"
+        image="/images/img-components.webp"
+        imageAlt="Composants internes et console Engineering d'un vaisseau multicrew"
+        verdict="RÔLE PIVOT"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Vert</strong> (100–50 %) · <strong>Jaune</strong> (50–20 %) · <strong>Rouge</strong> (20–1 %) · <strong>Blanc</strong> (0 % détruit).</li>
+          <li>Surveille en direct l'<strong>armure</strong> (nouveauté 5.0), l'oxygène, la fumée et les départs de feu.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Kit d'intervention terrain"
+        subtitle="RÉPARATION · FUSIBLES · INCENDIES"
+        image="/images/img-multitool.webp"
+        imageAlt="Multi-Tool avec module Cambio-Lite SRT pour les réparations à bord"
+        verdict="INDISPENSABLE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Multi-Tool + Cambio-Lite SRT + RMC :</strong> répare les dégâts directs (cumulable à plusieurs ; ne répare <strong>pas</strong> l'usure/<em>wear</em>).</li>
+          <li><strong>Fusibles physiques</strong> dans les relais + <strong>extincteurs</strong> (rechargeables sur socle) ou dépressurisation/ventilation de la pièce.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU COMBAT & LOGISTIQUE */}
+  <div data-switcher-panel="combat-log" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Artilleurs (Gunners)"
+        subtitle="BUFF ×3,9 PV TOURELLES EN 5.0"
+        image="/images/img-hammerhead.webp"
+        imageAlt="Aegis Hammerhead couvrant l'espace avec ses tourelles"
+        verdict="GYRO [E] + RELATIF [A]"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Protègent les angles morts et interceptent missiles/torpilles (PV ×2 en 5.0).</li>
+          <li>Réflexe immédiat en montant en tourelle : active <strong>Gyro</strong> (<Keybind keys={["E"]} />) et <strong>mode Relatif</strong> (<Keybind keys={["A"]} />).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Sécurité, Médical & Craft"
+        subtitle="MEDGEL & FABRICATEURS ACTIFS 5.0"
+        image="/images/img-carrack.webp"
+        imageAlt="Anvil Carrack en opération d'expédition et de soutien de flotte"
+        verdict="AUTONOMIE FLOTTE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Contre-abordage FPS et recharge manuelle des <strong>MedBeds</strong> en <em>Panacea MedGel</em>.</li>
+          <li><strong>Fabricateurs fonctionnels en 5.0 :</strong> <strong>Anvil Carrack</strong>, <strong>Drake Ironclad Assault</strong> et <strong>Drake Clipper</strong>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Les 4 lois d'ingénierie qui sauvent ton vaisseau
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="LOI 01"
+    title="Évite le Thermal Runaway"
+    subtitle="POWER PLANT À 0 % = AUTODESTRUCTION"
+    image="/images/img-idris.webp"
+    imageAlt="Frégate Aegis Idris dont le Power Plant doit être protégé en priorité"
+    verdict="PRIORITÉ ABSOLUE"
+    verdictTone="red"
+  >
+    Si ton <strong>Power Plant</strong> tombe à <strong>0 %</strong>, il déclenche un <strong>Thermal Runaway</strong> qui détruit le vaisseau. Protège-le et refroidis-le devant toute autre avarie.
+  </VisualCard>
+
+  <VisualCard
+    step="LOI 02"
+    title="Max 2 boucliers actifs"
+    subtitle="LE 3E PASSE EN RÉSERVE AUTO"
+    image="/images/img-redeemer.webp"
+    imageAlt="Boucliers actifs d'une corvette de combat"
+    verdict="2 + 1 RÉSERVE"
+    verdictTone="amber"
+  >
+    Seuls <strong>2 générateurs de bouclier</strong> tournent en parallèle : tout 3<sup>e</sup> générateur reste en <strong>réserve automatique</strong> et ne prend le relais qu'à la destruction d'un actif.
+  </VisualCard>
+
+  <VisualCard
+    step="LOI 03"
+    title="Limite S1–S2 en vol"
+    subtitle="PAS DE 2E RÉPARATION SUR UN COMPOSANT DÉTRUIT"
+    image="/images/img-hangar.webp"
+    imageAlt="Maintenance en hangar de station pour les composants S3 et l'usure"
+    verdict="S1–S2 UNIQUEMENT"
+    verdictTone="cyan"
+  >
+    Un composant détruit réparé au Multi-Tool ne retrouve jamais 100 % et <strong>ne peut plus être réparé s'il casse une 2<sup>e</sup> fois</strong>. Seuls les <strong>S1–S2</strong> se changent en vol (S3+, <em>wear</em> et Jump Drives exigent une station).
+  </VisualCard>
+
+  <VisualCard
+    step="LOI 04"
+    title="Relais & Power Pips"
+    subtitle="1–2 RELAIS (PETITS) · 4+ RELAIS (GRANDS)"
+    image="/images/img-c2-hercules.webp"
+    imageAlt="Gestion de l'énergie à bord d'un grand vaisseau"
+    verdict="FUSIBLES REQUIS"
+    verdictTone="emerald"
+  >
+    Un fusible grillé ne coupe pas tout instantanément : il réduit progressivement ton budget global de <strong>power pips</strong> jusqu'au remplacement physique dans le relais.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Astuce campagne longue & Organisations
+
+<HudAccordion title="Logistique d'organisation : MedGel, RMC & Craft embarqué" tag="FLOTTE 5.0" tone="amber">
+  Pour les raids prolongés (<em>TSG</em>, <em>Vanduul Incursion</em>, contrôle de <em>Contested Zones</em>), emporte des cartouches de <strong>Panacea MedGel</strong> à charger manuellement sur les lits, un stock de fusibles et canisters <strong>RMC</strong>, et déploie un vaisseau à fabricateur actif (<strong>Carrack</strong>, <strong>Ironclad Assault</strong> ou <strong>Clipper</strong>).
+</HudAccordion>
+
+---
+
+## 4. Checklist Briefing Équipage
+
+<Checklist
+  id="checklist-endgame-multicrew"
+  title="Coordination Équipage & Ingénierie 5.0"
+  items={[
+    "Assigner clairement les 5 rôles avant décollage : Pilote, Ingénieur pivot, Artilleurs, Copilote/QED et Sécurité/Médical",
+    "Vérifier le kit Ingénieur : Multi-Tool + Cambio-Lite SRT, cartouches RMC pleines, fusibles de rechange et extincteurs sur socle",
+    "Faire activer Gyro (E) et mode Relatif (A) à chaque Artilleur dès l'entrée en tourelle",
+    "Rappeler les priorités d'avaries : Power Plant avant tout (Thermal Runaway) et remplacement physique limité aux S1–S2 en vol",
+    "Contrôler la jauge MedGel directement sur les MedBeds et le fabricateur embarqué si présent"
+  ]}
+/>

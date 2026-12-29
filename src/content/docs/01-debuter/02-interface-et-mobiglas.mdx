@@ -1,0 +1,289 @@
+---
+title: "Interface & mobiGlas"
+description: "Maîtrise ton mobiGlas (Starmap 5.0, Career Boards, Loadout), les MFD du cockpit et la console Engineering sans te noyer dans les menus."
+section: "01-debuter"
+theme: "cyan"
+order: 2
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-mobiglas.webp"
+bannerAlt: "Interface holographique mobiGlas dans Star Citizen"
+tldr:
+  goal: "Retenir les 4 apps mobiGlas utiles et lire ton HUD cockpit (énergie, missiles, Engineering) d'un seul coup d'œil."
+  keyAction: "Appuie sur F1 pour le mobiGlas, F2 pour la Starmap et active l'option d'énergie automatique dans Game Settings."
+  avoid: "Te fier à NikNax pour retrouver ton matériel dispersé — centralise toujours ton équipement sur une seule station."
+externalTools:
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "BOUTIQUES"
+    desc: "Trouver où acheter les boîtiers mobiGlas, composants et armures."
+    accent: "amber"
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "LOADOUT"
+    desc: "Préparer tes armes et composants avant de les équiper dans le Vehicle Loadout."
+    accent: "cyan"
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "CARTE 3 SYSTÈMES"
+    desc: "Repérer les Guild Halls, boutiques et stations de Stanton, Pyro et Nyx."
+    accent: "emerald"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Suivre les bugs connus d'interface (NikNax, HUD, VR)."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="info" label="MOBIGLAS & MFD" />
+  <HudBadge type="profit" label="CAREER BOARDS 5.0" />
+  <HudBadge type="info" label="GUIDE VISUEL" />
+</div>
+
+Ton **mobiGlas** (<Keybind keys={["F1"]} />) est ton ordinateur de poignet : il s'ouvre à pied comme dans le cockpit. Quatre raccourcis suffisent au quotidien : <Keybind keys={["F2"]} /> pour la **Starmap**, <Keybind keys={["F11"]} /> pour les **Contacts**, <Keybind keys={["F12"]} /> pour afficher/masquer le **Chat** et <Keybind keys={["Enter"]} /> pour écrire.
+
+---
+
+## 1. Les 4 applis mobiGlas qui comptent
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="F2"
+    title="Starmap 3D (5.0)"
+    subtitle="NAVIGATION & SUIVI DE CONTRATS"
+    image="/images/img-starmap.png"
+    imageAlt="Carte holographique Starmap 3D de Star Citizen"
+    verdict="ESSENTIEL"
+    verdictTone="cyan"
+  >
+    <ul>
+      <li><strong>Nouveau 5.0 :</strong> tes contrats actifs apparaissent directement sur la carte avec routage immédiat.</li>
+      <li>Affiche les <strong>Hubs &amp; Guild Halls</strong> de Nyx I (+1 400 sites marqués) et tous les Jump Gates.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="F1"
+    title="Contracts & Career Boards"
+    subtitle="MISSIONS DISTANTES & GUILD HALLS"
+    image="/images/spawn-new-babbage.webp"
+    imageAlt="Hall commercial et bornes de contrats dans Star Citizen"
+    verdict="NOUVEAU 5.0"
+    verdictTone="emerald"
+  >
+    <ul>
+      <li><strong>Contract Manager :</strong> accepte et suis tes missions depuis n'importe où.</li>
+      <li><strong>Career Contract Boards (5.0) :</strong> bornes physiques dans les Guild Halls (Covalex, Shubin, Eckhart, BHG, Hockrow...) et <em>Personal Contracts</em> locaux.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="F1"
+    title="Vehicle Loadout Manager"
+    subtitle="ARMES, COMPOSANTS & PEINTURES"
+    image="/images/img-components.webp"
+    imageAlt="Composants et équipement de vaisseau Star Citizen"
+    verdict="INDISPENSABLE"
+    verdictTone="amber"
+  >
+    <ul>
+      <li>Modifie tes armes, boucliers, Quantum Drive et peintures depuis le mobiGlas.</li>
+      <li><strong>Condition :</strong> le vaisseau et les pièces doivent être stockés au <strong>même port</strong> avant d'enregistrer l'<em>Insured Loadout</em> à l'ASOP.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="F11 / F12"
+    title="Contacts, Chat & NikNax"
+    subtitle="GROUPE, APPELS & INVENTAIRE DISTANT"
+    image="/images/spawn-everus-harbor.webp"
+    imageAlt="Station orbitale de base pour centraliser son équipement"
+    verdict="VIGILANCE NIKNAX"
+    verdictTone="red"
+  >
+    <ul>
+      <li><strong>Contacts (<Keybind keys={["F11"]} />) :</strong> groupe, amis et appel direct d'une cible en vol via <Keybind keys={["9"]} />.</li>
+      <li><strong>Alerte NikNax :</strong> localisations parfois fausses et recherche cassée — <strong>centralise tout ton stuff</strong> sur une seule station de base.</li>
+    </ul>
+  </VisualCard>
+</div>
+
+---
+
+## 2. Lire ton HUD selon ton rôle
+
+Choisis ce que tu fais en ce moment pour voir uniquement les indicateurs utiles :
+
+<ProfileSwitcher
+  id="hud-role-selector"
+  label="Choisis ton contexte de HUD"
+  options={[
+    {
+      id: "combat-energie",
+      eyebrow: "PILOTAGE // MFD",
+      label: "Énergie & Combat",
+      hint: "Pools F5–F8, hit markers 5.0 et barre missiles.",
+      accent: "cyan",
+    },
+    {
+      id: "engineering",
+      eyebrow: "MULTI-CREW // MAINTENANCE",
+      label: "Console Engineering",
+      hint: "Fusibles, chaleur, coolers et réparations en vol.",
+      accent: "amber",
+    },
+    {
+      id: "metiers-fps",
+      eyebrow: "MINAGE // SALVAGE // FPS",
+      label: "Métiers, Visière & VR",
+      hint: "Jauges de charge 5.0, casque et mode VR.",
+      accent: "emerald",
+    },
+  ]}
+>
+  {/* PANNEAU COMBAT & ÉNERGIE */}
+  <div data-switcher-panel="combat-energie">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="MFD Énergie (3 Pools)"
+        subtitle="WEAPONS · THRUSTERS · SHIELDS"
+        image="/images/img-gladius.webp"
+        imageAlt="Chasseur Aegis Gladius en manœuvre de combat"
+        verdict="F5 À F8"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li>3 plages de rendement : <strong>0–40 %</strong> (low), <strong>40–80 %</strong> (mid), <strong>80–100 %</strong> (high).</li>
+          <li>Active <code>Power - Draw missing power from other pools when assigning</code> dans <em>Game Settings</em> pour que <Keybind keys={["F5"]} />–<Keybind keys={["F8"]} /> équilibrent automatiquement.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Hit Markers & HUD Missiles"
+        subtitle="LISIBILITÉ COMBAT ALPHA 5.0"
+        image="/images/banner-combat.jpg"
+        imageAlt="Affrontement spatial avec verrouillage missile"
+        verdict="REFONDU 5.0"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>Hit Markers :</strong> distinguent impacts sur boucliers, blindage (<em>armor</em>), coque et composants internes, avec son dédié.</li>
+          <li><strong>Missiles (<Keybind keys={["MMB"]} />) :</strong> verrouillage plus clair et <strong>nouvelle barre de portée</strong> indiquant la distance cible.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ENGINEERING */}
+  <div data-switcher-panel="engineering" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Schéma 3D & Relais"
+        subtitle="FUSIBLES, CHALEUR & SUPPORT VIE"
+        image="/images/img-zeus.webp"
+        imageAlt="Vaisseau multi-crew RSI Zeus en vol"
+        verdict="MULTI-CREW"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Surveille la santé des composants, la chaleur, les incendies et le support vie en temps réel.</li>
+          <li><strong>Relais :</strong> 1 à 3 slots de fusibles — un relais reste fonctionnel dès <strong>1 fusible actif</strong>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Remplacement en vol"
+        subtitle="RÈGLE DES TAILLES & COOLERS"
+        image="/images/img-multitool.webp"
+        imageAlt="Multi-Tool utilisé pour remplacer les composants et fusibles en vol"
+        verdict="TAILLE ≤ 2"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Seuls les composants jusqu'à <strong>Taille 2</strong> se remplacent en vol ; au-delà, un hangar est indispensable.</li>
+          <li>Attention : les <strong>coolers</strong> consomment eux-mêmes de l'énergie dans ton budget global.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU MÉTIERS & FPS */}
+  <div data-switcher-panel="metiers-fps" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="HUD Minage & Salvage (5.0)"
+        subtitle="BASCULE OPÉRATEUR : TOUCHE M"
+        image="/images/banner-minage.jpg"
+        imageAlt="Opération minière avec faisceau laser"
+        verdict="PLUS LISIBLE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Zones optimales et de surcharge bien plus nettes sur la jauge de charge.</li>
+          <li>Le panneau cargo affiche <strong>SCU, matériau et qualité</strong>. Sur le <strong>MISC Fortune</strong>, le HUD de vol redondant s'efface en salvage.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Visière FPS & VR Expérimental"
+        subtitle="CASQUE, GIVRE & AFFICHAGE 3D"
+        image="/images/img-fps.webp"
+        imageAlt="Soldat équipé d'un casque et d'une visière tactique"
+        verdict="L-ALT + H / X"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><Keybind keys={["L-Alt", "H"]} /> retire ou remet ton casque · <Keybind keys={["L-Alt", "X"]} /> essuie givre, pluie et poussière.</li>
+          <li><strong>VR 5.0 :</strong> davantage d'interfaces rendues en vraie 3D (surcoût CPU/GPU notable, voir fiche Contrôles).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Astuces rapides & cosmétiques
+
+<HudAccordion title="Personnaliser son boîtier mobiGlas (New Babbage)" tag="COSMÉTIQUE" tone="cyan">
+  Six boîtiers colorés (<em>Crimson, Gold, Emerald, Amber, Maroon, Original Jax</em> ; volume <code>1 µSCU</code>) sont vendus chez <strong>The Factory Line</strong> à New Babbage. Purement cosmétique, mais idéal pour matcher ton armure.
+</HudAccordion>
+
+<HudAccordion title="Les 5 raccourcis interface à connaître par cœur" tag="MÉMO" tone="emerald">
+  <ul>
+    <li><Keybind keys={["F1"]} /> : Ouvrir / fermer le <strong>mobiGlas</strong></li>
+    <li><Keybind keys={["F2"]} /> : Accès direct à la <strong>Starmap 3D</strong></li>
+    <li><Keybind keys={["F11"]} /> / <Keybind keys={["F12"]} /> : <strong>Contacts</strong> / Afficher ou masquer le <strong>Chat</strong></li>
+    <li><Keybind keys={["L-Alt", "H"]} /> : Mettre ou retirer le <strong>casque</strong></li>
+    <li><Keybind keys={["L-Alt", "X"]} /> : <strong>Essuyer la visière</strong> en tempête</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist de prise en main HUD
+
+<Checklist
+  id="checklist-interface-mobiglas"
+  title="Réglages rapides Interface & mobiGlas"
+  items={[
+    "Tester F1 (mobiGlas), F2 (Starmap), F11 (Contacts) et F12 (Chat)",
+    "Activer « Power - Draw missing power from other pools when assigning » dans Game Settings",
+    "Centraliser son équipement sur une seule station de base plutôt que de compter sur NikNax",
+    "Retenir L-Alt + H (casque) et L-Alt + X (essuyer visière)"
+  ]}
+/>

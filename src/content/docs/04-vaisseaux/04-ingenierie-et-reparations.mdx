@@ -1,0 +1,265 @@
+---
+title: "Ingénierie & Réparations"
+description: "Gère les pannes en Alpha 5.0 LIVE : kit d'ingénieur (Cambio SRT, fusibles, extincteur), dépannage des relais, réparations terrain et limites actuelles."
+section: "04-vaisseaux"
+theme: "cyan"
+order: 4
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/img-components.webp"
+bannerAlt: "Baie d'ingénierie et composants réparables d'un vaisseau Star Citizen"
+tldr:
+  goal: "Maintenir ton vaisseau opérationnel en plein vol et réparer les pannes sans devoir te faire remorquer."
+  keyAction: "Embarque toujours un Cambio SRT (avec canisters RMC pleins), des Spare Fuses et un extincteur, et inspecte les relais avant le Power Plant."
+  avoid: "Changer ton Power Plant quand un simple fusible de relais est grillé, ou oublier que plusieurs ingénieurs peuvent cumuler leurs faisceaux SRT."
+externalTools:
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "KIT INGÉNIEUR"
+    desc: "Trouver rapidement où acheter Cambio SRT, canisters RMC, Spare Fuses et extincteurs."
+    accent: "cyan"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX RMC"
+    desc: "Suivre les tarifs du RMC et des fournitures d'ingénierie sur le marché."
+    accent: "emerald"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "BUGS 5.0"
+    desc: "Vérifier le statut des bugs d'incendies spontanés et des mécaniques d'ingénierie."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="ENGINEERING STAGE 1–3" />
+  <HudBadge type="warn" label="CAMBIO SRT &amp; FUSIBLES" />
+</div>
+
+L'ingénierie est active sur tous les véhicules en Alpha 5.0 selon 3 niveaux : **Stage 1** (gestion MFD uniquement), **Stage 2** (accès partiel aux relais) et **Stage 3** (consoles dédiées, boîtiers de relais complets et composants extractibles). Voici comment garder ton vaisseau en vie !
+
+---
+
+## 1. Quelle panne dois-tu gérer à bord ?
+
+Clique sur le problème qui vient d'apparaître sur ta console :
+
+<ProfileSwitcher
+  id="engineering-issue-selector"
+  label="Choisis le type de panne"
+  options={[
+    {
+      id: "fuses",
+      eyebrow: "PERTE DE PUISSANCE",
+      label: "Relais & Fusibles grillés",
+      hint: "Systèmes coupés ou bridés (throttling).",
+      accent: "amber",
+    },
+    {
+      id: "repair",
+      eyebrow: "DÉGÂTS // CAMBIO SRT",
+      label: "Réparation terrain (RMC)",
+      hint: "Réparer un composant ou le remplacer au Tractor Beam.",
+      accent: "cyan",
+    },
+    {
+      id: "fire",
+      eyebrow: "URGENCE // THERMIQUE",
+      label: "Incendie & Surchauffe",
+      hint: "Extincteur, dépressurisation et limites 5.0.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU FUSIBLES */}
+  <div data-switcher-panel="fuses">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Inspecte les boîtiers de relais"
+        subtitle="1 À 3 FUSIBLES PAR RELAIS (STAGE 2 &amp; 3)"
+        image="/images/img-zeus.webp"
+        imageAlt="RSI Zeus Mk II équipé de relais d'ingénierie accessibles"
+        verdict="PIÈGE CLASSIQUE"
+        verdictTone="amber"
+      >
+        <ul>
+          <li>Un seul fusible intact garde le relais actif, mais <strong>bride son débit</strong> (<em>throttling</em>).</li>
+          <li><strong>Réflexe clé</strong> : remplacer ton Power Plant ne répare <strong>jamais</strong> un fusible grillé dans un relais !</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Remplacement en 30 secondes"
+        subtitle="CONSOLE → RELAIS → SPARE FUSE"
+        image="/images/img-msrunner.webp"
+        imageAlt="Crusader Mercury Star Runner multi-équipage avec console d'ingénierie"
+        verdict="PRIORITÉ #1"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li>Repère la zone en perte de capacité sur le <strong>MFD ou la console</strong>.</li>
+          <li>Ouvre le boîtier physique, insère un <strong>Spare Fuse</strong> compatible et vérifie le retour de puissance.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU RÉPARATION SRT */}
+  <div data-switcher-panel="repair" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Réparer au Cambio SRT (+ RMC)"
+        subtitle="CUMULABLE À PLUSIEURS INGÉNIEURS !"
+        image="/images/img-vulture.webp"
+        imageAlt="Drake Vulture spécialisé dans le RMC et la réparation terrain"
+        verdict="COOP ACTIF"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Équipe ton <strong>Cambio SRT</strong> (orthographe officielle, pas « Cambrio ») ou Multi-Tool + <em>Cambio-Lite SRT</em> chargé d'un canister RMC plein.</li>
+          <li><strong>Travail d'équipe</strong> : plusieurs joueurs peuvent viser le même composant pour diviser le temps de réparation !</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Remplacer une pièce HS ou rentrer"
+        subtitle="R-ALT + K · HANGARS CAPITAUX ACTIFS"
+        image="/images/img-carrack.webp"
+        imageAlt="Hangar capital capable de réparer les vaisseaux embarqués"
+        verdict="REMPLACEMENT"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Si un module détruit reste trop faible après SRT, déverrouille les ports (<Keybind keys={["R-Alt", "K"]} />) et extrais-le au <strong>Tractor Beam</strong>.</li>
+          <li>Les services de hangar (réparation/carburant/munitions) fonctionnent sur <strong>Carrack, Polaris, Idris et 890 Jump</strong>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU INCENDIES */}
+  <div data-switcher-panel="fire" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Surchauffe &amp; Lutte incendie"
+        subtitle="EXTINCTEUR OU DÉPRESSURISATION (VENT)"
+        image="/images/banner-combat.jpg"
+        imageAlt="Gestion de surchauffe et d'incendie à bord en combat"
+        verdict="URGENCE"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Au-delà de sa température critique (<code>80 °C</code> à <code>140 °C</code> selon le grade), un composant s'arrête, prend feu ou explose.</li>
+          <li><strong>2 solutions</strong> : attaquer à l'<strong>extincteur</strong> ou <strong>dépressuriser (vent)</strong> la salle via le Life Support pour étouffer les flammes.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Avarie Distorsion : attends !"
+        subtitle="COUPURE TEMPORAIRE SANS DÉGÂTS HP"
+        image="/images/img-polaris.webp"
+        imageAlt="Console de bord lors d'une coupure distorsion"
+        verdict="PATIENCE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Un composant mis hors ligne par des armes à <strong>Distorsion</strong> ne perd pas de HP structurels.</li>
+          <li>Ne gaspille pas ton RMC : la charge se dissipe d'elle-même en <code>~16–18 s</code> avant redémarrage.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Ton kit d'ingénieur en 4 indispensables
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="OUTIL 01"
+    title="Cambio SRT ou Cambio-Lite SRT"
+    subtitle="POUR COQUE &amp; COMPOSANTS"
+    image="/images/img-multitool.webp"
+    imageAlt="Multi-Tool équipé de l'embout de réparation Cambio-Lite SRT"
+    verdict="INDISPENSABLE"
+    verdictTone="cyan"
+  >
+    Le <strong>Cambio SRT</strong> (format fusil) répare plus vite les gros modules ; l'embout <strong>Cambio-Lite SRT</strong> sur Multi-Tool suffit parfaitement en solo sur petit vaisseau.
+  </VisualCard>
+
+  <VisualCard
+    step="OUTIL 02"
+    title="Canisters RMC pleins"
+    subtitle="VÉRIFIE L'ICÔNE AU KIOSQUE"
+    image="/images/img-fortune.webp"
+    imageAlt="MISC Fortune vaisseau de salvage produisant du RMC"
+    verdict="MUNITIONS SRT"
+    verdictTone="emerald"
+  >
+    Les canisters sont vendus pleins en boutique (vérifie l'état affiché à l'écran du kiosque) ou rechargeables directement depuis un vaisseau de Salvage.
+  </VisualCard>
+
+  <VisualCard
+    step="OUTIL 03"
+    title="Spare Fuses (Fusibles)"
+    subtitle="POUR BOÎTIERS DE RELAIS"
+    image="/images/img-hangar.webp"
+    imageAlt="Préparation et stockage de Spare Fuses dans le hangar avant le départ"
+    verdict="MULTI-ÉQUIPAGE"
+    verdictTone="amber"
+  >
+    Garde toujours quelques <strong>Spare Fuses</strong> en réserve dans les rangements du bord dès que tu pilotes un vaisseau Stage 2 ou Stage 3.
+  </VisualCard>
+
+  <VisualCard
+    step="OUTIL 04"
+    title="Fire Extinguisher"
+    subtitle="SÉCURITÉ INCENDIE"
+    image="/images/img-fps.webp"
+    imageAlt="Équipement de sécurité à bord"
+    verdict="VITAL"
+    verdictTone="red"
+  >
+    Vérifie toujours qu'un extincteur est bien accroché dans le vaisseau avant de partir en zone hostile ou en combat prolongé.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Ce qui est actif (ou pas encore) en Alpha 5.0 LIVE
+
+<HudAccordion title="Statut réel de l'ingénierie en Alpha 5.0" tag="TRANSPARENCE 5.0" tone="amber">
+  <ul>
+    <li><strong>Actif</strong> : consoles réseau, relais et fusibles, réparation terrain au Cambio SRT (cumulable en coop), incendies/extincteurs, et services de hangar sur les capitaux (Carrack, Polaris, Idris, 890 Jump).</li>
+    <li><strong>Pas encore actif</strong> : le remplacement périodique des <strong>filtres de Life Support</strong> et l'usure long terme complète (<strong>Wear &amp; Tear</strong>).</li>
+    <li><strong>Bug connu</strong> : quelques feux spontanés de composants ont été signalés en 4.10.2–5.0 ; garde un extincteur à portée.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist départ ingénieur
+
+<Checklist
+  id="checklist-vaisseaux-ingenierie"
+  title="Préparation Ingénierie avant vol"
+  items={[
+    "Emporter un Cambio SRT (ou Multi-Tool + Cambio-Lite SRT) avec canisters RMC pleins",
+    "Ranger des Spare Fuses compatibles et vérifier la présence d'un extincteur à bord",
+    "En cas de chute de puissance, vérifier les relais avant d'accuser le Power Plant",
+    "Mémoriser Right Alt + K pour déverrouiller les ports physiques et remplacer un composant HS au Tractor Beam"
+  ]}
+/>

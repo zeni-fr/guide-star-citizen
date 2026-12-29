@@ -1,0 +1,253 @@
+---
+title: "Progression & Achat de Vaisseaux"
+description: "Construis ta flotte intelligemment en Alpha 5.0 LIVE : location courte durée (~2,5 %), paliers recommandés, meilleurs concessionnaires et filières hors-boutique."
+section: "04-vaisseaux"
+theme: "cyan"
+order: 5
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-c2-hercules.webp"
+bannerAlt: "Crusader C2 Hercules symbole de la progression de flotte dans Star Citizen"
+tldr:
+  goal: "Faire grossir ta flotte vite en Alpha 5.0 sans immobiliser tes premiers millions d'aUEC."
+  keyAction: "Loue dès le Jour 1 (~2,5 % du prix pour 24 h), achète au meilleur tarif à Lorville (New Deal), puis vise Wikelo, Exec Hangars ou Nyx."
+  avoid: "Acheter un vaisseau commun à Levski (+5 % plus cher qu'à Lorville) ou acheter sans vérifier le prix live sur UEX Corp."
+externalTools:
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX LIVE aUEC"
+    desc: "Vérifier les prix d'achat et de location exacts par concessionnaire en temps réel."
+    accent: "emerald"
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "COMPARATEUR"
+    desc: "Comparer deux vaisseaux avant achat (soute, DPS, Quantum Drive, boucliers)."
+    accent: "cyan"
+  - name: "Hangar.link"
+    url: "https://hangar.link/"
+    tag: "PLANIFICATEUR"
+    desc: "Composer ta flotte idéale et vérifier les complémentarités entre tes vaisseaux."
+    accent: "amber"
+  - name: "CCU Game"
+    url: "https://ccugame.app/"
+    tag: "PLEDGE STORE"
+    desc: "Optimiser les chaînes d'upgrade si tu gères aussi une flotte sur le site RSI."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="LOCATION ~2,5 % / 24H" />
+  <HudBadge type="warn" label="WIKELO / EXEC / NYX" />
+</div>
+
+En Alpha 5.0, le secret pour progresser vite n'est pas de farmer 20 heures dans un starter : c'est de **louer** (~2,5 % du prix pour 24 h) un vaisseau rentable dès tes premières sessions, puis d'acheter aux meilleurs paliers (ou de débloquer des châssis **hors-boutique** équipés Grade A).
+
+---
+
+## 1. Quel est ton budget actuel en aUEC ?
+
+Clique sur ton palier pour voir les meilleurs achats et locations du moment :
+
+<ProfileSwitcher
+  id="ship-progression-selector"
+  label="Choisis ton palier de budget"
+  options={[
+    {
+      id: "early",
+      eyebrow: "PALIER 1–2 // 0 À 3 M",
+      label: "Démarrage & Boucles",
+      hint: "Location rentable, Cutlass, Prospector, Vulture.",
+      accent: "emerald",
+    },
+    {
+      id: "mid",
+      eyebrow: "PALIER 3–4 // 3,5 À 15 M",
+      label: "Mid-Game & Puissance",
+      hint: "Clipper, Corsair, Taurus, Andromeda, MOLE.",
+      accent: "cyan",
+    },
+    {
+      id: "endgame",
+      eyebrow: "PALIER 5 // 18 M+ & SPÉCIAUX",
+      label: "Endgame & Hors-Boutique",
+      hint: "C2, Ironclad, Capitaux, Wikelo &amp; Exec Hangars.",
+      accent: "amber",
+    },
+  ]}
+>
+  {/* PANNEAU EARLY */}
+  <div data-switcher-panel="early">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Starters &amp; Locations Jour 1"
+        subtitle="AVENGER TITAN (~1,29 M) · INTREPID · SALVATION"
+        image="/images/banner-starter-avenger-titan.jpg"
+        imageAlt="Aegis Avenger Titan vaisseau de départ recommandé"
+        verdict="LOC. ~27–30K / 24H"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Avenger Titan</strong> : le meilleur starter polyvalent (combat + soute) à <code>~1,29 M aUEC</code>.</li>
+          <li><strong>Astuce Jour 1</strong> : loue un <em>Cutlass Black</em> (~28–35k/j) ou un <em>Prospector</em> (~52k/j) chez Traveler / Vantage pour multiplier tes gains immédiatement.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Premiers vaisseaux de boucle"
+        subtitle="CUTLASS BLACK (~2 M) · VULTURE (~2,6 M) · PROSPECTOR (~2,9 M)"
+        image="/images/img-cutlass.webp"
+        imageAlt="Drake Cutlass Black référence du palier 2"
+        verdict="RENTABILITÉ MAX"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Polyvalent</strong> : <em>Cutlass Black</em> (combat, cargo, véhicule).</li>
+          <li><strong>Industriel solo</strong> : <em>Drake Vulture</em> (Salvage) ou <em>MISC Prospector</em> (Mining) ; <em>MISC Hull A</em> (1,7 M, 64 SCU) en hauling pur.</li>
+          <li><strong>PvP 1v1</strong> : <em>Gladius</em> ou <em>Arrow</em>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU MID-GAME */}
+  <div data-switcher-panel="mid" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Rois du PvE &amp; Polyvalence Lourde"
+        subtitle="CORSAIR (~6,2 M) · TAURUS (~8 M) · ANDROMEDA (~9,6 M)"
+        image="/images/img-constellation.webp"
+        imageAlt="RSI Constellation vaisseau polyvalent mid-game"
+        verdict="VALEURS SÛRES"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Constellation Taurus</strong> : référence PvE / ERT / Hauling (4×S5 + tourelle Tractor Beam).</li>
+          <li><strong>Drake Corsair</strong> (~6,2 M) : puissance de feu solo monstrueuse ; <strong>Drake Clipper</strong> (~3,6 M) pour le solo avec lit T3 + fabricateur 5.0.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Spécialistes Mid-Game &amp; Haut Palier"
+        subtitle="ARES (~4,7 M) · HARBINGER (~8,2 M) · MOLE · RECLAIMER"
+        image="/images/img-mole.webp"
+        imageAlt="Argo MOLE vaisseau de minage multi-équipage mid-game"
+        verdict="SPÉCIALISÉS"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Combat lourd</strong> : <em>Ares Ion/Inferno</em> (~4,7 M), <em>A1 Spirit</em> (~4,9 M) ou <em>Vanguard Harbinger</em> (~8,2 M).</li>
+          <li><strong>Coop industriel</strong> : <em>Argo MOLE</em> (déblocable aussi via réputation Nyx) et <em>Aegis Reclaimer</em>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ENDGAME */}
+  <div data-switcher-panel="endgame" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Super-Cargos &amp; Bombardiers"
+        subtitle="C2 (~18,9 M) · M2 (~28 M) · A2 (~37,8 M) · IRONCLAD (~41,8 M)"
+        image="/images/img-hull-c.webp"
+        imageAlt="MISC Hull C super-cargo endgame de logistique lourde"
+        verdict="HAULING LOURD"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>C2 Hercules</strong> (~18,9 M) : le roi du commerce lourd et du transport de véhicules.</li>
+          <li><strong>Drake Ironclad</strong> (~41,8 M, vendu chez <em>Teach's</em> à Levski) et <strong>Hull C</strong> pour la logistique de masse.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Filières Hors-Boutique &amp; Capitaux"
+        subtitle="WIKELO · EXEC HANGARS (PYRO) · SUPPORT THE MINERS (NYX)"
+        image="/images/img-polaris.webp"
+        imageAlt="RSI Polaris vaisseau capital endgame"
+        verdict="GRADE A INCLUS"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Wikelo</strong> : échange de commodités contre des variantes uniques équipées <strong>Grade A</strong> (Taurus, Guardian MX, RAFT…).</li>
+          <li><strong>Executive Hangars (Pyro)</strong> : vaisseaux spéciaux persistants (ex. <em>Corsair PYAM Exec</em>).</li>
+          <li><strong>Nyx (Recco Battaglia)</strong> : variantes minières offertes par paliers de réputation (<em>Golem</em> 2 400 pts, <em>Prospector</em> 2 700 pts, <em>MOLE</em> 3 000 pts).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Où acheter et louer au meilleur prix ?
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="STANTON"
+    title="New Deal, Astro Armada &amp; Orison"
+    subtitle="LES MEILLEURS TARIFS EN ZONE SÛRE"
+    image="/images/spawn-lorville.webp"
+    imageAlt="Lorville abritant le concessionnaire New Deal"
+    verdict="RECOMMANDÉ"
+    verdictTone="emerald"
+  >
+    <ul>
+      <li><strong>New Deal (Lorville)</strong> : le catalogue le plus vaste du jeu aux tarifs de référence.</li>
+      <li><strong>Astro Armada (Area18)</strong> &amp; <strong>Crusader (Orison)</strong> : complètent la gamme (Ares, Spirit, Hercules).</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="PYRO &amp; NYX"
+    title="Buy &amp; Fly (Pyro) &amp; Teach's (Levski)"
+    subtitle="EXCLUSIVITÉS DRAKE MAIS RISQUE OU SURCOÛT"
+    image="/images/banner-pyro.jpg"
+    imageAlt="Systèmes frontaliers Pyro et Nyx"
+    verdict="+5 % À LEVSKI"
+    verdictTone="amber"
+  >
+    <ul>
+      <li><strong>Buy &amp; Fly (Pyro)</strong> : mêmes prix que New Deal, mais en système sans loi (risque PvP).</li>
+      <li><strong>Teach's Ship Shop (Levski, Nyx)</strong> : exclusivités Drake (<em>Ironclad</em>, <em>Pitbull</em>), mais environ <strong>+5 % plus cher</strong> sur les modèles communs.</li>
+    </ul>
+  </VisualCard>
+</div>
+
+---
+
+## 3. Où trouver les agences de location ?
+
+<HudAccordion title="Traveler Rentals vs Vantage Rentals" tag="LOCATION 24H" tone="cyan">
+  <ul>
+    <li><strong>Traveler Rentals</strong> : Area18, Orison, Baijini Point, Everus Harbor, Port Tressler.</li>
+    <li><strong>Vantage Rentals</strong> : Lorville, stations Lagrange de Stanton et Jump-Point Gateways (Stanton / Pyro / Nyx).</li>
+  </ul>
+  <p>Les prix exacts fluctuent selon les patchs : vérifie toujours le tarif actif du serveur sur <strong>UEX Corp</strong> avant un gros achat ou une location longue durée.</p>
+</HudAccordion>
+
+---
+
+## 4. Checklist achat &amp; progression de flotte
+
+<Checklist
+  id="checklist-vaisseaux-progression"
+  title="Construire sa flotte intelligemment"
+  items={[
+    "Louer un Cutlass Black, Prospector ou Vulture (~2,5 % du prix) avant d'acheter pour tester la boucle",
+    "Vérifier le prix live et le meilleur concessionnaire sur uexcorp.space (privilégier New Deal à Lorville)",
+    "Comparer les stats 5.0 (soute, QD, armes) sur Erkul ou SPViewer avant de dépenser ses millions",
+    "Explorer les filières hors-boutique (Wikelo, Executive Hangars, Support the Miners à Nyx) pour obtenir des variantes Grade A"
+  ]}
+/>

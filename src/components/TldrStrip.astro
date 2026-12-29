@@ -1,0 +1,62 @@
+---
+/**
+ * TldrStrip.astro — Cartouche « L'essentiel en 10 secondes » en haut d'une fiche.
+ * Donne immédiatement à l'œil : Objectif, Réflexe clé, Piège à éviter.
+ */
+interface Props {
+  goal: string;
+  keyAction: string;
+  avoid: string;
+}
+
+const { goal, keyAction, avoid } = Astro.props;
+---
+
+<section
+  aria-label="L'essentiel en 10 secondes"
+  class="hud-panel p-4 sm:p-5 mb-6 border border-[var(--hud-border-strong)]"
+>
+  <div class="flex items-center justify-between gap-2 mb-3">
+    <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-[0.14em] text-[var(--hud-accent)] font-semibold">
+      ◈ BRIEFING 10 SECONDES
+    </span>
+    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#94A3B8]">
+      LECTURE RAPIDE
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div class="bg-[#060A12]/75 border border-[#38BDF8]/30 border-l-2 border-l-[#38BDF8] p-3.5 [clip-path:var(--hud-clip-sm)]">
+      <div class="flex items-center gap-2 font-[var(--hud-font-mono)] text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8] mb-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span>Objectif</span>
+      </div>
+      <p class="text-xs sm:text-[13px] text-[#E2E8F0] leading-relaxed m-0">{goal}</p>
+    </div>
+
+    <div class="bg-[#060A12]/75 border border-[#10B981]/30 border-l-2 border-l-[#10B981] p-3.5 [clip-path:var(--hud-clip-sm)]">
+      <div class="flex items-center gap-2 font-[var(--hud-font-mono)] text-[11px] font-semibold uppercase tracking-wider text-[#10B981] mb-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        <span>Réflexe clé</span>
+      </div>
+      <p class="text-xs sm:text-[13px] text-[#E2E8F0] leading-relaxed m-0">{keyAction}</p>
+    </div>
+
+    <div class="bg-[#060A12]/75 border border-[#EF4444]/30 border-l-2 border-l-[#EF4444] p-3.5 [clip-path:var(--hud-clip-sm)]">
+      <div class="flex items-center gap-2 font-[var(--hud-font-mono)] text-[11px] font-semibold uppercase tracking-wider text-[#EF4444] mb-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span>Piège à éviter</span>
+      </div>
+      <p class="text-xs sm:text-[13px] text-[#E2E8F0] leading-relaxed m-0">{avoid}</p>
+    </div>
+  </div>
+</section>

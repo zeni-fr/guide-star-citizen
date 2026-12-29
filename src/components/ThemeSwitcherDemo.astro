@@ -1,0 +1,149 @@
+---
+/**
+ * ThemeSwitcherDemo.astro — Sélecteur interactif des 4 thèmes contextuels mobiGlas
+ * (cyan, emerald, amber, red) pour la page de validation DA.
+ */
+const themes = [
+  { id: 'cyan', label: 'Cyan — Défaut / Général', swatch: '#38BDF8' },
+  { id: 'emerald', label: 'Emerald — Métiers / aUEC', swatch: '#10B981' },
+  { id: 'amber', label: 'Amber — Survie / Alerte', swatch: '#F59E0B' },
+  { id: 'red', label: 'Red — Combat / Pyro / PvP', swatch: '#EF4444' },
+];
+---
+
+<div class="hud-theme-bar" role="region" aria-label="Sélecteur de thème contextuel HUD">
+  <div class="hud-theme-bar__label">
+    <span class="hud-theme-bar__eyebrow">CALIBRATION MOBIGLAS // THÈME CONTEXTUEL</span>
+    <span class="hud-theme-bar__title">Tester les 4 palettes d'accent en direct</span>
+  </div>
+  <div class="hud-theme-bar__buttons" role="group" aria-label="Thèmes HUD">
+    {themes.map((theme) => (
+      <button
+        type="button"
+        class="hud-theme-btn"
+        data-set-hud-theme={theme.id}
+        aria-pressed={theme.id === 'cyan' ? 'true' : 'false'}
+        style={`--btn-swatch: ${theme.swatch};`}
+      >
+        <span class="hud-theme-dot" aria-hidden="true"></span>
+        <span>{theme.label}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  function initThemeDemo() {
+    const buttons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-set-hud-theme]')
+    );
+    if (!buttons.length) return;
+
+    const applyTheme = (theme: string) => {
+      document.documentElement.setAttribute('data-hud-theme', theme);
+      document.body.setAttribute('data-hud-theme', theme);
+      buttons.forEach((btn) => {
+        btn.setAttribute(
+          'aria-pressed',
+          btn.dataset.setHudTheme === theme ? 'true' : 'false'
+        );
+      });
+    };
+
+    const current = document.documentElement.getAttribute('data-hud-theme') || 'cyan';
+    applyTheme(current);
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const nextTheme = btn.dataset.setHudTheme || 'cyan';
+        applyTheme(nextTheme);
+      });
+    });
+  }
+
+  initThemeDemo();
+</script>
+
+<style>
+  .hud-theme-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    background: var(--hud-surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--hud-border-strong);
+    border-left: 3px solid var(--hud-accent);
+    clip-path: var(--hud-clip);
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hud-theme-bar__label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .hud-theme-bar__eyebrow {
+    font-family: var(--hud-font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--hud-accent);
+  }
+
+  .hud-theme-bar__title {
+    font-family: var(--hud-font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--hud-white);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .hud-theme-bar__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hud-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--hud-font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.45rem 0.85rem;
+    background: rgba(6, 10, 18, 0.75);
+    color: var(--hud-text);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    clip-path: var(--hud-clip-sm);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .hud-theme-btn:hover {
+    background: var(--hud-surface-hover);
+    border-color: var(--btn-swatch, var(--hud-accent));
+  }
+
+  .hud-theme-btn[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--btn-swatch, var(--hud-accent)) 22%, #060A12);
+    border-color: var(--btn-swatch, var(--hud-accent));
+    color: var(--hud-white);
+  }
+
+  .hud-theme-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--btn-swatch, var(--hud-accent));
+    display: inline-block;
+  }
+</style>

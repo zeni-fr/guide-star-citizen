@@ -1,0 +1,237 @@
+---
+title: "Résolution des Bugs Courants"
+description: "Trouve immédiatement le bon contournement vérifié en Alpha 5.0 LIVE : Freight Elevators, ASOP, Vulkan, PSS Delta, keybinds et PvP Item Recovery T0."
+section: "08-outils"
+theme: "cyan"
+order: 2
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-mobiglas.webp"
+bannerAlt: "Diagnostic système sur mobiGlas dans Star Citizen Alpha 5.0"
+tldr:
+  goal: "Débloquer en 30 secondes les bugs les plus fréquents d'Alpha 5.0 LIVE sans perdre ta cargaison ni ton armure."
+  keyAction: "Garde 1 seul contrat Hauling par destination, utilise l'ASOP interne du hangar, et coupe Smooth Motion / Fluid Motion Frames en cas d'écran noir Vulkan."
+  avoid: "Utiliser l'auto-loading à Baijini Point / Seraphim Station, te baser sur PSS Delta ou rester au sol incapacitated en zone PvP (exploit pillage T0)."
+externalTools:
+  - name: "RSI Hotfix Central 5.0"
+    url: "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central"
+    tag: "HOTFIX LIVE"
+    desc: "Fil Spectrum officiel listant les correctifs déployés sur les serveurs 5.0."
+    accent: "cyan"
+  - name: "RSI Known Issues 5.0"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Portail officiel des bugs suivis (mobiGlas, spawns, beacons, personnages)."
+    accent: "red"
+  - name: "SC Cargo Deck"
+    url: "https://sccargodeck.com/"
+    tag: "ALERTES CARGO"
+    desc: "Signale en direct les stations et ascenseurs cargo en panne."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="HOTFIX DGS 13478997" />
+  <HudBadge type="profit" label="CONTOURNEMENTS VÉRIFIÉS" />
+</div>
+
+Un ascenseur capricieux, un terminal ASOP muet ou un écran noir Vulkan ? Clique sur la catégorie de ton problème pour appliquer le **contournement vérifié Alpha 5.0 LIVE**.
+
+---
+
+## 1. Diagnostique ton bug par catégorie
+
+<ProfileSwitcher
+  id="bugs-category-selector"
+  label="Choisis la catégorie de ton bug"
+  options={[
+    {
+      id: "cargo-missions",
+      eyebrow: "HAULING // ASCENSEURS",
+      label: "Cargo & Missions",
+      hint: "Freight elevators, auto-loading HS et caisses manquantes.",
+      accent: "amber",
+    },
+    {
+      id: "stations-asop",
+      eyebrow: "HANGARS // STATIONS",
+      label: "Stations, ASOP & Inventaire",
+      hint: "PSS Delta, ASOP bloqué, murs invisibles et NikNax.",
+      accent: "cyan",
+    },
+    {
+      id: "technique-pvp",
+      eyebrow: "VULKAN // KEYBINDS // T0",
+      label: "Technique, Vulkan & PvP",
+      hint: "Écrans noirs Vulkan, touches 5.0 et exploit pillage T0.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU CARGO & MISSIONS */}
+  <div data-switcher-panel="cargo-missions">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Ascenseur refuse le cargo"
+        subtitle="HOTFIX DGS 13478997 · ≥ 2 CONTRATS"
+        image="/images/img-cargo.webp"
+        imageAlt="Caisses SCU devant un ascenseur de fret cargo"
+        verdict="1 CONTRAT / DEST."
+        verdictTone="amber"
+      >
+        Si tu cumules 2 contrats ou plus vers la <strong>même destination</strong>, le freight elevator peut refuser les caisses. <strong>Ne garde qu'un seul contrat actif par destination</strong>.
+      </VisualCard>
+
+      <VisualCard
+        title="Auto-loading & EFEs HS"
+        subtitle="SERAPHIM · BAIJINI · EXTÉRIEURS"
+        image="/images/img-seraphim.webp"
+        imageAlt="Station orbitale Seraphim Station dans Stanton"
+        verdict="CHARGER EN INTERNE"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Auto-loading HS</strong> à <em>Seraphim</em> et <em>Baijini</em> (l'auto-unloading marche) : charge manuellement à l'achat.</li>
+          <li>Les <strong>EFEs extérieurs</strong> avalent parfois des caisses : privilégie les <strong>hangars internes</strong>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Caisses ou PNJ absents"
+        subtitle="RED WIND NYX I · STARTER · MERCENAIRES"
+        image="/images/banner-pyro.jpg"
+        imageAlt="Zone de mission sur une lune frontalière"
+        verdict="CHANGER DE SHARD"
+        verdictTone="cyan"
+      >
+        Sur <em>Red Wind (Nyx I)</em>, <em>starter hauling</em>, boîtes de données ou missions PNJ vides : vérifie la présence des objectifs, sinon abandonne et <strong>change de contrat ou de serveur (shard)</strong>.
+      </VisualCard>
+
+      <VisualCard
+        title="Caisse collée à la grille"
+        subtitle="DÉVERROUILLAGE PORTS CARGO"
+        image="/images/img-c2-hercules.webp"
+        imageAlt="Grille cargo d'un vaisseau de transport"
+        verdict="R-ALT + K"
+        verdictTone="emerald"
+      >
+        Si une caisse refuse de se détacher au rayon tracteur, remonte dans le siège pilote et appuie sur <Keybind keys={["R-Alt", "K"]} /> pour déverrouiller les ports cargo.
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU STATIONS & ASOP */}
+  <div data-switcher-panel="stations-asop" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="ASOP muet & Inventaire vide"
+        subtitle="UNABLE TO DEAL WITH YOUR REQUEST"
+        image="/images/img-hangar.webp"
+        imageAlt="Hangar Star Citizen et son terminal ASOP interne"
+        verdict="ASOP INTERNE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Utilise l'<strong>ASOP interne du hangar</strong> plutôt que les bornes publiques.</li>
+          <li>Inventaire vide : ferme/rouvre <Keybind keys={["I"]} /> ou relog.</li>
+          <li>Tram figé &gt; 10 min ou mur invisible hangar : déconnexion complète et changement de <em>shard</em>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="PSS Delta & Orbituary"
+        subtitle="RRR CASSÉ · ASCENSEUR FIGÉ"
+        image="/images/spawn-levski.webp"
+        imageAlt="Station Levski alternative calme dans Nyx"
+        verdict="ÉVITER PSS DELTA"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>PSS Delta (Nyx) :</strong> RRR souvent HS et PvP extrême → utilise <strong>PSS Alpha/Lambda/Theta</strong>, <strong>Pyro Gateway (Nyx)</strong> ou <strong>Levski</strong>.</li>
+          <li><strong>Orbituary :</strong> en cas d'ascenseur figé ou lag d'entrées, change de <em>shard</em>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Équipement manquant & NikNax"
+        subtitle="POST-5.0 · RECHERCHE NIKNAX HS"
+        image="/images/spawn-everus-harbor.webp"
+        imageAlt="Station orbitale Everus Harbor pour centraliser son inventaire"
+        verdict="CENTRALISER"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Vérifie ta <strong>Primary Residence</strong>, réinitialise les filtres ou utilise <strong>Claim Mode</strong> (pledges).</li>
+          <li><strong>NikNax</strong> restant peu fiable : centralise tout ton matériel sur une <strong>seule station de base</strong>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU TECHNIQUE & PVP */}
+  <div data-switcher-panel="technique-pvp" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Écrans noirs sous Vulkan"
+        subtitle="CONFIRMÉ CIG · PILOTES GPU"
+        image="/images/img-components.webp"
+        imageAlt="Diagnostic matériel et paramètres graphiques Vulkan"
+        verdict="COUPER SMOOTH MOTION"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        Désactive <strong>Nvidia Smooth Motion</strong> et <strong>AMD Fluid Motion Frames</strong>, installe des pilotes stables (non-bêta), vide les shaders dans <code>%LOCALAPPDATA%\Star Citizen</code> ou repasse en DirectX.
+      </VisualCard>
+
+      <VisualCard
+        title="Exploit pillage Item Recovery T0"
+        subtitle="ÉTAT INCAPACITATED EN ZONE PVP"
+        image="/images/img-fps.webp"
+        imageAlt="Situation de combat FPS en zone hostile"
+        verdict="BACKSPACE IMMÉDIAT"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        Un exploit permet de piller ton armure équipée tant que tu es à terre (<em>incapacitated</em>). En zone PvP hostile, appuie immédiatement sur <Keybind keys={["Backspace"]} /> pour forcer la mort et sécuriser ton équipement T0.
+      </VisualCard>
+
+      <VisualCard
+        title="Keybinds 5.0 & Ironclad"
+        subtitle="TOUCHES EFFACÉES · ATMOSPHÈRE"
+        image="/images/img-caterpillar.webp"
+        imageAlt="Vaisseau industriel Drake rappelant de garder son casque à bord de l'Ironclad"
+        verdict="GARDER LE CASQUE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Keybinds :</strong> rebind sur l'entrée originale (doublons effacés et 5 touches tourelles retirées en 5.0).</li>
+          <li><strong>Drake Ironclad :</strong> atmosphère interne buggée — <strong>garde ton casque</strong> en permanence à bord.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Astuces de dépannage express
+
+<HudAccordion title="Passer sur le canal HOTFIX sans tout retélécharger" tag="LAUNCHER RSI" tone="cyan">
+  Quand CIG ouvre un canal <code>HOTFIX</code> sur le RSI Launcher, renomme ton dossier local <code>LIVE</code> en <code>HOTFIX</code> puis clique sur <strong>Verify</strong> : le launcher ne téléchargera que le différentiel.
+</HudAccordion>
+
+<HudAccordion title="Les 4 rubriques officielles à suivre sur RSI Known Issues 5.0" tag="SUPPORT CIG" tone="amber">
+  Le support CIG maintient 4 pages dédiées sur le portail <em>Known Issues 5.0</em> (lien dans le rail de droite) : <em>Emergency Rescue Beacon Keybind Issues</em>, <em>In-Game Character Issues</em>, <em>Ground Vehicles and Initial Spawn Points</em> et <em>mobiGlas Issues and Troubleshooting</em>.
+</HudAccordion>

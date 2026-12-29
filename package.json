@@ -1,0 +1,23 @@
+{
+  "name": "guide-star-citizen",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "fetch:images": "node scripts/fetch-wiki-images.mjs",
+    "serve:local": "node scripts/serve-local.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@fontsource/chakra-petch": "^6.0.1",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.4",
+    "tailwindcss": "^4.3.5"
+  }
+}

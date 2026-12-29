@@ -1,0 +1,19 @@
+---
+import { getEntry, render } from 'astro:content';
+import MobiGlasLayout from '../layouts/MobiGlasLayout.astro';
+
+const entry = await getEntry('docs', 'index');
+if (!entry) {
+  throw new Error('Fichier src/content/docs/index.mdx introuvable.');
+}
+const { Content } = await render(entry);
+---
+
+<MobiGlasLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  theme={entry.data.theme}
+  isHome={true}
+>
+  <Content />
+</MobiGlasLayout>
