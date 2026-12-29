@@ -1,126 +1,141 @@
 ---
 import { TOP_NAV_TABS, GUIDE_SECTIONS, ALL_GUIDE_PAGES } from '../data/navigation';
-import SectionIcon from './SectionIcon.astro';
+import ScLogo from './ScLogo.astro';
 
 interface Props {
   activeSection?: string;
+  isHome?: boolean;
 }
 
-const { activeSection } = Astro.props;
+const { activeSection, isHome = false } = Astro.props;
 
 const searchIndex = [
   {
-    title: 'Tableau de bord — Accueil',
+    title: 'Accueil — Tableau de bord',
     slug: '',
     sectionTitle: 'ACCUEIL',
-    theme: 'cyan',
     href: '/',
+  },
+  {
+    title: 'Styleguide — Direction Artistique',
+    slug: 'test-da',
+    sectionTitle: 'DESIGN',
+    href: '/test-da/',
   },
   ...ALL_GUIDE_PAGES.map((p) => {
     const sec = GUIDE_SECTIONS.find((s) => s.id === p.section);
     return {
       title: p.title,
       slug: p.slug,
-      sectionTitle: sec ? `${sec.code}. ${sec.shortTitle}` : p.section,
-      theme: p.theme,
+      sectionTitle: sec ? sec.shortTitle : p.section,
       href: `/${p.slug}/`,
     };
   }),
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--hud-border)] bg-[#060A12]/90 backdrop-blur-md">
-  <div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
-    <!-- Gauche : Logo mobiGlas -->
+<header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#090E17]/95 backdrop-blur-xl">
+  <div class="max-w-[1380px] mx-auto px-6 h-[68px] flex items-center justify-between gap-6">
+    <!-- Gauche : Emblème géométrique or + COMPAGNON / STAR CITIZEN -->
     <a
       href="/"
-      class="flex items-center gap-3 shrink-0 group no-underline focus-visible:outline-2 focus-visible:outline-[var(--hud-accent)] focus-visible:outline-offset-2"
+      aria-label="Retour à l'accueil Compagnon Star Citizen"
+      class="flex items-center gap-3 shrink-0 group no-underline cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E5BE53] focus-visible:outline-offset-2"
     >
-      <span class="w-9 h-9 flex items-center justify-center border border-[var(--hud-border-strong)] bg-[var(--hud-accent-soft)] [clip-path:var(--hud-clip-sm)]">
-        <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M 13 21 A 22 22 0 0 1 43 13" stroke="var(--hud-accent)" stroke-width="3" stroke-linecap="round" />
-          <path d="M 51 43 A 22 22 0 0 1 21 51" stroke="var(--hud-accent)" stroke-width="3" stroke-linecap="round" />
-          <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-24 32 32)" stroke="var(--hud-accent)" stroke-width="2" stroke-opacity="0.7" />
-          <path d="M 32 10 L 36 28 L 54 32 L 36 36 L 32 54 L 28 36 L 10 32 L 28 28 Z" fill="var(--hud-accent)" />
-          <circle cx="32" cy="32" r="2.8" fill="#060A12" />
-        </svg>
-      </span>
-      <div class="flex flex-col leading-tight">
-        <span class="font-[var(--hud-font-display)] font-bold text-sm sm:text-base tracking-[0.08em] text-[#F8FAFC] uppercase group-hover:text-[var(--hud-accent)] transition-colors">
-          COMPAGNON STAR CITIZEN
+      <ScLogo class="w-9 h-11" />
+      <div class="flex flex-col leading-none">
+        <span class="font-[var(--hud-font-sans)] font-bold text-[15px] tracking-[0.08em] text-white uppercase group-hover:text-[#F4D374] transition-colors">
+          COMPAGNON
         </span>
-        <span class="font-[var(--hud-font-mono)] text-[10px] tracking-[0.12em] text-[var(--hud-accent)] uppercase">
-          // MOBI_OS v4.1
+        <span class="font-[var(--hud-font-sans)] text-[10px] font-medium tracking-[0.16em] text-[#8E9BB0] uppercase mt-1">
+          STAR CITIZEN
         </span>
       </div>
     </a>
 
-    <!-- Centre : Onglets horizontaux -->
-    <nav aria-label="Navigation principale" class="hidden xl:flex items-center gap-1">
+    <!-- Centre : 6 onglets épurés avec soulignement or actif -->
+    <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-8 h-full">
       {TOP_NAV_TABS.map((tab) => {
-        const isActive = activeSection ? tab.sections.includes(activeSection) : false;
+        const isActive = activeSection
+          ? tab.sections.includes(activeSection)
+          : isHome && tab.id === 'univers';
         return (
           <a
             href={tab.href}
             aria-current={isActive ? 'page' : undefined}
             class:list={[
-              'inline-flex items-center gap-1.5 px-2.5 py-2 font-[var(--hud-font-display)] text-xs font-semibold tracking-[0.07em] uppercase transition-all border-b-2 no-underline',
+              'relative h-full inline-flex items-center font-[var(--hud-font-sans)] text-[12.5px] tracking-[0.08em] uppercase transition-colors no-underline',
               isActive
-                ? 'text-[#F8FAFC] border-[var(--hud-accent)] bg-[var(--hud-accent-soft)]'
-                : 'text-[#94A3B8] border-transparent hover:text-[#F8FAFC] hover:bg-[#13233B]/60 hover:border-[var(--hud-border-strong)]',
+                ? 'text-white font-semibold'
+                : 'text-[#8E9BB0] font-medium hover:text-white',
             ]}
           >
-            <SectionIcon section={tab.id} class="w-3.5 h-3.5 text-[var(--hud-accent)] shrink-0" />
-            <span>{tab.label}</span>
+            {tab.label}
+            {isActive && (
+              <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#E5BE53] shadow-[0_0_12px_rgba(229,190,83,0.65)]" />
+            )}
           </a>
         );
       })}
     </nav>
 
-    <!-- Droite : Recherche [Ctrl+K] + Badge Status -->
-    <div class="flex items-center gap-2.5 shrink-0">
+    <!-- Droite : Pilule recherche minimaliste + Icône profil + Badge FR -->
+    <div class="flex items-center gap-3 shrink-0">
       <button
         type="button"
         id="hud-search-trigger"
-        class="flex items-center gap-2.5 px-3 py-1.5 bg-[#0C1626]/90 hover:bg-[#13233B] border border-[var(--hud-border)] hover:border-[var(--hud-accent)] text-xs font-[var(--hud-font-mono)] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer [clip-path:var(--hud-clip-sm)]"
+        class="flex items-center gap-2.5 w-36 sm:w-52 h-9 px-3.5 rounded-full bg-[#151D2B]/90 hover:bg-[#1B2537] border border-white/[0.09] hover:border-[#E5BE53]/40 text-xs text-[#8E9BB0] hover:text-white transition-all cursor-pointer"
         aria-label="Ouvrir la recherche rapide (Ctrl+K)"
+        title="Rechercher une fiche (Ctrl+K)"
       >
-        <svg class="w-3.5 h-3.5 text-[var(--hud-accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="w-4 h-4 text-[#8E9BB0] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <span class="hidden sm:inline">RECHERCHE</span>
-        <kbd class="text-[var(--hud-accent)] font-semibold">[Ctrl+K]</kbd>
+        <span class="hidden sm:inline truncate text-[12px] text-[#7D8A9F]">Rechercher...</span>
       </button>
 
-      <div
-        class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 bg-[#10B981]/10 border border-[#10B981]/40 font-[var(--hud-font-mono)] text-[11px] font-semibold tracking-[0.08em] text-[#10B981] uppercase [clip-path:var(--hud-clip-sm)]"
-        title="Statut du terminal mobiGlas local"
+      <button
+        type="button"
+        id="hud-profile-trigger"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full text-[#94A3B8] hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+        aria-label="Carnet de pilote et progression"
+        title="Carnet de pilote"
       >
-        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" aria-hidden="true"></span>
-        <span>ONLINE</span>
-      </div>
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </button>
+
+      <span
+        class="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#E5BE53]/12 border border-[#E5BE53]/50 font-[var(--hud-font-sans)] text-[11px] font-semibold tracking-[0.06em] text-[#E5BE53]"
+        title="Guide en Français"
+      >
+        FR
+      </span>
     </div>
   </div>
 
-  <!-- Barre d'onglets compacte sur écrans < xl -->
-  <nav aria-label="Navigation principale mobile" class="xl:hidden border-t border-[var(--hud-border)]/60 overflow-x-auto">
-    <div class="max-w-[1600px] mx-auto px-6 flex items-center gap-1 py-1.5 whitespace-nowrap">
+  <!-- Barre mobile / tablette -->
+  <nav aria-label="Navigation principale mobile" class="lg:hidden border-t border-white/[0.06] overflow-x-auto">
+    <div class="max-w-[1380px] mx-auto px-6 flex items-center gap-5 py-2.5 whitespace-nowrap">
       {TOP_NAV_TABS.map((tab) => {
-        const isActive = activeSection ? tab.sections.includes(activeSection) : false;
+        const isActive = activeSection
+          ? tab.sections.includes(activeSection)
+          : isHome && tab.id === 'univers';
         return (
           <a
             href={tab.href}
             aria-current={isActive ? 'page' : undefined}
             class:list={[
-              'inline-flex items-center gap-1.5 px-3 py-1.5 font-[var(--hud-font-display)] text-[11px] font-semibold tracking-[0.08em] uppercase no-underline transition-colors',
+              'text-[11px] font-medium tracking-[0.09em] uppercase no-underline transition-colors pb-1',
               isActive
-                ? 'text-[#F8FAFC] bg-[var(--hud-accent-soft)] border border-[var(--hud-accent)]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]',
+                ? 'text-[#E5BE53] border-b-2 border-[#E5BE53]'
+                : 'text-[#8E9BB0] hover:text-white',
             ]}
           >
-            <SectionIcon section={tab.id} class="w-3.5 h-3.5 text-[var(--hud-accent)] shrink-0" />
-            <span>{tab.label}</span>
+            {tab.label}
           </a>
         );
       })}
@@ -128,7 +143,7 @@ const searchIndex = [
   </nav>
 </header>
 
-<!-- Modale de recherche rapide [Ctrl+K] (native <dialog closedby="any"> + fallback) -->
+<!-- Modale de recherche rapide [Ctrl+K] -->
 <dialog
   id="hud-search-dialog"
   closedby="any"
@@ -136,9 +151,9 @@ const searchIndex = [
   aria-labelledby="hud-search-title"
 >
   <div class="flex flex-col max-h-[80vh]">
-    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--hud-border)] bg-[#0A1424]">
+    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-[#131B2B]">
       <div class="flex items-center gap-2.5 flex-1">
-        <svg class="w-4 h-4 text-[var(--hud-accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="w-4 h-4 text-[#E5BE53] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
@@ -150,96 +165,186 @@ const searchIndex = [
           type="search"
           autocomplete="off"
           placeholder="Rechercher une fiche (ex: vol, pyro, minage, klescher, atc)..."
-          class="w-full bg-transparent text-[#F8FAFC] placeholder-[#94A3B8] text-sm font-[var(--hud-font-sans)] focus:outline-none"
+          class="w-full bg-transparent text-white placeholder-[#8E9BB0] text-sm focus:outline-none"
         />
       </div>
       <form method="dialog">
         <button
           type="submit"
-          class="px-2.5 py-1 text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-[#F8FAFC] border border-[var(--hud-border)] hover:border-[var(--hud-accent)] cursor-pointer"
+          class="px-2.5 py-1 rounded-md text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[#E5BE53]/50 cursor-pointer"
         >
           ESC
         </button>
       </form>
     </div>
 
-    <ul id="hud-search-results" class="overflow-y-auto divide-y divide-[var(--hud-border)]/40 p-2 max-h-[58vh]">
+    <ul id="hud-search-results" class="overflow-y-auto divide-y divide-white/[0.06] p-2 max-h-[58vh]">
       {searchIndex.map((item) => (
         <li data-search-item data-search-text={`${item.title} ${item.sectionTitle} ${item.slug}`.toLowerCase()}>
           <a
             href={item.href}
-            class="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-[#13233B] text-sm text-[#E2E8F0] hover:text-[#F8FAFC] no-underline transition-colors"
+            class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/[0.06] text-sm text-[#E2E8F0] hover:text-white no-underline transition-colors"
           >
             <span class="font-medium">{item.title}</span>
-            <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent)] shrink-0">
-              [{item.sectionTitle}]
+            <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#E5BE53] shrink-0">
+              {item.sectionTitle}
             </span>
           </a>
         </li>
       ))}
     </ul>
 
-    <div class="px-5 py-2.5 border-t border-[var(--hud-border)] bg-[#060A12]/80 flex items-center justify-between text-[11px] font-[var(--hud-font-mono)] text-[#94A3B8]">
-      <span>36 FICHES INDEXÉES // MOBI_OS SEARCH</span>
+    <div class="px-5 py-2.5 border-t border-white/10 bg-[#090E17] flex items-center justify-between text-[11px] font-[var(--hud-font-mono)] text-[#8E9BB0]">
+      <span>{ALL_GUIDE_PAGES.length} FICHES INDEXÉES</span>
       <span>[ESC] FERMER</span>
     </div>
   </div>
 </dialog>
 
+<!-- Modale Carnet de Pilote -->
+<dialog
+  id="hud-profile-dialog"
+  closedby="any"
+  class="hud-search-dialog"
+  aria-labelledby="hud-profile-title"
+>
+  <div class="p-6 bg-[#101725]">
+    <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+      <div>
+        <div class="text-[11px] font-[var(--hud-font-mono)] uppercase tracking-[0.14em] text-[#E5BE53]">
+          ORIGIN SYSTEMS &bull; PROFIL PILOTE
+        </div>
+        <h2 id="hud-profile-title" class="font-[var(--hud-font-display)] text-2xl font-bold uppercase tracking-[0.04em] text-white m-0 mt-0.5">
+          Carnet de Progression
+        </h2>
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="px-2.5 py-1 rounded-md text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[#E5BE53]/50 cursor-pointer"
+        >
+          ESC
+        </button>
+      </form>
+    </div>
+
+    <div class="py-5 space-y-4">
+      <div class="flex items-baseline justify-between">
+        <span class="text-sm text-[#94A3B8]">Fiches maîtrisées</span>
+        <span id="hud-profile-count" class="font-[var(--hud-font-display)] text-2xl font-bold text-[#E5BE53]">
+          0 / {ALL_GUIDE_PAGES.length}
+        </span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
+        <div id="hud-profile-bar" class="h-full bg-[#E5BE53] transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <p class="text-xs text-[#8E9BB0] m-0">
+        Utilisez le bouton « Marquer cette fiche maîtrisée » dans chaque dossier pour suivre votre progression locale.
+      </p>
+    </div>
+
+    <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+      <a href="/01-debuter/05-decollage-vol-et-atterrissage/" class="hud-btn hud-btn--primary text-xs">
+        Continuer le guide &rarr;
+      </a>
+      <button
+        type="button"
+        id="hud-profile-reset"
+        class="text-xs text-[#8E9BB0] hover:text-[#EF4444] transition-colors cursor-pointer bg-transparent border-0"
+      >
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+</dialog>
+
 <script>
-  function initHudSearch() {
+  function initHudHeaderModals() {
+    // 1. Modale Recherche
     const dialog = document.getElementById('hud-search-dialog') as HTMLDialogElement | null;
     const trigger = document.getElementById('hud-search-trigger');
     const input = document.getElementById('hud-search-input') as HTMLInputElement | null;
     const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-search-item]'));
 
-    if (!dialog || !trigger || !input) return;
+    if (dialog && trigger && input && trigger.dataset.searchBound !== 'true') {
+      trigger.dataset.searchBound = 'true';
 
-    const openSearch = () => {
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-      input.value = '';
-      filterItems('');
-      requestAnimationFrame(() => input.focus());
-    };
+      const filterItems = (query: string) => {
+        const q = query.trim().toLowerCase();
+        items.forEach((li) => {
+          const hay = li.dataset.searchText || '';
+          li.style.display = !q || hay.includes(q) ? '' : 'none';
+        });
+      };
 
-    const filterItems = (query: string) => {
-      const q = query.trim().toLowerCase();
-      items.forEach((li) => {
-        const hay = li.dataset.searchText || '';
-        li.style.display = !q || hay.includes(q) ? '' : 'none';
+      trigger.addEventListener('click', () => {
+        if (!dialog.open) dialog.showModal();
+        input.value = '';
+        filterItems('');
+        requestAnimationFrame(() => input.focus());
       });
-    };
 
-    trigger.addEventListener('click', openSearch);
-    input.addEventListener('input', () => filterItems(input.value));
+      input.addEventListener('input', () => filterItems(input.value));
+    }
 
-    window.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (dialog.open) {
-          dialog.close();
-        } else {
-          openSearch();
-        }
-      }
-    });
+    // 2. Modale Carnet de Pilote
+    const profDialog = document.getElementById('hud-profile-dialog') as HTMLDialogElement | null;
+    const profTrigger = document.getElementById('hud-profile-trigger');
+    const profCount = document.getElementById('hud-profile-count');
+    const profBar = document.getElementById('hud-profile-bar');
+    const profReset = document.getElementById('hud-profile-reset');
 
-    // Fallback light-dismiss pour les navigateurs sans support natif de closedby="any"
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        const isInside =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-        if (!isInside) dialog.close();
+    if (profDialog && profTrigger && profTrigger.dataset.profileBound !== 'true') {
+      profTrigger.dataset.profileBound = 'true';
+      const STORAGE_KEY = 'sc-guide-mastered-v1';
+      const total = 36;
+
+      const syncProfile = () => {
+        let count = 0;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          count = raw ? JSON.parse(raw).length : 0;
+        } catch {}
+        if (profCount) profCount.textContent = `${count} / ${total}`;
+        if (profBar) profBar.style.width = `${Math.min(100, Math.round((count / total) * 100))}%`;
+      };
+
+      profTrigger.addEventListener('click', () => {
+        syncProfile();
+        if (!profDialog.open) profDialog.showModal();
+      });
+
+      profReset?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {}
+        syncProfile();
       });
     }
   }
 
-  initHudSearch();
+  if (!(window as any).__hudSearchKeyBound) {
+    (window as any).__hudSearchKeyBound = true;
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const dialog = document.getElementById('hud-search-dialog') as HTMLDialogElement | null;
+        const input = document.getElementById('hud-search-input') as HTMLInputElement | null;
+        if (!dialog) return;
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          dialog.showModal();
+          if (input) {
+            input.value = '';
+            input.dispatchEvent(new Event('input'));
+            requestAnimationFrame(() => input.focus());
+          }
+        }
+      }
+    });
+  }
+
+  initHudHeaderModals();
+  document.addEventListener('astro:page-load', initHudHeaderModals);
 </script>

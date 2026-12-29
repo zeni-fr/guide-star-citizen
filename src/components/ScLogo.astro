@@ -1,0 +1,31 @@
+---
+/**
+ * ScLogo.astro — Logo officiel Star Citizen (couronne de laurier + étoile + STAR CITIZEN)
+ * issu de media.starcitizen.tools, teinté or champagne Origin via mask-image.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'w-9 h-11' } = Astro.props;
+---
+
+<span
+  class:list={['sc-official-logo shrink-0 inline-block transition-transform duration-300 group-hover:scale-105', className]}
+  aria-hidden="true"
+></span>
+
+<style>
+  .sc-official-logo {
+    background: linear-gradient(135deg, #F8DF8E 0%, #E5BE53 55%, #C4962B 100%);
+    -webkit-mask-image: url('/images/sc-logo-wiki.png');
+    mask-image: url('/images/sc-logo-wiki.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    filter: drop-shadow(0 0 8px rgba(229, 190, 83, 0.28));
+  }
+</style>

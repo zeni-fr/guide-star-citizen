@@ -1,8 +1,6 @@
 ---
 /**
- * HudAccordion.astro — Bloc dépliable natif <details>/<summary>
- * Conforme Modern Web Guidance : marqueur animé à gauche, animation ::details-content,
- * contenu toujours trouvable via Ctrl+F.
+ * HudAccordion.astro — Bloc dépliable natif <details>/<summary> (style Origin Systems).
  */
 interface Props {
   title: string;
@@ -26,11 +24,12 @@ const { title, tag, tone = 'cyan', open = false } = Astro.props;
 
 <style>
   .hud-accordion {
-    background: var(--hud-surface);
-    border: 1px solid var(--hud-border);
+    background: #101725;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-left: 3px solid var(--hud-accent);
-    clip-path: var(--hud-clip-sm);
-    margin: 0.75rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0.85rem 0;
   }
 
   .hud-accordion__summary {
@@ -38,13 +37,13 @@ const { title, tag, tone = 'cyan', open = false } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.85rem 1.1rem;
+    padding: 0.9rem 1.15rem;
     cursor: pointer;
     user-select: none;
     font-family: var(--hud-font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--hud-white);
     transition: background-color 0.15s ease;
@@ -55,11 +54,11 @@ const { title, tag, tone = 'cyan', open = false } = Astro.props;
   }
 
   .hud-accordion__summary:hover {
-    background: var(--hud-surface-hover);
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .hud-accordion__summary:focus-visible {
-    outline: 2px solid var(--hud-accent);
+    outline: 2px solid #E5BE53;
     outline-offset: -2px;
   }
 
@@ -104,17 +103,17 @@ const { title, tag, tone = 'cyan', open = false } = Astro.props;
     letter-spacing: 0.08em;
     color: var(--hud-accent);
     background: var(--hud-accent-soft);
-    border: 1px solid var(--hud-border);
-    padding: 0.15rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 0.18rem 0.55rem;
     white-space: nowrap;
   }
 
   .hud-accordion__content {
-    padding: 0 1.15rem 1.05rem 1.15rem;
-    border-top: 1px solid var(--hud-border);
-    padding-top: 0.85rem;
-    font-size: 0.92rem;
-    color: var(--hud-text);
+    padding: 0.9rem 1.2rem 1.1rem 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.94rem;
+    color: #CBD5E1;
     line-height: 1.65;
   }
 

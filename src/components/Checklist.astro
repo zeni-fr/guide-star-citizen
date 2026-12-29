@@ -1,7 +1,6 @@
 ---
 /**
- * Checklist.astro — Bloc Récapitulatif visuel « À retenir » en fin de fiche.
- * Remplace les cases à cocher par des points clés numérotés ultra-lisibles.
+ * Checklist.astro — Bloc Récapitulatif visuel « À retenir » (style Origin Systems).
  */
 interface Props {
   id: string;
@@ -16,7 +15,7 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
 <section class="hud-recap" id={id} aria-labelledby={`${id}-title`}>
   <header class="hud-recap__header">
     <div>
-      <span class="hud-recap__eyebrow">◈ RÉCAP EXPRESS // À RETENIR</span>
+      <span class="hud-recap__eyebrow">RÉCAP EXPRESS &bull; À RETENIR</span>
       <h3 class="hud-recap__title" id={`${id}-title`}>{displayTitle}</h3>
     </div>
     <span class="hud-recap__badge">{items.length} POINTS CLÉS</span>
@@ -34,13 +33,13 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
 
 <style>
   .hud-recap {
-    background: var(--hud-surface);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--hud-border);
-    border-left: 3px solid var(--hud-accent);
-    clip-path: var(--hud-clip);
-    padding: 1.25rem 1.35rem;
-    margin-block: 1.5rem;
+    background: #101725;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid #E5BE53;
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    margin-block: 1.6rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
   }
 
   .hud-recap__header {
@@ -51,25 +50,26 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     gap: 0.75rem;
     padding-bottom: 0.85rem;
     margin-bottom: 1rem;
-    border-bottom: 1px solid var(--hud-border);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .hud-recap__eyebrow {
     display: block;
-    font-family: var(--hud-font-mono);
+    font-family: var(--hud-font-sans);
     font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--hud-accent);
-    margin-bottom: 0.15rem;
+    color: #E5BE53;
+    margin-bottom: 0.2rem;
   }
 
   .hud-recap__title {
     margin: 0 !important;
     font-family: var(--hud-font-display);
-    font-size: 1.05rem;
+    font-size: 1.35rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.03em;
     color: var(--hud-white) !important;
   }
 
@@ -78,11 +78,11 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--hud-accent);
-    background: var(--hud-accent-soft);
-    border: 1px solid var(--hud-border);
-    padding: 0.25rem 0.6rem;
-    clip-path: var(--hud-clip-sm);
+    color: #E5BE53;
+    background: rgba(229, 190, 83, 0.12);
+    border: 1px solid rgba(229, 190, 83, 0.35);
+    border-radius: 6px;
+    padding: 0.25rem 0.65rem;
   }
 
   .hud-recap__grid {
@@ -91,7 +91,7 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     padding: 0 !important;
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 0.65rem;
+    gap: 0.7rem;
   }
 
   @media (min-width: 768px) {
@@ -105,10 +105,10 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     align-items: flex-start;
     gap: 0.75rem;
     margin: 0 !important;
-    padding: 0.75rem 0.9rem;
-    background: rgba(6, 10, 18, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    clip-path: var(--hud-clip-sm);
+    padding: 0.8rem 0.95rem;
+    background: rgba(9, 14, 23, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
   }
 
   .hud-recap__num {
@@ -116,16 +116,16 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     font-family: var(--hud-font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    color: #060A12;
-    background: var(--hud-accent);
-    padding: 0.15rem 0.42rem;
+    color: #0B111C;
+    background: #E5BE53;
+    border-radius: 5px;
+    padding: 0.15rem 0.45rem;
     line-height: 1.3;
     margin-top: 0.1rem;
-    clip-path: var(--hud-clip-sm);
   }
 
   .hud-recap__text {
-    color: var(--hud-text);
+    color: #CBD5E1;
     font-size: 0.9rem;
     line-height: 1.5;
   }

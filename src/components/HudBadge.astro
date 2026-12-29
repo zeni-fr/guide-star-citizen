@@ -1,6 +1,6 @@
 ---
 /**
- * HudBadge.astro — Badge tactique anguleux en majuscules monospace.
+ * HudBadge.astro — Pill badge éditorial arrondi (style ORIGIN 400i / 42 SCU / QUANTUM S2).
  * Variantes : "info" | "warn" | "danger" | "profit"
  */
 interface Props {
@@ -12,55 +12,48 @@ const { type = 'info', label } = Astro.props;
 ---
 
 <span class:list={['hud-badge', `hud-badge--${type}`]}>
-  <span class="hud-badge__bracket" aria-hidden="true">[</span>
-  <span class="hud-badge__label">{label}</span>
-  <span class="hud-badge__bracket" aria-hidden="true">]</span>
+  {label}
 </span>
 
 <style>
   .hud-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.18rem;
     font-family: var(--hud-font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
     line-height: 1.2;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.55rem;
+    letter-spacing: 0.06em;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
     border: 1px solid var(--badge-border);
     background: var(--badge-bg);
     color: var(--badge-color);
-    clip-path: var(--hud-clip-sm);
     white-space: nowrap;
   }
 
-  .hud-badge__bracket {
-    opacity: 0.65;
-  }
-
   .hud-badge--info {
-    --badge-color: var(--hud-accent);
-    --badge-bg: var(--hud-accent-soft);
-    --badge-border: var(--hud-border-strong);
+    --badge-color: #7DD3FC;
+    --badge-bg: rgba(56, 189, 248, 0.14);
+    --badge-border: rgba(56, 189, 248, 0.35);
   }
 
   .hud-badge--profit {
-    --badge-color: var(--hud-success);
-    --badge-bg: var(--hud-success-soft);
-    --badge-border: rgba(16, 185, 129, 0.5);
+    --badge-color: #34D399;
+    --badge-bg: rgba(16, 185, 129, 0.14);
+    --badge-border: rgba(16, 185, 129, 0.35);
   }
 
   .hud-badge--warn {
-    --badge-color: var(--hud-amber);
-    --badge-bg: var(--hud-amber-soft);
-    --badge-border: rgba(245, 158, 11, 0.5);
+    --badge-color: #0B0F1A;
+    --badge-bg: #E2B747;
+    --badge-border: #F4D374;
   }
 
   .hud-badge--danger {
-    --badge-color: var(--hud-danger);
-    --badge-bg: var(--hud-danger-soft);
-    --badge-border: rgba(239, 68, 68, 0.55);
+    --badge-color: #FCA5A5;
+    --badge-bg: rgba(239, 68, 68, 0.15);
+    --badge-border: rgba(239, 68, 68, 0.4);
   }
 </style>

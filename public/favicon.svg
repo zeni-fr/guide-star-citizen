@@ -1,32 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <radialGradient id="sc-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
-      <stop offset="70%" stop-color="#0C1626" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#060A12" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sc-star" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F8FAFC"/>
-      <stop offset="55%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#0284C7"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Fond spatial biseauté -->
-  <rect width="64" height="64" rx="10" fill="#060A12"/>
-  <circle cx="32" cy="32" r="28" fill="url(#sc-glow)"/>
-
-  <!-- Anneau HUD segmenté style Star Citizen -->
-  <path d="M 13 21 A 22 22 0 0 1 43 13" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 51 43 A 22 22 0 0 1 21 51" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 48 16 A 22 22 0 0 1 53 36" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-opacity="0.9"/>
-  <path d="M 16 48 A 22 22 0 0 1 11 28" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.5"/>
-
-  <!-- Orbite inclinée -->
-  <ellipse cx="32" cy="32" rx="25" ry="9" transform="rotate(-24 32 32)" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.75"/>
-
-  <!-- Étoile 4 branches Star Citizen -->
-  <path d="M 32 9 L 36.2 27.8 L 55 32 L 36.2 36.2 L 32 55 L 27.8 36.2 L 9 32 L 27.8 27.8 Z" fill="url(#sc-star)"/>
-  <circle cx="32" cy="32" r="3.2" fill="#060A12"/>
-  <circle cx="32" cy="32" r="1.5" fill="#F8FAFC"/>
+  <rect width="64" height="64" rx="14" fill="#0B0F1A"/>
+  <!-- Anneau emblématique Star Citizen (C ouvert à droite) -->
+  <path
+    d="M 47.5 18.5 A 21 21 0 1 0 47.5 45.5"
+    stroke="#E2B747"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 43 22.5 A 15.5 15.5 0 1 0 43 41.5"
+    stroke="#38BDF8"
+    stroke-width="1.4"
+    stroke-opacity="0.75"
+    stroke-linecap="round"
+  />
+  <!-- Étoile à 5 branches Star Citizen -->
+  <polygon
+    points="33,17 36.7,26.8 47,27.2 38.9,33.5 41.7,43.5 33,37.7 24.3,43.5 27.1,33.5 19,27.2 29.3,26.8"
+    fill="#F4D374"
+  />
 </svg>

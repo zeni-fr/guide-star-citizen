@@ -1,7 +1,6 @@
 ---
 /**
- * Keybind.astro — Affiche un raccourci clavier stylisé HUD mobiGlas.
- * Exemple : <Keybind keys={["Alt", "N"]} />
+ * Keybind.astro — Touche clavier raffinée (style Stanton Editorial).
  */
 interface Props {
   keys: string[];
@@ -35,17 +34,17 @@ const { keys } = Astro.props;
     align-items: center;
     justify-content: center;
     min-width: 1.65em;
-    padding: 0.1rem 0.45rem;
+    padding: 0.1rem 0.48rem;
     font-family: var(--hud-font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     line-height: 1.35;
-    color: var(--hud-white);
-    background: #0A1322;
-    border: 1px solid var(--hud-border);
-    border-bottom: 2px solid var(--hud-accent);
-    border-radius: 2px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    color: #FFFFFF;
+    background: #172033;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 2px solid #E2B747;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     letter-spacing: 0.03em;
   }
 

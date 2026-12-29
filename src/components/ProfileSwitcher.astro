@@ -1,8 +1,7 @@
 ---
 /**
- * ProfileSwitcher.astro — Affichage continu sur la même page avec barre d'accès rapide.
- * Tous les blocs sont visibles directement au fil du scroll (rien n'est caché) ;
- * cliquer sur une pastille permet de sauter directement au sous-thème voulu.
+ * ProfileSwitcher.astro — Affichage continu sur la même page avec barre d'accès rapide
+ * (style Origin Systems).
  */
 export interface SwitcherOption {
   id: string;
@@ -29,19 +28,17 @@ const optionsJson = JSON.stringify(options);
   data-continuous-options={optionsJson}
   aria-label={label}
 >
-  {/* Barre compacte d'accès rapide (1 clic = scroll direct vers la sous-section) */}
   <nav aria-label={label} class="flex flex-wrap items-center gap-2 mb-6">
-    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.12em] text-[#94A3B8] mr-1">
+    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.12em] text-[#8E9BB0] mr-1">
       ACCÈS RAPIDE :
     </span>
     {options.map((opt, idx) => (
       <a
         href={`#${id}-sec-${opt.id}`}
         data-jump-target={opt.id}
-        data-hud-theme={opt.accent ?? 'cyan'}
-        class="jump-pill inline-flex items-center gap-2 px-3 py-1.5 text-xs font-[var(--hud-font-display)] font-semibold uppercase tracking-[0.05em] border border-[var(--hud-border)] border-l-2 border-l-[var(--hud-accent)] bg-[#0C1626]/85 text-[#E2E8F0] hover:bg-[#13233B] hover:border-[var(--hud-accent)] hover:text-[#F8FAFC] transition-colors no-underline [clip-path:var(--hud-clip-sm)]"
+        class="jump-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-[var(--hud-font-sans)] font-semibold uppercase tracking-[0.04em] border border-white/10 bg-[#101725] text-[#CBD5E1] hover:bg-[#162033] hover:border-[#E5BE53]/50 hover:text-white transition-all no-underline"
       >
-        <span class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)]">
+        <span class="font-[var(--hud-font-mono)] text-[10px] text-[#E5BE53]">
           0{idx + 1}
         </span>
         <span>{opt.label}</span>
@@ -49,7 +46,6 @@ const optionsJson = JSON.stringify(options);
     ))}
   </nav>
 
-  {/* Tous les panneaux affichés en continu sur la même page */}
   <div class="continuous-panels space-y-8">
     <slot />
   </div>
@@ -78,36 +74,32 @@ const optionsJson = JSON.stringify(options);
       const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-switcher-panel]'));
 
       panels.forEach((panel) => {
-        // Toujours rendre visible sur la même page
         panel.removeAttribute('hidden');
         const pid = panel.dataset.switcherPanel || '';
         const meta = optionMap.get(pid);
         panel.id = `${rootId}-sec-${pid}`;
         panel.classList.add('scroll-mt-24');
 
-        // Injecter un en-tête visuel HUD clair devant chaque groupe
         if (meta && !panel.querySelector('[data-continuous-header]')) {
           const header = document.createElement('div');
           header.setAttribute('data-continuous-header', 'true');
-          header.setAttribute('data-hud-theme', meta.accent || 'cyan');
           header.className =
-            'continuous-subhead flex flex-wrap items-baseline justify-between gap-2 mb-3.5 pb-2 border-b border-[var(--hud-border)]';
+            'continuous-subhead flex flex-wrap items-baseline justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/[0.08]';
           header.innerHTML = `
             <div class="flex items-center gap-2.5">
-              <span class="px-2 py-0.5 bg-[var(--hud-accent-soft)] border border-[var(--hud-border-strong)] font-[var(--hud-font-mono)] text-[10px] font-bold tracking-wider text-[var(--hud-accent)]">
-                0${meta.idx + 1} // ${meta.eyebrow}
+              <span class="px-2.5 py-0.5 rounded-md bg-[#E5BE53]/12 border border-[#E5BE53]/35 font-[var(--hud-font-mono)] text-[10px] font-bold tracking-wider text-[#E5BE53]">
+                0${meta.idx + 1} &bull; ${meta.eyebrow}
               </span>
-              <h3 class="font-[var(--hud-font-display)] text-base sm:text-lg font-bold uppercase tracking-[0.05em] text-[#F8FAFC] m-0">
+              <h3 class="font-[var(--hud-font-display)] text-xl font-bold uppercase tracking-[0.03em] text-white m-0">
                 ${meta.label}
               </h3>
             </div>
-            <span class="text-xs text-[#94A3B8]">${meta.hint}</span>
+            <span class="text-xs text-[#8E9BB0]">${meta.hint}</span>
           `;
           panel.prepend(header);
         }
       });
 
-      // Surlignage bref lors d'un clic sur une pastille d'accès rapide
       root.querySelectorAll<HTMLAnchorElement>('[data-jump-target]').forEach((link) => {
         link.addEventListener('click', () => {
           const targetId = `${rootId}-sec-${link.dataset.jumpTarget}`;
@@ -121,11 +113,10 @@ const optionsJson = JSON.stringify(options);
   }
 
   initContinuousSections();
-  document.addEventListener('astro:after-swap', initContinuousSections);
+  document.addEventListener('astro:page-load', initContinuousSections);
 </script>
 
 <style>
-  /* Rend tous les panneaux immédiatement visibles même avant hydratation JS */
   .continuous-panels :global([data-switcher-panel][hidden]) {
     display: block !important;
     content-visibility: visible !important;
@@ -133,9 +124,10 @@ const optionsJson = JSON.stringify(options);
 
   .continuous-panels :global([data-switcher-panel]) {
     transition: box-shadow 300ms ease;
+    border-radius: 12px;
   }
 
   .continuous-panels :global([data-switcher-panel].is-highlighted) {
-    box-shadow: 0 0 0 1px var(--hud-accent), 0 0 24px var(--hud-accent-soft);
+    box-shadow: 0 0 0 1px #E5BE53, 0 0 24px rgba(229, 190, 83, 0.16);
   }
 </style>

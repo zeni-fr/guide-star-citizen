@@ -1,8 +1,8 @@
 ---
-import '@fontsource/chakra-petch/400.css';
-import '@fontsource/chakra-petch/500.css';
-import '@fontsource/chakra-petch/600.css';
-import '@fontsource/chakra-petch/700.css';
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -13,7 +13,6 @@ import '@fontsource/jetbrains-mono/700.css';
 import '../styles/mobiglas.css';
 
 import Header from '../components/Header.astro';
-import SectionIcon from '../components/SectionIcon.astro';
 import {
   GUIDE_SECTIONS,
   ALL_GUIDE_PAGES,
@@ -32,21 +31,30 @@ interface Props {
 
 const {
   title,
-  description = 'Compagnon Web Star Citizen — Guide tactique mobiGlas (FR)',
+  description = 'Compagnon Star Citizen — Manuel de référence pour l’exploration, le commerce et l’excellence aéronautique.',
   theme = 'cyan',
   sectionId,
   currentSlug,
   isHome = false,
 } = Astro.props;
 
-const activeSection = getSectionById(sectionId);
+const activeSection =
+  getSectionById(sectionId) ??
+  (currentSlug
+    ? GUIDE_SECTIONS.find((s) => s.pages.some((p) => p.slug === currentSlug))
+    : undefined);
+
+const resolvedSectionId = activeSection?.id ?? sectionId;
+const ambientBgSrc = '/images/bg-official-stanton-nebula.png';
 
 const currentIndex = currentSlug
   ? ALL_GUIDE_PAGES.findIndex((p) => p.slug === currentSlug)
   : -1;
+
 const prevPage = currentIndex > 0 ? ALL_GUIDE_PAGES[currentIndex - 1] : null;
-const nextPage =
-  currentIndex >= 0 && currentIndex < ALL_GUIDE_PAGES.length - 1
+const nextPage = isHome
+  ? ALL_GUIDE_PAGES[0]
+  : currentIndex >= 0 && currentIndex < ALL_GUIDE_PAGES.length - 1
     ? ALL_GUIDE_PAGES[currentIndex + 1]
     : null;
 ---
@@ -59,319 +67,396 @@ const nextPage =
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{isHome ? title : `${title} — Compagnon Star Citizen`}</title>
+    <ClientRouter />
   </head>
-  <body data-hud-theme={theme} class="min-h-screen flex flex-col">
-    <Header activeSection={sectionId} />
-
-    <main class="flex-1 w-full max-w-[1600px] mx-auto px-6 py-6">
-      {/* Bandeau horizontal compact de section (remplace la sidebar 3 colonnes) */}
-      {activeSection && (
-        <div class="mb-6 hud-panel-sm px-4 py-3 flex flex-col gap-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-[var(--hud-font-mono)]">
-            <div class="flex items-center gap-2 text-[#94A3B8]">
-              <a href="/" class="hover:text-[var(--hud-accent)] no-underline text-[#94A3B8]">
-                ACCUEIL
-              </a>
-              <span class="opacity-50">/</span>
-              <span class="inline-flex items-center gap-1.5 text-[var(--hud-accent)] font-semibold uppercase">
-                <SectionIcon section={activeSection.id} class="w-3.5 h-3.5 shrink-0" />
-                <span>{activeSection.code}. {activeSection.title}</span>
-              </span>
-            </div>
-          </div>
-
-          <nav aria-label="Fiches de la section" class="flex flex-wrap items-center gap-1.5">
-            {activeSection.pages.map((page, idx) => {
-              const isCurrent = page.slug === currentSlug;
-              return (
-                <a
-                  href={`/${page.slug}/`}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  class:list={[
-                    'px-3 py-1.5 text-xs font-[var(--hud-font-display)] uppercase tracking-[0.04em] border no-underline transition-colors [clip-path:var(--hud-clip-sm)]',
-                    isCurrent
-                      ? 'bg-[var(--hud-accent)] text-[#060A12] border-[var(--hud-accent)] font-bold'
-                      : 'bg-[#060A12]/70 text-[#CBD5E1] border-[var(--hud-border)] hover:border-[var(--hud-accent)] hover:text-[#F8FAFC]',
-                  ]}
-                >
-                  <span class="font-[var(--hud-font-mono)] opacity-70 mr-1.5">
-                    0{idx + 1}
-                  </span>
-                  {page.title}
-                </a>
-              );
-            })}
-          </nav>
-        </div>
-      )}
-
-      <slot />
-
-      {/* Navigation Précédent / Suivant en bas de fiche */}
-      {(prevPage || nextPage) && (
-        <nav
-          aria-label="Navigation entre fiches"
-          class="mt-12 pt-6 border-t border-[var(--hud-border)] grid grid-cols-1 sm:grid-cols-2 gap-4"
-        >
-          <div>
-            {prevPage && (
-              <a
-                href={`/${prevPage.slug}/`}
-                class="hud-panel-sm p-4 flex flex-col gap-1 hover:bg-[#13233B] hover:border-[var(--hud-accent)] transition-colors no-underline"
-              >
-                <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#94A3B8]">
-                  ◀ FICHE PRÉCÉDENTE
-                </span>
-                <span class="font-[var(--hud-font-display)] font-bold text-sm uppercase tracking-wider text-[#F8FAFC]">
-                  {prevPage.title}
-                </span>
-              </a>
-            )}
-          </div>
-          <div class="sm:text-right">
-            {nextPage && (
-              <a
-                href={`/${nextPage.slug}/`}
-                class="hud-panel-sm p-4 flex flex-col gap-1 sm:items-end hover:bg-[#13233B] hover:border-[var(--hud-accent)] transition-colors no-underline"
-              >
-                <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent)]">
-                  FICHE SUIVANTE ▶
-                </span>
-                <span class="font-[var(--hud-font-display)] font-bold text-sm uppercase tracking-wider text-[#F8FAFC]">
-                  {nextPage.title}
-                </span>
-              </a>
-            )}
-          </div>
-        </nav>
-      )}
-
-      {/* Transition automatique au scroll vers la fiche suivante */}
-      {nextPage && (
-        <div
-          id="hud-autonext"
-          data-next-href={`/${nextPage.slug}/`}
-          class="mt-14 mb-4 hud-panel-sm p-4 border border-[var(--hud-border)] flex flex-col gap-2.5"
-        >
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#CBD5E1]">
-              <span class="w-2 h-2 rounded-full bg-[var(--hud-accent)]" aria-hidden="true"></span>
-              <span data-autonext-status>
-                CONTINUE DE SCROLLER POUR PASSER À : <strong class="text-[#F8FAFC]">{nextPage.title}</strong>
-              </span>
-            </div>
-            <button
-              type="button"
-              data-autonext-toggle
-              aria-pressed="true"
-              class="px-2.5 py-1 bg-[#060A12]/80 border border-[var(--hud-border)] hover:border-[var(--hud-accent)] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[var(--hud-accent)] cursor-pointer [clip-path:var(--hud-clip-sm)]"
-            >
-              AUTO-SCROLL : ON
-            </button>
-          </div>
-          <div class="w-full h-1.5 bg-[#060A12] border border-[var(--hud-border)]/60 overflow-hidden">
-            <div
-              data-autonext-bar
-              class="h-full w-0 bg-[var(--hud-accent)] transition-[width] duration-100 ease-linear"
-            ></div>
-          </div>
-        </div>
-      )}
-    </main>
-
-    <footer class="mt-10 border-t border-[var(--hud-border)] bg-[#060A12]/80">
-      <div class="max-w-[1600px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs font-[var(--hud-font-mono)] text-[#94A3B8]">
-        <span>COMPAGNON STAR CITIZEN // ALPHA 5.0 LIVE — 100 % LOCAL</span>
-        <div class="flex items-center gap-4">
-          <a href="/08-outils/03-glossaire-et-outils-externes/" class="hover:text-[var(--hud-accent)] no-underline text-[#94A3B8]">
-            [SITES &amp; OUTILS SC]
-          </a>
-          <span>{GUIDE_SECTIONS.length} ÉTAPES · {ALL_GUIDE_PAGES.length} FICHES</span>
-        </div>
-      </div>
-    </footer>
-
-    {/* Visionneuse plein écran native <dialog> pour toutes les images VisualCard */}
-    <dialog
-      id="hud-lightbox"
-      class="hud-lightbox p-0 m-auto bg-transparent border-0 max-w-[94vw] max-h-[92vh] overflow-visible"
-      aria-labelledby="hud-lightbox-title"
+  <body
+    data-hud-theme={theme}
+    data-prev-url={prevPage ? `/${prevPage.slug}/` : ''}
+    data-prev-title={prevPage ? prevPage.title : ''}
+    data-next-url={nextPage ? `/${nextPage.slug}/` : ''}
+    data-next-title={nextPage ? nextPage.title : ''}
+    class="min-h-screen flex flex-col relative bg-[#090E17]"
+  >
+    {/* Lien d'évitement accessibilité */}
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#E5BE53] focus:text-[#0B111C] focus:font-semibold focus:shadow-lg"
     >
-      <div class="hud-panel border border-[var(--hud-border-strong)] bg-[#060A12]/95 p-3 sm:p-4 flex flex-col gap-3 max-w-[1400px]">
-        <div class="flex items-center justify-between gap-4 border-b border-[var(--hud-border)] pb-2.5">
-          <div>
-            <div id="hud-lightbox-subtitle" class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.14em] text-[var(--hud-accent)]"></div>
-            <h2 id="hud-lightbox-title" class="font-[var(--hud-font-display)] text-base sm:text-lg font-bold uppercase tracking-wider text-[#F8FAFC] m-0"></h2>
+      Aller au contenu principal
+    </a>
+
+    {/* Liens invisibles utilisés pour déclencher ClientRouter sur la navigation molette / clavier */}
+    {prevPage && (
+      <a href={`/${prevPage.slug}/`} data-nav-prev class="sr-only" tabindex="-1" aria-hidden="true">
+        {prevPage.title}
+      </a>
+    )}
+    {nextPage && (
+      <a href={`/${nextPage.slug}/`} data-nav-next class="sr-only" tabindex="-1" aria-hidden="true">
+        {nextPage.title}
+      </a>
+    )}
+
+    {/* Fond galaxie / espace profond officiel Star Citizen (sans transparence) */}
+    <div class="sc-ambient-backdrop" aria-hidden="true">
+      <img
+        src={ambientBgSrc}
+        alt=""
+        loading="eager"
+        decoding="async"
+        class="sc-ambient-backdrop__img"
+      />
+    </div>
+
+    <div class="relative z-10 flex-1 flex flex-col">
+      <Header activeSection={resolvedSectionId} isHome={isHome} />
+
+      {isHome ? (
+        <main id="main-content" class="flex-1 w-full">
+          <slot />
+        </main>
+      ) : (
+        <main id="main-content" class="flex-1 w-full max-w-[1380px] mx-auto px-6 py-8">
+          {/* Barre de navigation de la section + Précédente / Suivante */}
+          {activeSection && (
+            <div class="mb-7 rounded-[14px] bg-[#101725] border border-white/[0.08] px-5 py-4 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-[var(--hud-font-mono)]">
+                <div class="flex items-center gap-2 text-[#8E9BB0]">
+                  <a href="/" class="hover:text-[#F4D374] no-underline text-[#8E9BB0] transition-colors">
+                    ACCUEIL
+                  </a>
+                  <span class="opacity-40">/</span>
+                  <span class="text-[#E5BE53] font-semibold uppercase tracking-wider">
+                    {activeSection.code}. {activeSection.title}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  {prevPage && (
+                    <a
+                      href={`/${prevPage.slug}/`}
+                      title={`Fiche précédente : ${prevPage.title} (← ou molette haut)`}
+                      class="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#E5BE53]/50 text-[11px] text-[#CBD5E1] hover:text-white no-underline transition-all"
+                    >
+                      ← Préc.
+                    </a>
+                  )}
+                  <span class="text-[11px] text-[#8E9BB0]">
+                    {currentIndex >= 0 ? `${currentIndex + 1}/${ALL_GUIDE_PAGES.length}` : `${activeSection.pages.length} FICHES`}
+                  </span>
+                  {nextPage && (
+                    <a
+                      href={`/${nextPage.slug}/`}
+                      title={`Fiche suivante : ${nextPage.title} (→ ou molette bas)`}
+                      class="px-2.5 py-1 rounded-md bg-[#E5BE53]/14 hover:bg-[#E5BE53] border border-[#E5BE53]/45 text-[11px] text-[#F4D374] hover:text-[#0B111C] font-semibold no-underline transition-all"
+                    >
+                      Suiv. →
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <nav aria-label="Fiches de la section" class="flex flex-wrap items-center gap-2">
+                {activeSection.pages.map((page, idx) => {
+                  const isCurrent = page.slug === currentSlug;
+                  return (
+                    <a
+                      href={`/${page.slug}/`}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      class:list={[
+                        'px-3.5 py-1.5 rounded-lg text-xs font-medium tracking-[0.02em] border no-underline transition-all',
+                        isCurrent
+                          ? 'bg-[#E5BE53] text-[#0B111C] border-[#E5BE53] font-semibold shadow-[0_4px_14px_rgba(229,190,83,0.25)]'
+                          : 'bg-white/[0.03] text-[#CBD5E1] border-white/[0.08] hover:border-[#E5BE53]/45 hover:text-white hover:bg-white/[0.06]',
+                      ]}
+                    >
+                      <span class="font-[var(--hud-font-mono)] opacity-65 mr-1.5">
+                        0{idx + 1}
+                      </span>
+                      {page.title}
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+          )}
+
+          <slot />
+
+          {/* Navigation Précédent / Suivant en bas de page */}
+          {(prevPage || nextPage) && (
+            <nav
+              aria-label="Navigation entre fiches"
+              class="mt-14 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              <div>
+                {prevPage && (
+                  <a
+                    href={`/${prevPage.slug}/`}
+                    data-spotlight-card
+                    class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/50 p-4 flex flex-col gap-1 hover:bg-[#151F32] transition-all no-underline"
+                  >
+                    <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#8E9BB0]">
+                      ← Fiche précédente
+                    </span>
+                    <span class="font-[var(--hud-font-display)] font-bold text-lg uppercase tracking-wider text-white">
+                      {prevPage.title}
+                    </span>
+                  </a>
+                )}
+              </div>
+              <div class="sm:text-right">
+                {nextPage && (
+                  <a
+                    href={`/${nextPage.slug}/`}
+                    data-spotlight-card
+                    class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/50 p-4 flex flex-col gap-1 sm:items-end hover:bg-[#151F32] transition-all no-underline"
+                  >
+                    <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#E5BE53]">
+                      Fiche suivante (molette bas ou →) →
+                    </span>
+                    <span class="font-[var(--hud-font-display)] font-bold text-lg uppercase tracking-wider text-white">
+                      {nextPage.title}
+                    </span>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )}
+        </main>
+      )}
+
+      <footer class="mt-14 border-t border-white/[0.08] bg-[#080C15]">
+        <div class="max-w-[1380px] mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs font-[var(--hud-font-mono)] text-[#8E9BB0]">
+          <span>COMPAGNON STAR CITIZEN &bull; ORIGIN SYSTEMS</span>
+          <div class="flex items-center gap-4">
+            <a href="/test-da/" class="hover:text-[#F4D374] no-underline text-[#8E9BB0] transition-colors">
+              STYLEGUIDE
+            </a>
+            <span class="text-[#E5BE53]">{GUIDE_SECTIONS.length} DOSSIERS &middot; {ALL_GUIDE_PAGES.length} FICHES</span>
           </div>
-          <button
-            type="button"
-            data-lightbox-close
-            aria-label="Fermer l'image agrandie"
-            class="px-3 py-1.5 bg-[#0C1626] hover:bg-[#13233B] border border-[var(--hud-border)] hover:border-[var(--hud-accent)] font-[var(--hud-font-mono)] text-xs text-[#E2E8F0] cursor-pointer [clip-path:var(--hud-clip-sm)]"
-          >
-            ✕ FERMER [ESC]
-          </button>
         </div>
-        <div class="relative overflow-hidden bg-[#060A12] flex items-center justify-center">
-          <img
-            id="hud-lightbox-img"
-            src=""
-            alt=""
-            class="max-w-[90vw] max-h-[78vh] w-auto h-auto object-contain"
-          />
+      </footer>
+    </div>
+
+    {/* Indicateur flottant pour la transition de page à la molette */}
+    <div id="sc-wheel-nav-indicator" class="sc-wheel-nav" data-dir="next" aria-live="polite">
+      <div class="flex items-center justify-between gap-3 text-[11px] font-[var(--hud-font-mono)] uppercase tracking-wider mb-1.5">
+        <span id="sc-wheel-nav-label" class="text-[#E5BE53] truncate">Page suivante</span>
+        <span id="sc-wheel-nav-pct" class="text-[#8E9BB0] shrink-0">0%</span>
+      </div>
+      <div class="h-1 w-full rounded-full bg-white/10 overflow-hidden">
+        <div id="sc-wheel-nav-fill" class="h-full bg-[#E5BE53] transition-[width] duration-75" style="width: 0%"></div>
+      </div>
+    </div>
+
+    {/* Lightbox globale pour VisualCard */}
+    <dialog
+      id="sc-lightbox-dialog"
+      closedby="any"
+      class="hud-search-dialog !max-w-5xl !w-[94vw] !max-h-[90vh] overflow-hidden"
+    >
+      <div class="flex flex-col bg-[#0D1420]">
+        <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/10">
+          <div>
+            <div id="sc-lightbox-sub" class="text-[10px] font-[var(--hud-font-mono)] uppercase tracking-wider text-[#E5BE53]"></div>
+            <div id="sc-lightbox-title" class="font-[var(--hud-font-display)] text-lg font-bold uppercase text-white"></div>
+          </div>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="px-2.5 py-1 rounded-md text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[#E5BE53]/50 cursor-pointer"
+            >
+              ESC
+            </button>
+          </form>
+        </div>
+        <div class="p-3 bg-[#090E17] flex items-center justify-center">
+          <img id="sc-lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded-lg" />
         </div>
       </div>
     </dialog>
 
     <script>
-      function initLightbox() {
-        const dialog = document.getElementById('hud-lightbox') as HTMLDialogElement | null;
-        const img = document.getElementById('hud-lightbox-img') as HTMLImageElement | null;
-        const titleEl = document.getElementById('hud-lightbox-title');
-        const subEl = document.getElementById('hud-lightbox-subtitle');
-        if (!dialog || !img || dialog.dataset.bound === 'true') return;
-        dialog.dataset.bound = 'true';
-
-        document.addEventListener('click', (e) => {
-          const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-open]');
-          if (trigger) {
-            img.src = trigger.dataset.lightboxSrc || '';
-            img.alt = trigger.dataset.lightboxAlt || '';
-            if (titleEl) titleEl.textContent = trigger.dataset.lightboxTitle || '';
-            if (subEl) subEl.textContent = trigger.dataset.lightboxSubtitle || '';
-            dialog.showModal();
-            return;
-          }
-          if ((e.target as HTMLElement | null)?.closest('[data-lightbox-close]') || e.target === dialog) {
-            dialog.close();
-          }
+      function initEditorialEffects() {
+        // 1. Spotlight souris subtil sur les cartes
+        const cards = document.querySelectorAll<HTMLElement>('[data-spotlight-card]');
+        cards.forEach((card) => {
+          if (card.dataset.fxBound === 'true') return;
+          card.dataset.fxBound = 'true';
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+            const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mx', `${xPct}%`);
+            card.style.setProperty('--my', `${yPct}%`);
+          });
         });
+
+        // 2. Lightbox VisualCard
+        const lb = document.getElementById('sc-lightbox-dialog') as HTMLDialogElement | null;
+        const lbImg = document.getElementById('sc-lightbox-img') as HTMLImageElement | null;
+        const lbTitle = document.getElementById('sc-lightbox-title');
+        const lbSub = document.getElementById('sc-lightbox-sub');
+        if (lb && lbImg) {
+          document.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((btn) => {
+            if (btn.dataset.lbBound === 'true') return;
+            btn.dataset.lbBound = 'true';
+            btn.addEventListener('click', () => {
+              lbImg.src = btn.dataset.lightboxSrc || '';
+              lbImg.alt = btn.dataset.lightboxAlt || '';
+              if (lbTitle) lbTitle.textContent = btn.dataset.lightboxTitle || '';
+              if (lbSub) lbSub.textContent = btn.dataset.lightboxSubtitle || '';
+              if (!lb.open) lb.showModal();
+            });
+          });
+        }
       }
 
-      initLightbox();
-      document.addEventListener('astro:after-swap', initLightbox);
+      // 3. Navigation entre pages au clavier (← / →) et à la molette de la souris (overscroll haut / bas)
+      if (!(window as any).__scPageNavBound) {
+        (window as any).__scPageNavBound = true;
 
-      function initAutoNextScroll() {
-        const box = document.getElementById('hud-autonext');
-        if (!box || box.dataset.bound === 'true') return;
-        box.dataset.bound = 'true';
-
-        const nextHref = box.dataset.nextHref;
-        const bar = box.querySelector<HTMLElement>('[data-autonext-bar]');
-        const toggleBtn = box.querySelector<HTMLButtonElement>('[data-autonext-toggle]');
-        if (!nextHref || !bar || !toggleBtn) return;
-
-        const STORAGE_KEY = 'sc-guide-autonext-v1';
-        let enabled = true;
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved === 'off') enabled = false;
-        } catch {}
-
-        const syncBtn = () => {
-          toggleBtn.setAttribute('aria-pressed', String(enabled));
-          toggleBtn.textContent = enabled ? 'AUTO-SCROLL : ON' : 'AUTO-SCROLL : OFF';
-          toggleBtn.classList.toggle('opacity-60', !enabled);
-          if (!enabled) resetProgress();
-        };
-
-        let hasScrolled = false;
-        let navigating = false;
-        let progress = 0;
-        let timer: number | null = null;
-
-        const isAtBottom = () =>
-          window.scrollY > 120 &&
-          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-
-        const resetProgress = () => {
-          if (timer !== null) {
-            window.clearInterval(timer);
-            timer = null;
+        const navigateTo = (dir: 'prev' | 'next') => {
+          const anchor = document.querySelector<HTMLAnchorElement>(
+            dir === 'next' ? 'a[data-nav-next]' : 'a[data-nav-prev]'
+          );
+          if (anchor) {
+            anchor.click();
+            return;
           }
-          progress = 0;
-          bar.style.width = '0%';
+          const url = dir === 'next' ? document.body.dataset.nextUrl : document.body.dataset.prevUrl;
+          if (url) window.location.href = url;
         };
 
-        const goNext = () => {
-          if (navigating) return;
-          navigating = true;
-          bar.style.width = '100%';
-          window.location.href = nextHref;
-        };
+        // Clavier ← / →
+        window.addEventListener('keydown', (e) => {
+          if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+          const active = document.activeElement as HTMLElement | null;
+          if (
+            active &&
+            (active.tagName === 'INPUT' ||
+              active.tagName === 'TEXTAREA' ||
+              active.tagName === 'SELECT' ||
+              active.isContentEditable)
+          ) {
+            return;
+          }
+          if (document.querySelector('dialog[open]')) return;
 
-        const startFill = () => {
-          if (!enabled || !hasScrolled || navigating || timer !== null) return;
-          timer = window.setInterval(() => {
-            if (!enabled || !isAtBottom()) {
-              resetProgress();
-              return;
-            }
-            progress = Math.min(100, progress + 6);
-            bar.style.width = `${progress}%`;
-            if (progress >= 100) {
-              resetProgress();
-              goNext();
-            }
-          }, 95);
-        };
-
-        toggleBtn.addEventListener('click', () => {
-          enabled = !enabled;
-          try {
-            localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
-          } catch {}
-          syncBtn();
+          if (e.key === 'ArrowLeft' && document.body.dataset.prevUrl) {
+            navigateTo('prev');
+          } else if (e.key === 'ArrowRight' && document.body.dataset.nextUrl) {
+            navigateTo('next');
+          }
         });
 
-        window.addEventListener(
-          'scroll',
-          () => {
-            hasScrolled = true;
-            if (!enabled) return;
-            if (isAtBottom()) {
-              startFill();
-            } else {
-              resetProgress();
-            }
-          },
-          { passive: true }
-        );
+        // Molette souris : overscroll en bas -> page suivante, overscroll en haut -> page précédente
+        let wheelDir: 'next' | 'prev' | null = null;
+        let wheelAccum = 0;
+        let resetTimer: number | undefined;
+        let cooldownUntil = Date.now() + 650;
+        const THRESHOLD = 220;
 
-        // Un coup de molette supplémentaire tout en bas accélère la transition
+        const hideIndicator = () => {
+          const el = document.getElementById('sc-wheel-nav-indicator');
+          if (el) el.classList.remove('is-visible');
+          wheelAccum = 0;
+          wheelDir = null;
+        };
+
+        document.addEventListener('astro:page-load', () => {
+          cooldownUntil = Date.now() + 750;
+          hideIndicator();
+          if (!window.location.hash) {
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          }
+        });
+
+        const isInsideScrollableChild = (target: EventTarget | null, deltaY: number): boolean => {
+          let node = target instanceof HTMLElement ? target : null;
+          while (node && node !== document.body && node !== document.documentElement) {
+            const style = window.getComputedStyle(node);
+            const overflowY = style.overflowY;
+            if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
+              if (deltaY > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 2) return true;
+              if (deltaY < 0 && node.scrollTop > 2) return true;
+            }
+            node = node.parentElement;
+          }
+          return false;
+        };
+
         window.addEventListener(
           'wheel',
           (e) => {
-            if (!enabled || navigating) return;
-            if (e.deltaY > 0 && isAtBottom()) {
-              hasScrolled = true;
-              progress = Math.min(100, progress + 25);
-              bar.style.width = `${progress}%`;
-              if (progress >= 100) {
-                resetProgress();
-                goNext();
-              } else {
-                startFill();
-              }
-            } else if (e.deltaY < 0) {
-              resetProgress();
+            if (e.ctrlKey || Math.abs(e.deltaY) < 2) return;
+            if (Date.now() < cooldownUntil) return;
+            if (document.querySelector('dialog[open]')) return;
+            if (isInsideScrollableChild(e.target, e.deltaY)) return;
+
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const maxScroll = Math.max(
+              0,
+              document.documentElement.scrollHeight - window.innerHeight
+            );
+            const atBottom = scrollTop >= maxScroll - 4;
+            const atTop = scrollTop <= 4;
+
+            const nextUrl = document.body.dataset.nextUrl || '';
+            const nextTitle = document.body.dataset.nextTitle || 'Page suivante';
+            const prevUrl = document.body.dataset.prevUrl || '';
+            const prevTitle = document.body.dataset.prevTitle || 'Page précédente';
+
+            let dir: 'next' | 'prev' | null = null;
+            if (e.deltaY > 0 && atBottom && nextUrl) {
+              dir = 'next';
+            } else if (e.deltaY < 0 && atTop && prevUrl) {
+              dir = 'prev';
+            }
+
+            if (!dir) {
+              if (wheelAccum > 0) hideIndicator();
+              return;
+            }
+
+            if (wheelDir !== dir) {
+              wheelDir = dir;
+              wheelAccum = 0;
+            }
+
+            wheelAccum += Math.min(Math.abs(e.deltaY), 140);
+            const pct = Math.min(100, Math.round((wheelAccum / THRESHOLD) * 100));
+
+            const indicator = document.getElementById('sc-wheel-nav-indicator');
+            const label = document.getElementById('sc-wheel-nav-label');
+            const pctEl = document.getElementById('sc-wheel-nav-pct');
+            const fill = document.getElementById('sc-wheel-nav-fill');
+
+            if (indicator && label && pctEl && fill) {
+              indicator.dataset.dir = dir;
+              label.textContent =
+                dir === 'next' ? `Suivante : ${nextTitle} →` : `← Précédente : ${prevTitle}`;
+              pctEl.textContent = `${pct}%`;
+              fill.style.width = `${pct}%`;
+              indicator.classList.add('is-visible');
+            }
+
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(hideIndicator, 850);
+
+            if (wheelAccum >= THRESHOLD) {
+              cooldownUntil = Date.now() + 1200;
+              hideIndicator();
+              navigateTo(dir);
             }
           },
           { passive: true }
         );
-
-        syncBtn();
       }
 
-      initAutoNextScroll();
-      document.addEventListener('astro:after-swap', initAutoNextScroll);
+      initEditorialEffects();
+      document.addEventListener('astro:page-load', initEditorialEffects);
     </script>
-
-    <style>
-      .hud-lightbox::backdrop {
-        background: rgba(3, 7, 15, 0.86);
-        backdrop-filter: blur(6px);
-      }
-    </style>
   </body>
 </html>

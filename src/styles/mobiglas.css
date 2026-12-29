@@ -1,33 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 /* ==========================================================================
-   DESIGN SYSTEM — MOBIGLAS PUR (FULL-WIDTH EDITION)
-   Compagnon Web Star Citizen — Direction Artistique HUD
+   DESIGN SYSTEM — ORIGIN SYSTEMS / STANTON EDITORIAL
+   Obsidienne profonde (#090E17), ardoise (#101725), or champagne (#E5BE53),
+   céruléen blueprint (#38BDF8), typographie condensée élégante.
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* Surfaces & Fonds */
-  --hud-bg: #060A12;
-  --hud-bg-elevated: #0A1120;
-  --hud-surface: rgba(12, 22, 38, 0.85);
-  --hud-surface-hover: #13233B;
-  --hud-border: rgba(56, 189, 248, 0.25);
-  --hud-border-strong: rgba(56, 189, 248, 0.55);
+  /* Surfaces Obsidienne & Ardoise (opaques et nettes) */
+  --hud-bg: #090E17;
+  --hud-bg-elevated: #0D1420;
+  --hud-surface: #101725;
+  --hud-surface-glass: #101725;
+  --hud-surface-hover: #162033;
 
-  /* Couleur d'accent par défaut : Cyan mobiGlas */
-  --hud-accent: #38BDF8;
-  --hud-accent-soft: rgba(56, 189, 248, 0.12);
-  --hud-accent-glow: rgba(56, 189, 248, 0.35);
+  /* Or Champagne Origin */
+  --rsi-gold: #E5BE53;
+  --rsi-gold-bright: #F4D374;
+  --rsi-gold-deep: #C4992F;
+  --rsi-gold-soft: rgba(229, 190, 83, 0.13);
+  --rsi-gold-border: rgba(229, 190, 83, 0.36);
+  --rsi-gold-glow: rgba(229, 190, 83, 0.25);
+
+  /* Bordures fines */
+  --hud-hairline: rgba(255, 255, 255, 0.08);
+  --hud-hairline-hover: rgba(229, 190, 83, 0.42);
+
+  /* Couleur d'accent par défaut */
+  --hud-accent: #E5BE53;
+  --hud-accent-soft: rgba(229, 190, 83, 0.13);
+  --hud-accent-glow: rgba(229, 190, 83, 0.25);
+  --hud-border: rgba(255, 255, 255, 0.09);
+  --hud-border-strong: rgba(229, 190, 83, 0.42);
 
   /* Couleurs sémantiques */
+  --hud-cyan: #38BDF8;
   --hud-amber: #F59E0B;
   --hud-amber-soft: rgba(245, 158, 11, 0.14);
   --hud-danger: #EF4444;
@@ -36,72 +51,61 @@
   --hud-success-soft: rgba(16, 185, 129, 0.14);
 
   /* Texte */
-  --hud-white: #F8FAFC;
+  --hud-white: #FFFFFF;
   --hud-text: #E2E8F0;
   --hud-text-muted: #94A3B8;
 
   /* Polices */
-  --hud-font-display: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+  --hud-font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
   --hud-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --hud-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Géométrie HUD (coins biseautés) */
-  --hud-clip: polygon(
-    0 0,
-    calc(100% - 12px) 0,
-    100% 12px,
-    100% 100%,
-    12px 100%,
-    0 calc(100% - 12px)
-  );
-  --hud-clip-sm: polygon(
-    0 0,
-    calc(100% - 7px) 0,
-    100% 7px,
-    100% 100%,
-    7px 100%,
-    0 calc(100% - 7px)
-  );
+  /* Rayons éditoriaux */
+  --hud-radius: 14px;
+  --hud-radius-sm: 8px;
 }
 
 /* ==========================================================================
-   THÈMES CONTEXTUELS (data-hud-theme)
+   THÈMES CONTEXTUELS PAR SECTION
    ========================================================================== */
 
 [data-hud-theme='cyan'] {
   --hud-accent: #38BDF8;
-  --hud-accent-soft: rgba(56, 189, 248, 0.12);
-  --hud-accent-glow: rgba(56, 189, 248, 0.35);
-  --hud-border: rgba(56, 189, 248, 0.25);
-  --hud-border-strong: rgba(56, 189, 248, 0.55);
+  --hud-accent-soft: rgba(56, 189, 248, 0.13);
+  --hud-accent-glow: rgba(56, 189, 248, 0.26);
+  --hud-border-strong: rgba(56, 189, 248, 0.45);
 }
 
 [data-hud-theme='emerald'] {
   --hud-accent: #10B981;
-  --hud-accent-soft: rgba(16, 185, 129, 0.12);
-  --hud-accent-glow: rgba(16, 185, 129, 0.35);
-  --hud-border: rgba(16, 185, 129, 0.28);
-  --hud-border-strong: rgba(16, 185, 129, 0.58);
+  --hud-accent-soft: rgba(16, 185, 129, 0.13);
+  --hud-accent-glow: rgba(16, 185, 129, 0.26);
+  --hud-border-strong: rgba(16, 185, 129, 0.45);
 }
 
 [data-hud-theme='amber'] {
   --hud-accent: #F59E0B;
-  --hud-accent-soft: rgba(245, 158, 11, 0.12);
-  --hud-accent-glow: rgba(245, 158, 11, 0.35);
-  --hud-border: rgba(245, 158, 11, 0.28);
-  --hud-border-strong: rgba(245, 158, 11, 0.58);
+  --hud-accent-soft: rgba(245, 158, 11, 0.14);
+  --hud-accent-glow: rgba(245, 158, 11, 0.26);
+  --hud-border-strong: rgba(245, 158, 11, 0.48);
 }
 
 [data-hud-theme='red'] {
   --hud-accent: #EF4444;
-  --hud-accent-soft: rgba(239, 68, 68, 0.12);
-  --hud-accent-glow: rgba(239, 68, 68, 0.35);
-  --hud-border: rgba(239, 68, 68, 0.28);
-  --hud-border-strong: rgba(239, 68, 68, 0.58);
+  --hud-accent-soft: rgba(239, 68, 68, 0.14);
+  --hud-accent-glow: rgba(239, 68, 68, 0.26);
+  --hud-border-strong: rgba(239, 68, 68, 0.48);
+}
+
+[data-hud-theme='gold'] {
+  --hud-accent: #E5BE53;
+  --hud-accent-soft: rgba(229, 190, 83, 0.13);
+  --hud-accent-glow: rgba(229, 190, 83, 0.28);
+  --hud-border-strong: rgba(229, 190, 83, 0.5);
 }
 
 /* ==========================================================================
-   BASE & GRILLE TACTIQUE 3%
+   BASE PROPRE & ÉPURÉE
    ========================================================================== */
 
 html {
@@ -114,85 +118,198 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--hud-bg);
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, var(--hud-accent-soft), transparent 70%),
-    linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
-  background-attachment: fixed;
   color: var(--hud-text);
-  line-height: 1.7;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================================================================
-   UTILITAIRES HUD RÉUTILISABLES
+   FOND GALAXIE / ESPACE PROFOND OFFICIEL STAR CITIZEN (OPAQUE)
    ========================================================================== */
 
+.sc-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #090E17;
+}
+
+.sc-ambient-backdrop__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   HERO PLEIN CADRE + FILET DORÉ SIGNATURE
+   ========================================================================== */
+
+.rsi-fullbleed-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #080C15;
+}
+
+.rsi-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+
+/* Fondu éditorial gauche -> droite identique à la maquette */
+.rsi-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #090E17 0%,
+      #090E17 24%,
+      rgba(9, 14, 23, 0.88) 36%,
+      rgba(9, 14, 23, 0.36) 54%,
+      rgba(9, 14, 23, 0.05) 75%,
+      rgba(9, 14, 23, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 14, 23, 0.35) 0%,
+      transparent 20%,
+      transparent 78%,
+      rgba(9, 14, 23, 0.6) 100%
+    );
+  pointer-events: none;
+}
+
+/* Fine ligne horizontale dorée sous le hero */
+.rsi-gold-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(229, 190, 83, 0.06) 0%,
+    rgba(229, 190, 83, 0.38) 28%,
+    rgba(244, 211, 116, 0.85) 50%,
+    rgba(229, 190, 83, 0.38) 72%,
+    rgba(229, 190, 83, 0.06) 100%
+  );
+  box-shadow: 0 0 14px rgba(229, 190, 83, 0.25);
+}
+
+/* Panneaux arrondis raffinés */
 .hud-panel {
   background: var(--hud-surface);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--hud-border);
-  clip-path: var(--hud-clip);
+  border: 1px solid var(--hud-hairline);
+  border-radius: var(--hud-radius);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36);
 }
 
 .hud-panel-sm {
   background: var(--hud-surface);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--hud-border);
-  clip-path: var(--hud-clip-sm);
+  border: 1px solid var(--hud-hairline);
+  border-radius: var(--hud-radius-sm);
 }
 
+/* Boutons éditoriaux (Or mat + Verre fumé comme sur la maquette) */
 .hud-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--hud-font-display);
+  gap: 0.55rem;
+  font-family: var(--hud-font-sans);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.6rem 1.2rem;
-  background: var(--hud-accent-soft);
-  color: var(--hud-accent);
-  border: 1px solid var(--hud-border-strong);
-  clip-path: var(--hud-clip-sm);
+  font-size: 0.78rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: var(--hud-radius-sm);
+  background: rgba(24, 33, 49, 0.72);
+  backdrop-filter: blur(10px);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
 }
 
 .hud-btn:hover {
-  background: var(--hud-accent);
-  color: #060A12;
-  box-shadow: 0 0 16px var(--hud-accent-glow);
+  transform: translateY(-1px);
+  background: rgba(34, 46, 68, 0.85);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
 }
 
 .hud-btn--primary {
-  background: var(--hud-accent);
-  color: #060A12;
-  border-color: var(--hud-accent);
+  background: #E5BE53;
+  color: #0B111C;
+  border-color: #E5BE53;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(229, 190, 83, 0.22);
 }
 
 .hud-btn--primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 0 20px var(--hud-accent-glow);
+  color: #0B111C;
+  background: #F0CA63;
+  border-color: #F4D374;
+  box-shadow: 0 10px 26px rgba(229, 190, 83, 0.34);
 }
 
 .hud-btn:focus-visible {
-  outline: 2px solid var(--hud-accent);
+  outline: 2px solid var(--rsi-gold-bright);
   outline-offset: 2px;
 }
 
 /* ==========================================================================
-   TYPOGRAPHIE DES CONTENUS MDX (.hud-prose)
+   INDICATEUR DE NAVIGATION À LA MOLETTE (SCROLL -> PAGE SUIVANTE / PRÉC.)
+   ========================================================================== */
+
+.sc-wheel-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(13, 20, 32, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 190, 83, 0.45);
+  border-radius: 9999px;
+  padding: 0.55rem 1.15rem 0.65rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  min-width: 260px;
+  max-width: min(92vw, 440px);
+}
+
+.sc-wheel-nav[data-dir='next'] {
+  bottom: 1.5rem;
+}
+
+.sc-wheel-nav[data-dir='prev'] {
+  top: 5.25rem;
+  transform: translateX(-50%) translateY(-18px);
+}
+
+.sc-wheel-nav.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   TYPOGRAPHIE DES FICHES MDX (.hud-prose)
    ========================================================================== */
 
 .hud-prose {
   color: var(--hud-text);
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.76;
 }
 
 .hud-prose h1,
@@ -205,39 +322,38 @@ body {
 }
 
 .hud-prose h1 {
-  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-left: 4px solid var(--hud-accent);
-  padding-left: 0.9rem;
-  line-height: 1.2;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
   margin-bottom: 1.25rem;
 }
 
 .hud-prose h2 {
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--hud-border);
-  margin-top: 2.5rem;
-  margin-bottom: 1.15rem;
+  letter-spacing: 0.03em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hud-hairline);
+  margin-top: 2.6rem;
+  margin-bottom: 1.2rem;
 }
 
 .hud-prose h3 {
-  font-size: 1.12rem;
-  letter-spacing: 0.03em;
-  color: var(--hud-accent);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--rsi-gold-bright);
   margin-top: 1.6rem;
   margin-bottom: 0.65rem;
 }
 
 .hud-prose p {
   margin-bottom: 1.05rem;
+  color: #CBD5E1;
 }
 
 .hud-prose strong {
-  color: var(--hud-white);
+  color: #FFFFFF;
   font-weight: 600;
 }
 
@@ -248,7 +364,7 @@ body {
 }
 
 .hud-prose ul {
-  list-style-type: square;
+  list-style-type: disc;
 }
 
 .hud-prose ol {
@@ -257,89 +373,97 @@ body {
 
 .hud-prose li {
   margin-bottom: 0.45rem;
+  color: #CBD5E1;
 }
 
 .hud-prose li::marker {
-  color: var(--hud-accent);
+  color: var(--rsi-gold);
 }
 
 .hud-prose hr {
   border: none;
-  border-top: 1px solid var(--hud-border);
-  margin-block: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(229, 190, 83, 0.35), rgba(255, 255, 255, 0.08), transparent);
+  margin-block: 2.2rem;
 }
 
 .hud-prose a:not(.hud-btn):not(.hud-card-link) {
-  color: var(--hud-accent);
+  color: var(--rsi-gold-bright);
   text-decoration: underline;
-  text-decoration-color: var(--hud-border-strong);
+  text-decoration-color: rgba(229, 190, 83, 0.4);
   text-underline-offset: 3px;
 }
 
 .hud-prose a:not(.hud-btn):not(.hud-card-link):hover {
-  text-decoration-color: var(--hud-accent);
+  text-decoration-color: var(--rsi-gold-bright);
 }
 
 .hud-prose :not(pre) > code {
   font-family: var(--hud-font-mono);
-  font-size: 0.86em;
-  background: rgba(15, 29, 51, 0.95);
-  border: 1px solid var(--hud-border);
-  border-radius: 2px;
-  padding: 0.12em 0.4em;
-  color: var(--hud-accent);
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  padding: 0.12em 0.42em;
+  color: var(--rsi-gold-bright);
 }
 
-/* Tableaux tactiques */
+/* Tableaux éditoriaux arrondis */
 .hud-prose table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   background: var(--hud-surface);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--hud-border);
+  border: 1px solid var(--hud-hairline);
+  border-radius: var(--hud-radius);
+  overflow: hidden;
   font-size: 0.93rem;
-  margin-block: 1.4rem;
+  margin-block: 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 .hud-prose thead {
-  background: #0A1628;
-  border-bottom: 2px solid var(--hud-accent);
+  background: #141D2E;
 }
 
 .hud-prose th {
   font-family: var(--hud-font-display);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--hud-white);
-  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--rsi-gold-bright);
+  padding: 0.8rem 1rem;
   text-align: left;
-  border: 1px solid var(--hud-border);
+  border-bottom: 1px solid rgba(229, 190, 83, 0.25);
 }
 
 .hud-prose td {
-  padding: 0.72rem 1rem;
-  border: 1px solid var(--hud-border);
-  color: var(--hud-text);
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
   vertical-align: middle;
 }
 
+.hud-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .hud-prose tbody tr {
-  transition: background-color 140ms ease;
+  transition: background-color 150ms ease;
 }
 
 .hud-prose tbody tr:hover {
-  background-color: var(--hud-surface-hover);
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
-/* Conteneur schéma SVG HUD */
+/* Conteneur schéma SVG */
 .hud-diagram {
   background: var(--hud-surface);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--hud-border);
-  clip-path: var(--hud-clip);
-  padding: 1.25rem;
+  border: 1px solid var(--hud-hairline);
+  border-radius: var(--hud-radius);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  padding: 1.35rem;
   margin-block: 1.5rem;
   overflow-x: auto;
 }
@@ -352,11 +476,11 @@ body {
 
 .hud-diagram__caption {
   font-family: var(--hud-font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--hud-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: 0.75rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.8rem;
   text-align: right;
 }
 
@@ -377,14 +501,14 @@ dialog.hud-search-dialog {
   padding: 0;
   width: min(92vw, 680px);
   max-height: 80vh;
-  background: #08111F;
+  background: #101725;
   color: var(--hud-text);
-  border: 1px solid var(--hud-border-strong);
-  clip-path: var(--hud-clip);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--hud-radius);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
 }
 
 dialog.hud-search-dialog::backdrop {
-  background: rgba(3, 6, 12, 0.76);
-  backdrop-filter: blur(6px);
+  background: rgba(6, 9, 16, 0.78);
+  backdrop-filter: blur(8px);
 }

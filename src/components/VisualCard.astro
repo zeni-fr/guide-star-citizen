@@ -1,7 +1,7 @@
 ---
 /**
- * VisualCard.astro — Carte illustrée grand format avec image officielle Star Citizen,
- * badge verdict coloré et zoom plein écran via <dialog> natif.
+ * VisualCard.astro — Carte illustrée grand format (style Origin Systems)
+ * avec zoom plein écran via <dialog> natif.
  */
 interface Props {
   title: string;
@@ -26,14 +26,14 @@ const {
 } = Astro.props;
 
 const toneClasses: Record<string, string> = {
-  emerald: 'bg-[#10B981]/25 text-[#34D399] border-[#10B981]/70',
-  cyan: 'bg-[#38BDF8]/25 text-[#7DD3FC] border-[#38BDF8]/70',
-  amber: 'bg-[#F59E0B]/25 text-[#FCD34D] border-[#F59E0B]/70',
-  red: 'bg-[#EF4444]/25 text-[#FCA5A5] border-[#EF4444]/70',
+  emerald: 'bg-[#10B981]/20 text-[#34D399] border-[#10B981]/50',
+  cyan: 'bg-[#38BDF8]/20 text-[#7DD3FC] border-[#38BDF8]/50',
+  amber: 'bg-[#E5BE53]/20 text-[#F4D374] border-[#E5BE53]/50',
+  red: 'bg-[#EF4444]/20 text-[#FCA5A5] border-[#EF4444]/50',
 };
 ---
 
-<article class="visual-card group hud-panel-sm overflow-hidden flex flex-col border border-[var(--hud-border)] hover:border-[var(--hud-border-strong)] transition-colors">
+<article class="visual-card group rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/45 overflow-hidden flex flex-col transition-all shadow-[0_12px_32px_rgba(0,0,0,0.3)]">
   <button
     type="button"
     data-lightbox-open
@@ -42,7 +42,7 @@ const toneClasses: Record<string, string> = {
     data-lightbox-title={title}
     data-lightbox-subtitle={subtitle ?? ''}
     aria-label={`Agrandir l'image : ${title}`}
-    class="relative block w-full aspect-[16/10] min-h-[210px] sm:min-h-[245px] overflow-hidden bg-[#060A12] text-left cursor-zoom-in border-0 p-0 focus-visible:outline-2 focus-visible:outline-[var(--hud-accent)] focus-visible:outline-offset-[-2px]"
+    class="relative block w-full aspect-[16/10] min-h-[210px] sm:min-h-[245px] overflow-hidden bg-[#090E17] text-left cursor-zoom-in border-0 p-0 focus-visible:outline-2 focus-visible:outline-[#E5BE53] focus-visible:outline-offset-[-2px]"
   >
     <img
       src={image}
@@ -50,15 +50,15 @@ const toneClasses: Record<string, string> = {
       loading="lazy"
       decoding="async"
       fetchpriority={lowPriority ? 'low' : undefined}
-      class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
     />
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060A12]/90 via-[#060A12]/15 to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090E17]/90 via-[#090E17]/15 to-transparent"
       aria-hidden="true"
     />
 
     {step && (
-      <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-[#060A12]/85 border border-[var(--hud-accent)] font-[var(--hud-font-mono)] text-[11px] font-bold tracking-wider text-[var(--hud-accent)] [clip-path:var(--hud-clip-sm)]">
+      <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-[#090E17]/85 border border-[#E5BE53]/50 font-[var(--hud-font-mono)] text-[11px] font-bold tracking-wider text-[#E5BE53]">
         {step}
       </span>
     )}
@@ -66,7 +66,7 @@ const toneClasses: Record<string, string> = {
     {verdict && (
       <span
         class:list={[
-          'absolute top-3 right-3 px-2.5 py-0.5 border backdrop-blur-sm font-[var(--hud-font-mono)] text-[10px] font-bold uppercase tracking-[0.08em] [clip-path:var(--hud-clip-sm)]',
+          'absolute top-3 right-3 px-2.5 py-0.5 rounded-md border backdrop-blur-sm font-[var(--hud-font-mono)] text-[10px] font-bold uppercase tracking-[0.08em]',
           toneClasses[verdictTone],
         ]}
       >
@@ -76,24 +76,24 @@ const toneClasses: Record<string, string> = {
 
     <span
       aria-hidden="true"
-      class="absolute bottom-3 right-3 px-2 py-1 bg-[#060A12]/80 border border-[var(--hud-border)] font-[var(--hud-font-mono)] text-[10px] text-[#CBD5E1] opacity-80 group-hover:opacity-100 group-hover:border-[var(--hud-accent)] group-hover:text-[#F8FAFC] transition-all [clip-path:var(--hud-clip-sm)]"
+      class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] text-[#CBD5E1] opacity-80 group-hover:opacity-100 group-hover:border-[#E5BE53]/50 group-hover:text-white transition-all"
     >
       ⤢ AGRANDIR
     </span>
 
     <div class="absolute bottom-3 left-3.5 right-28">
       {subtitle && (
-        <div class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.12em] text-[#CBD5E1] opacity-95">
+        <div class="font-[var(--hud-font-sans)] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5BE53]">
           {subtitle}
         </div>
       )}
-      <h3 class="font-[var(--hud-font-display)] text-lg sm:text-xl font-bold uppercase tracking-[0.05em] text-[#F8FAFC] leading-tight m-0 drop-shadow">
+      <h3 class="font-[var(--hud-font-display)] text-xl sm:text-2xl font-bold uppercase tracking-[0.03em] text-white leading-tight m-0 drop-shadow">
         {title}
       </h3>
     </div>
   </button>
 
-  <div class="p-4 flex-1 text-sm text-[#CBD5E1] leading-relaxed visual-card__body">
+  <div class="p-4 flex-1 text-sm text-[#B5C1D3] leading-relaxed visual-card__body">
     <slot />
   </div>
 </article>

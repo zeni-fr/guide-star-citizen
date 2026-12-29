@@ -47,7 +47,7 @@ const totalGuides = ALL_GUIDE_PAGES.length;
   currentSlug={doc.id}
 >
   {bannerSrc && (
-    <header class="relative overflow-hidden hud-panel mb-6 min-h-[260px] sm:min-h-[340px] flex items-end border border-[var(--hud-border-strong)]">
+    <header class="relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] mb-6 min-h-[250px] sm:min-h-[320px] flex items-end shadow-[0_14px_38px_rgba(0,0,0,0.38)]">
       <img
         src={bannerSrc}
         alt={bannerAlt}
@@ -57,37 +57,37 @@ const totalGuides = ALL_GUIDE_PAGES.length;
         class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-[#060A12] via-[#060A12]/55 to-transparent"
+        class="absolute inset-0 bg-gradient-to-t from-[#090E17] via-[#090E17]/55 to-transparent"
         aria-hidden="true"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-r from-[#060A12]/85 via-[#060A12]/30 to-transparent"
+        class="absolute inset-0 bg-gradient-to-r from-[#090E17]/90 via-[#090E17]/35 to-transparent"
         aria-hidden="true"
       />
       <div class="relative z-10 w-full p-6 sm:p-8">
-        <div class="flex flex-wrap items-center gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
           {sectionMeta && (
-            <span class="inline-flex items-center gap-1.5 font-[var(--hud-font-mono)] text-[11px] uppercase tracking-[0.14em] text-[var(--hud-accent)]">
+            <span class="inline-flex items-center gap-1.5 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53]">
               <SectionIcon section={sectionMeta.id} class="w-4 h-4 shrink-0" />
-              <span>SECTEUR {sectionMeta.code} // {sectionMeta.title}</span>
+              <span>DOSSIER {sectionMeta.code} &bull; {sectionMeta.title}</span>
             </span>
           )}
           {doc.data.difficulty && (
-            <span class="px-2 py-0.5 bg-[#060A12]/80 border border-[var(--hud-border)] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E2E8F0]">
+            <span class="px-2.5 py-0.5 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E2E8F0]">
               {doc.data.difficulty}
             </span>
           )}
           {doc.data.readingTime && (
-            <span class="px-2 py-0.5 bg-[#060A12]/80 border border-[var(--hud-border)] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#94A3B8]">
-              ⏱ {doc.data.readingTime}
+            <span class="px-2.5 py-0.5 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#94A3B8]">
+              {doc.data.readingTime}
             </span>
           )}
         </div>
-        <h1 class="font-[var(--hud-font-display)] text-2xl sm:text-4xl font-bold uppercase tracking-[0.06em] text-[#F8FAFC] leading-tight border-l-4 border-[var(--hud-accent)] pl-4 m-0">
+        <h1 class="font-[var(--hud-font-display)] text-3xl sm:text-5xl font-bold uppercase tracking-[0.02em] text-white leading-[1.04] m-0">
           {doc.data.title}
         </h1>
         {doc.data.description && (
-          <p class="mt-2.5 max-w-3xl text-sm sm:text-base text-[#CBD5E1] leading-relaxed m-0">
+          <p class="mt-2.5 max-w-3xl text-sm sm:text-base text-[#B5C1D3] leading-relaxed m-0">
             {doc.data.description}
           </p>
         )}
@@ -110,20 +110,20 @@ const totalGuides = ALL_GUIDE_PAGES.length;
     </article>
 
     {showCockpitRail && (
-      <aside aria-label="Copilote de fiche" class="xl:sticky xl:top-20 space-y-4">
+      <aside aria-label="Copilote de fiche" class="xl:sticky xl:top-24 space-y-4">
         {/* Mini-sommaire interactif */}
         {tocHeadings.length > 0 && (
-          <nav aria-label="Plan de la fiche" class="hud-panel-sm p-4">
-            <div class="font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent)] mb-3">
-              ◈ NAVIGATION FICHE
+          <nav aria-label="Plan de la fiche" class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
+            <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53] mb-3">
+              SOMMAIRE DE LA FICHE
             </div>
-            <ul class="space-y-1.5 m-0 p-0 list-none" data-toc-list>
+            <ul class="space-y-1 m-0 p-0 list-none" data-toc-list>
               {tocHeadings.map((h) => (
                 <li>
                   <a
                     href={`#${h.slug}`}
                     data-toc-link={h.slug}
-                    class="block px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-[#13233B]/70 border-l-2 border-transparent transition-colors no-underline"
+                    class="block px-3 py-1.5 rounded-lg text-xs text-[#B5C1D3] hover:text-white hover:bg-white/[0.05] border-l-2 border-transparent transition-colors no-underline"
                   >
                     {h.text}
                   </a>
@@ -134,15 +134,15 @@ const totalGuides = ALL_GUIDE_PAGES.length;
         )}
 
         {/* Progression Pilote (localStorage) */}
-        <div class="hud-panel-sm p-4">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#10B981]">
-              ◈ CARNET DE PILOTE
+        <div class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53]">
+              CARNET DE PILOTE
             </span>
             <span
               data-mastered-count
               data-total={totalGuides}
-              class="font-[var(--hud-font-mono)] text-[10px] text-[#94A3B8]"
+              class="font-[var(--hud-font-mono)] text-[11px] text-[#8E9BB0]"
             >
               0/{totalGuides}
             </span>
@@ -151,7 +151,7 @@ const totalGuides = ALL_GUIDE_PAGES.length;
             type="button"
             data-mastered-toggle={doc.id}
             aria-pressed="false"
-            class="w-full px-3 py-2 text-xs font-[var(--hud-font-display)] font-semibold uppercase tracking-wider border border-[var(--hud-border)] bg-[#060A12]/80 text-[#E2E8F0] hover:border-[#10B981] hover:text-[#F8FAFC] transition-colors cursor-pointer [clip-path:var(--hud-clip-sm)]"
+            class="w-full px-3.5 py-2.5 rounded-lg text-xs font-[var(--hud-font-sans)] font-semibold uppercase tracking-[0.06em] border border-white/12 bg-white/[0.04] text-[#E2E8F0] hover:border-[#E5BE53]/50 hover:text-white transition-all cursor-pointer"
           >
             ○ Marquer cette fiche maîtrisée
           </button>
@@ -159,9 +159,9 @@ const totalGuides = ALL_GUIDE_PAGES.length;
 
         {/* Outils externes Star Citizen contextuels */}
         {externalTools.length > 0 && (
-          <section aria-label="Sites et outils Star Citizen utiles" class="hud-panel-sm p-4">
-            <div class="font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F59E0B] mb-3">
-              ◈ SITES SC UTILES (LIVE)
+          <section aria-label="Sites et outils Star Citizen utiles" class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
+            <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53] mb-3">
+              RESSOURCES EXTERNES
             </div>
             <div class="space-y-2.5">
               {externalTools.map((tool) => (
@@ -169,18 +169,17 @@ const totalGuides = ALL_GUIDE_PAGES.length;
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-hud-theme={tool.accent ?? 'cyan'}
-                  class="block p-3 bg-[#060A12]/80 border border-[var(--hud-border)] border-l-2 border-l-[var(--hud-accent)] hover:bg-[#13233B] hover:border-[var(--hud-border-strong)] transition-colors no-underline [clip-path:var(--hud-clip-sm)]"
+                  class="block p-3 rounded-lg bg-[#090E17]/75 border border-white/[0.07] hover:bg-[#151F32] hover:border-[#E5BE53]/40 transition-all no-underline"
                 >
                   <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="font-[var(--hud-font-display)] text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                    <span class="font-[var(--hud-font-display)] text-[15px] font-bold uppercase tracking-[0.03em] text-white">
                       {tool.name} ↗
                     </span>
-                    <span class="font-[var(--hud-font-mono)] text-[9px] uppercase tracking-wider text-[var(--hud-accent)]">
+                    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E5BE53]">
                       {tool.tag}
                     </span>
                   </div>
-                  <p class="text-[11px] text-[#94A3B8] leading-snug m-0">
+                  <p class="text-[11px] text-[#8E9BB0] leading-snug m-0">
                     {tool.desc}
                   </p>
                 </a>
@@ -205,9 +204,9 @@ const totalGuides = ALL_GUIDE_PAGES.length;
       const setActive = (slug: string) => {
         tocLinks.forEach((link) => {
           const isCur = link.dataset.tocLink === slug;
-          link.classList.toggle('border-[var(--hud-accent)]', isCur);
-          link.classList.toggle('bg-[var(--hud-accent-soft)]', isCur);
-          link.classList.toggle('text-[#F8FAFC]', isCur);
+          link.classList.toggle('border-[#E5BE53]', isCur);
+          link.classList.toggle('bg-[#E5BE53]/10', isCur);
+          link.classList.toggle('text-white', isCur);
           link.classList.toggle('font-semibold', isCur);
           link.classList.toggle('border-transparent', !isCur);
         });
@@ -228,7 +227,8 @@ const totalGuides = ALL_GUIDE_PAGES.length;
     const STORAGE_KEY = 'sc-guide-mastered-v1';
     const btn = document.querySelector<HTMLButtonElement>('[data-mastered-toggle]');
     const counter = document.querySelector<HTMLElement>('[data-mastered-count]');
-    if (!btn) return;
+    if (!btn || btn.dataset.masteredBound === 'true') return;
+    btn.dataset.masteredBound = 'true';
 
     const slug = btn.dataset.masteredToggle || '';
     const loadSet = (): Set<string> => {
@@ -245,9 +245,9 @@ const totalGuides = ALL_GUIDE_PAGES.length;
       const isDone = mastered.has(slug);
       btn.setAttribute('aria-pressed', String(isDone));
       btn.textContent = isDone ? '✓ Fiche maîtrisée' : '○ Marquer cette fiche maîtrisée';
-      btn.classList.toggle('bg-[#10B981]/20', isDone);
-      btn.classList.toggle('border-[#10B981]', isDone);
-      btn.classList.toggle('text-[#34D399]', isDone);
+      btn.classList.toggle('bg-[#E5BE53]', isDone);
+      btn.classList.toggle('border-[#E5BE53]', isDone);
+      btn.classList.toggle('text-[#0B111C]', isDone);
       if (counter) {
         counter.textContent = `${mastered.size}/${counter.dataset.total || '36'}`;
       }
@@ -266,5 +266,5 @@ const totalGuides = ALL_GUIDE_PAGES.length;
   }
 
   initCockpitRail();
-  document.addEventListener('astro:after-swap', initCockpitRail);
+  document.addEventListener('astro:page-load', initCockpitRail);
 </script>
