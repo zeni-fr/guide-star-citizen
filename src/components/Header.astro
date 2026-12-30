@@ -1,5 +1,6 @@
 ---
 import { TOP_NAV_TABS, GUIDE_SECTIONS, ALL_GUIDE_PAGES } from '../data/navigation';
+import { withBase, SEARCH_INDEX_URL, contactMailto } from '../utils/url';
 import ScLogo from './ScLogo.astro';
 
 interface Props {
@@ -9,62 +10,66 @@ interface Props {
 
 const { activeSection, isHome = false } = Astro.props;
 
-const searchIndex = [
-  {
-    title: 'Accueil — Tableau de bord',
-    slug: '',
-    sectionTitle: 'ACCUEIL',
-    href: '/',
-  },
-  {
-    title: 'Styleguide — Direction Artistique',
-    slug: 'test-da',
-    sectionTitle: 'DESIGN',
-    href: '/test-da/',
-  },
-  ...ALL_GUIDE_PAGES.map((p) => {
-    const sec = GUIDE_SECTIONS.find((s) => s.id === p.section);
-    return {
-      title: p.title,
-      slug: p.slug,
-      sectionTitle: sec ? sec.shortTitle : p.section,
-      href: `/${p.slug}/`,
-    };
-  }),
-];
+const fallbackSearchItems = ALL_GUIDE_PAGES.map((p) => {
+  const sec = GUIDE_SECTIONS.find((s) => s.id === p.section);
+  return {
+    title: p.title,
+    slug: p.slug,
+    sectionTitle: sec ? sec.shortTitle : p.section,
+    href: withBase(`/${p.slug}/`),
+  };
+});
+
+const profileSectionsPayload = GUIDE_SECTIONS.map((sec) => ({
+  id: sec.id,
+  code: sec.code,
+  title: sec.shortTitle,
+  pages: sec.pages.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    href: withBase(`/${p.slug}/`),
+  })),
+}));
+
+const searchPageUrl = withBase('/recherche/');
+const dictionaryUrl = withBase('/outils/dictionnaire-star-citizen/');
+const checklistUrl = withBase('/outils/checklist-prevol/');
+const bugsUrl = withBase('/outils/resolution-bugs-courants/');
+const contactUrl = withBase('/mentions-legales/#contact');
+const contactEmailUrl = contactMailto('[Compagnon SC] Contact / Feedback');
+const homeUrl = withBase('/');
+const hasActiveSection = Boolean(!isHome && activeSection);
 ---
 
-<header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#090E17]/95 backdrop-blur-xl">
-  <div class="max-w-[1380px] mx-auto px-6 h-[68px] flex items-center justify-between gap-6">
+<header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#090E17] w-full max-w-full overflow-x-clip">
+  <div class="max-w-[1380px] mx-auto px-3 sm:px-5 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 xl:gap-3">
     <!-- Gauche : Emblème géométrique or + COMPAGNON / STAR CITIZEN -->
     <a
-      href="/"
+      href={homeUrl}
       aria-label="Retour à l'accueil Compagnon Star Citizen"
-      class="flex items-center gap-3 shrink-0 group no-underline cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E5BE53] focus-visible:outline-offset-2"
+      class="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0 min-h-[44px] group no-underline cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--hud-accent-text)] focus-visible:outline-offset-2"
     >
-      <ScLogo class="w-9 h-11" />
+      <ScLogo class="w-8 h-10 sm:w-9 sm:h-11 shrink-0" />
       <div class="flex flex-col leading-none">
-        <span class="font-[var(--hud-font-sans)] font-bold text-[15px] tracking-[0.08em] text-white uppercase group-hover:text-[#F4D374] transition-colors">
+        <span class="font-[var(--hud-font-sans)] font-bold text-[13.5px] sm:text-[14.5px] tracking-[0.07em] text-white uppercase group-hover:text-[var(--hud-accent-text)] transition-colors">
           COMPAGNON
         </span>
-        <span class="font-[var(--hud-font-sans)] text-[10px] font-medium tracking-[0.16em] text-[#8E9BB0] uppercase mt-1">
+        <span class="font-[var(--hud-font-sans)] text-[9.5px] sm:text-[10px] font-medium tracking-[0.14em] text-[#8E9BB0] uppercase mt-1">
           STAR CITIZEN
         </span>
       </div>
     </a>
 
-    <!-- Centre : 6 onglets épurés avec soulignement or actif -->
-    <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-8 h-full">
+    <!-- Centre : 7 onglets alignés 1:1 sur les 7 dossiers -->
+    <nav aria-label="Navigation principale" class="hidden xl:flex items-center gap-3.5 2xl:gap-5 h-full">
       {TOP_NAV_TABS.map((tab) => {
-        const isActive = activeSection
-          ? tab.sections.includes(activeSection)
-          : isHome && tab.id === 'univers';
+        const isActive = !isHome && activeSection ? tab.sections.includes(activeSection) : false;
         return (
           <a
-            href={tab.href}
+            href={withBase(tab.href)}
             aria-current={isActive ? 'page' : undefined}
             class:list={[
-              'relative h-full inline-flex items-center font-[var(--hud-font-sans)] text-[12.5px] tracking-[0.08em] uppercase transition-colors no-underline',
+              'relative h-full inline-flex items-center font-[var(--hud-font-sans)] text-[11px] 2xl:text-[11.5px] tracking-[0.06em] uppercase whitespace-nowrap transition-colors no-underline',
               isActive
                 ? 'text-white font-semibold'
                 : 'text-[#8E9BB0] font-medium hover:text-white',
@@ -72,158 +77,369 @@ const searchIndex = [
           >
             {tab.label}
             {isActive && (
-              <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#E5BE53] shadow-[0_0_12px_rgba(229,190,83,0.65)]" />
+              <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[var(--hud-accent)] shadow-[0_0_12px_var(--hud-accent-glow)]" />
             )}
           </a>
         );
       })}
     </nav>
 
-    <!-- Droite : Pilule recherche minimaliste + Icône profil + Badge FR -->
-    <div class="flex items-center gap-3 shrink-0">
+    <!-- Droite : Recherche + Mode Jeu (sm+) + Dico (sm+) + Carnet + Menu Mobile (<xl) -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button
         type="button"
         id="hud-search-trigger"
-        class="flex items-center gap-2.5 w-36 sm:w-52 h-9 px-3.5 rounded-full bg-[#151D2B]/90 hover:bg-[#1B2537] border border-white/[0.09] hover:border-[#E5BE53]/40 text-xs text-[#8E9BB0] hover:text-white transition-all cursor-pointer"
+        class="inline-flex items-center justify-center sm:justify-between gap-2 min-w-[44px] min-h-[44px] sm:w-40 xl:w-36 2xl:w-48 sm:h-11 sm:px-3 rounded-full bg-[#151D2B] hover:bg-[#1B2537] border border-white/[0.1] hover:border-[var(--hud-border-strong)] text-xs text-[#94A3B8] hover:text-white transition-all cursor-pointer"
         aria-label="Ouvrir la recherche rapide (Ctrl+K)"
-        title="Rechercher une fiche (Ctrl+K)"
+        title="Rechercher dans le guide et le dictionnaire (Ctrl+K)"
       >
-        <svg class="w-4 h-4 text-[#8E9BB0] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <span class="hidden sm:inline truncate text-[12px] text-[#7D8A9F]">Rechercher...</span>
+        <span class="inline-flex items-center gap-2 min-w-0">
+          <svg class="w-4 h-4 text-[#94A3B8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span class="hidden sm:inline truncate text-[12px] text-[#8E9BB0]">Rechercher...</span>
+        </span>
+        <kbd class="hidden 2xl:inline-flex items-center px-1.5 py-0.5 rounded bg-[#090E17] border border-white/10 font-[var(--hud-font-mono)] text-[10px] text-[#8E9BB0]">
+          Ctrl K
+        </kbd>
       </button>
+
+      <button
+        type="button"
+        id="hud-eco-toggle"
+        data-eco-toggle
+        aria-pressed="false"
+        aria-label="Activer le Mode Jeu éco-performances"
+        class="hidden sm:inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2.5 rounded-md bg-[#151D2B] hover:bg-[#1B2537] border border-white/[0.1] hover:border-[#10B981]/50 font-[var(--hud-font-mono)] text-[10px] font-semibold tracking-[0.05em] text-[#94A3B8] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+        title="Mode Jeu : réduit les effets visuels pour économiser RAM/GPU en second écran"
+      >
+        <span aria-hidden="true">⚡</span>
+        <span class="hidden md:inline">MODE JEU</span>
+      </button>
+
+      <a
+        href={dictionaryUrl}
+        class="hidden sm:inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-2.5 rounded-md bg-[#151D2B] hover:bg-[#1B2537] border border-white/[0.1] hover:border-[var(--hud-border-strong)] font-[var(--hud-font-mono)] text-[10px] font-semibold tracking-[0.05em] text-[#CBD5E1] hover:text-[var(--hud-accent-text)] no-underline transition-colors shrink-0"
+        title="Ouvrir le Dictionnaire Star Citizen (150 termes)"
+      >
+        DICO
+      </a>
 
       <button
         type="button"
         id="hud-profile-trigger"
-        class="inline-flex items-center justify-center w-9 h-9 rounded-full text-[#94A3B8] hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
-        aria-label="Carnet de pilote et progression"
-        title="Carnet de pilote"
+        class="relative inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2.5 rounded-md bg-[#151D2B] hover:bg-[#1B2537] border border-white/[0.1] hover:border-[var(--hud-border-strong)] text-[#CBD5E1] hover:text-white transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+        aria-label="Ouvrir le Carnet de pilote et ta progression"
+        title="Carnet de pilote : suis tes fiches maîtrisées"
       >
-        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="w-4 h-4 text-[var(--hud-accent-text)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
           <circle cx="12" cy="7" r="4" />
         </svg>
+        <span class="hidden 2xl:inline font-[var(--hud-font-mono)] text-[10px] font-semibold tracking-[0.05em] uppercase">
+          CARNET
+        </span>
+        <span
+          id="hud-profile-badge"
+          class="font-[var(--hud-font-mono)] text-[10px] font-bold text-[var(--hud-accent-text)]"
+        >
+          0/{ALL_GUIDE_PAGES.length}
+        </span>
+        <span
+          id="hud-profile-dot"
+          hidden
+          class="sr-only"
+          aria-hidden="true"
+        />
       </button>
 
-      <span
-        class="inline-flex items-center justify-center h-7 px-2.5 rounded-md bg-[#E5BE53]/12 border border-[#E5BE53]/50 font-[var(--hud-font-sans)] text-[11px] font-semibold tracking-[0.06em] text-[#E5BE53]"
-        title="Guide en Français"
+      <button
+        type="button"
+        id="hud-mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="hud-mobile-drawer"
+        aria-label="Ouvrir le menu des dossiers et outils"
+        class:list={[
+          'xl:hidden relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-[#151D2B] hover:bg-[#1B2537] border text-[#CBD5E1] hover:text-white transition-colors cursor-pointer shrink-0',
+          hasActiveSection ? 'border-[var(--hud-border-strong)]' : 'border-white/[0.1]',
+        ]}
       >
-        FR
-      </span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        {hasActiveSection && (
+          <span
+            aria-hidden="true"
+            class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--hud-accent)]"
+          />
+        )}
+      </button>
     </div>
   </div>
-
-  <!-- Barre mobile / tablette -->
-  <nav aria-label="Navigation principale mobile" class="lg:hidden border-t border-white/[0.06] overflow-x-auto">
-    <div class="max-w-[1380px] mx-auto px-6 flex items-center gap-5 py-2.5 whitespace-nowrap">
-      {TOP_NAV_TABS.map((tab) => {
-        const isActive = activeSection
-          ? tab.sections.includes(activeSection)
-          : isHome && tab.id === 'univers';
-        return (
-          <a
-            href={tab.href}
-            aria-current={isActive ? 'page' : undefined}
-            class:list={[
-              'text-[11px] font-medium tracking-[0.09em] uppercase no-underline transition-colors pb-1',
-              isActive
-                ? 'text-[#E5BE53] border-b-2 border-[#E5BE53]'
-                : 'text-[#8E9BB0] hover:text-white',
-            ]}
-          >
-            {tab.label}
-          </a>
-        );
-      })}
-    </div>
-  </nav>
 </header>
 
-<!-- Modale de recherche rapide [Ctrl+K] -->
+<!-- Drawer de navigation mobile / tablette -->
+<div
+  id="hud-mobile-drawer"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu des dossiers et outils"
+  class="xl:hidden fixed inset-0 z-[60] bg-[#060910]/80"
+>
+  <nav
+    aria-label="Navigation principale mobile"
+    class="ml-auto w-full max-w-[360px] h-full bg-[#090E17] border-l border-white/[0.1] flex flex-col overflow-y-auto"
+  >
+    <div class="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between gap-3 bg-[#0D1420] sticky top-0 z-10">
+      <div class="min-w-0">
+        <div class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-[0.14em] text-[var(--hud-accent-text)]">
+          COMPAGNON 5.0
+        </div>
+        <div class="font-[var(--hud-font-display)] text-lg font-bold uppercase tracking-wide text-white truncate">
+          7 Dossiers &amp; Outils
+        </div>
+      </div>
+      <button
+        type="button"
+        id="hud-mobile-drawer-close"
+        aria-label="Fermer le menu"
+        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-[#151D2B] border border-white/15 text-lg text-[#CBD5E1] hover:text-white hover:border-[var(--hud-border-strong)] cursor-pointer shrink-0"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="p-4 space-y-5 flex-1">
+      <div class="space-y-1.5">
+        <div class="px-1 font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8E9BB0]">
+          Dossiers du guide
+        </div>
+        {GUIDE_SECTIONS.map((sec) => {
+          const isActive = !isHome && activeSection === sec.id;
+          return (
+            <a
+              href={withBase(`/dossiers/${sec.hubSlug}/`)}
+              data-drawer-link
+              data-hud-theme={sec.theme}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'min-h-[44px] w-full px-3 py-2.5 rounded-lg border flex items-center justify-between gap-3 no-underline transition-colors',
+                isActive
+                  ? 'border-[var(--hud-accent)] bg-[var(--hud-accent-soft)] text-white font-semibold'
+                  : 'border-white/[0.07] bg-[#101725] text-[#CBD5E1] hover:text-white hover:border-[var(--hud-border-strong)]',
+              ]}
+            >
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    'w-1.5 h-5 rounded-full shrink-0',
+                    isActive ? 'bg-[var(--hud-accent)]' : 'bg-white/15',
+                  ]}
+                />
+                <span class="font-[var(--hud-font-mono)] text-[11px] font-bold text-[var(--hud-accent-text)] shrink-0">
+                  {sec.code}
+                </span>
+                <span class="text-sm truncate">{sec.title}</span>
+              </span>
+              <span class="font-[var(--hud-font-mono)] text-[10px] text-[#8E9BB0] shrink-0">
+                {sec.pages.length}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="space-y-1.5 pt-2 border-t border-white/[0.08]">
+        <div class="px-1 font-[var(--hud-font-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8E9BB0]">
+          Outils &amp; Accès direct
+        </div>
+
+        <button
+          type="button"
+          data-eco-toggle
+          aria-pressed="false"
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[#10B981]/50 flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white cursor-pointer transition-colors"
+        >
+          <span class="flex items-center gap-2">
+            <span aria-hidden="true">⚡</span>
+            <span>Mode Jeu (éco RAM/GPU)</span>
+          </span>
+          <span data-eco-state class="font-[var(--hud-font-mono)] text-[10px] uppercase text-[#8E9BB0]">
+            OFF
+          </span>
+        </button>
+
+        <a
+          href={dictionaryUrl}
+          data-drawer-link
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[var(--hud-border-strong)] flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white no-underline transition-colors"
+        >
+          <span>Dictionnaire Star Citizen</span>
+          <span class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent-text)]">150 TERMES</span>
+        </a>
+
+        <a
+          href={searchPageUrl}
+          data-drawer-link
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[var(--hud-border-strong)] flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white no-underline transition-colors"
+        >
+          <span>Recherche plein texte</span>
+          <span class="font-[var(--hud-font-mono)] text-[10px] text-[#8E9BB0]">&rarr;</span>
+        </a>
+
+        <a
+          href={checklistUrl}
+          data-drawer-link
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[var(--hud-border-strong)] flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white no-underline transition-colors"
+        >
+          <span>Checklist Pré-vol</span>
+          <span class="font-[var(--hud-font-mono)] text-[10px] text-[#8E9BB0]">&rarr;</span>
+        </a>
+
+        <a
+          href={bugsUrl}
+          data-drawer-link
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[var(--hud-border-strong)] flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white no-underline transition-colors"
+        >
+          <span>Bugs 5.0 &amp; SOS</span>
+          <span class="font-[var(--hud-font-mono)] text-[10px] text-[#8E9BB0]">&rarr;</span>
+        </a>
+
+        <a
+          href={contactUrl}
+          data-drawer-link
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[var(--hud-border-strong)] flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white no-underline transition-colors"
+        >
+          <span>À propos &amp; Contact</span>
+          <span class="font-[var(--hud-font-mono)] text-[10px] text-[#8E9BB0]">&rarr;</span>
+        </a>
+
+        <a
+          href={contactEmailUrl}
+          data-drawer-link
+          class="min-h-[44px] w-full px-3 py-2.5 rounded-lg border border-white/[0.08] bg-[#101725] hover:border-[var(--hud-border-strong)] flex items-center justify-between gap-3 text-sm text-[#CBD5E1] hover:text-white no-underline transition-colors"
+        >
+          <span>Contacter par email</span>
+          <span class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent-text)]">DIRECT</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Modale de recherche rapide plein texte [Ctrl+K] -->
 <dialog
   id="hud-search-dialog"
   closedby="any"
+  data-index-url={SEARCH_INDEX_URL}
+  data-dict-url={dictionaryUrl}
+  data-search-page-url={searchPageUrl}
   class="hud-search-dialog"
   aria-labelledby="hud-search-title"
 >
-  <div class="flex flex-col max-h-[80vh]">
-    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-[#131B2B]">
-      <div class="flex items-center gap-2.5 flex-1">
-        <svg class="w-4 h-4 text-[#E5BE53] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <div class="flex flex-col max-h-[82vh]">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-white/10 bg-[#131B2B]">
+      <div class="flex items-center gap-2.5 flex-1 min-w-0">
+        <svg class="w-4 h-4 text-[var(--hud-accent-text)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <label id="hud-search-title" for="hud-search-input" class="sr-only">
-          Rechercher une fiche du guide Star Citizen
+          Rechercher une fiche ou un terme du guide Star Citizen
         </label>
         <input
           id="hud-search-input"
-          type="search"
+          type="text"
           autocomplete="off"
-          placeholder="Rechercher une fiche (ex: vol, pyro, minage, klescher, atc)..."
+          spellcheck="false"
+          placeholder="Rechercher : quantainium, medgun, AZERTY, global.ini, pyro, RMC..."
           class="w-full bg-transparent text-white placeholder-[#8E9BB0] text-sm focus:outline-none"
         />
       </div>
       <form method="dialog">
         <button
           type="submit"
-          class="px-2.5 py-1 rounded-md text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[#E5BE53]/50 cursor-pointer"
+          aria-label="Fermer"
+          class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[34px] px-2.5 py-1 rounded-md text-base sm:text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[var(--hud-border-strong)] cursor-pointer"
         >
-          ESC
+          <span class="sm:hidden" aria-hidden="true">×</span><span class="hidden sm:inline">ESC</span>
         </button>
       </form>
     </div>
 
-    <ul id="hud-search-results" class="overflow-y-auto divide-y divide-white/[0.06] p-2 max-h-[58vh]">
-      {searchIndex.map((item) => (
-        <li data-search-item data-search-text={`${item.title} ${item.sectionTitle} ${item.slug}`.toLowerCase()}>
-          <a
-            href={item.href}
-            class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/[0.06] text-sm text-[#E2E8F0] hover:text-white no-underline transition-colors"
-          >
-            <span class="font-medium">{item.title}</span>
-            <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#E5BE53] shrink-0">
-              {item.sectionTitle}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div id="hud-search-body" class="overflow-y-auto p-2 max-h-[58vh]">
+      <ul id="hud-search-results" class="divide-y divide-white/[0.06] m-0 p-0 list-none" role="listbox" aria-label="Résultats de recherche">
+        {fallbackSearchItems.map((item) => (
+          <li data-search-fallback>
+            <a
+              href={item.href}
+              class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/[0.06] text-sm text-[#E2E8F0] hover:text-white no-underline transition-colors"
+            >
+              <span class="font-medium truncate">{item.title}</span>
+              <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent-text)] shrink-0">
+                {item.sectionTitle}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-    <div class="px-5 py-2.5 border-t border-white/10 bg-[#090E17] flex items-center justify-between text-[11px] font-[var(--hud-font-mono)] text-[#8E9BB0]">
-      <span>{ALL_GUIDE_PAGES.length} FICHES INDEXÉES</span>
-      <span>[ESC] FERMER</span>
+      <div id="hud-search-empty" hidden class="px-5 py-8 text-center">
+        <p class="text-sm text-[#CBD5E1] mb-2">
+          Aucun résultat pour <strong id="hud-search-empty-term" class="text-white"></strong>.
+        </p>
+        <p class="text-xs text-[#8E9BB0] mb-4">
+          Essaie un terme plus court (ex. <code>minage</code>, <code>imprint</code>, <code>AZERTY</code>, <code>hauling</code>) ou consulte le dictionnaire complet.
+        </p>
+        <a
+          href={dictionaryUrl}
+          class="hud-btn text-xs"
+        >
+          Ouvrir le Dictionnaire (150 termes) &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="px-4 sm:px-5 py-2.5 border-t border-white/10 bg-[#090E17] flex flex-wrap items-center justify-between gap-2 text-[11px] font-[var(--hud-font-mono)] text-[#8E9BB0]">
+      <span id="hud-search-status">{ALL_GUIDE_PAGES.length} FICHES &bull; 150 TERMES</span>
+      <div class="flex items-center gap-3">
+        <a id="hud-search-all-link" href={searchPageUrl} class="text-[var(--hud-accent-text)] hover:text-white no-underline">Page Recherche &rarr;</a>
+        <span class="hidden sm:inline">[↑↓] NAVIGUER &middot; [ENTRÉE] OUVRIR</span>
+      </div>
     </div>
   </div>
 </dialog>
 
-<!-- Modale Carnet de Pilote -->
+<!-- Modale Carnet de Pilote (Progression dynamique par dossier) -->
 <dialog
   id="hud-profile-dialog"
   closedby="any"
+  data-profile-sections={JSON.stringify(profileSectionsPayload)}
   class="hud-search-dialog"
   aria-labelledby="hud-profile-title"
 >
-  <div class="p-6 bg-[#101725]">
+  <div class="p-5 sm:p-6 bg-[#101725] max-h-[82vh] overflow-y-auto">
     <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
       <div>
-        <div class="text-[11px] font-[var(--hud-font-mono)] uppercase tracking-[0.14em] text-[#E5BE53]">
-          ORIGIN SYSTEMS &bull; PROFIL PILOTE
+        <div class="text-[11px] font-[var(--hud-font-mono)] uppercase tracking-[0.14em] text-[var(--hud-accent-text)]">
+          COMPAGNON ALPHA 5.0 &bull; PROFIL PILOTE
         </div>
         <h2 id="hud-profile-title" class="font-[var(--hud-font-display)] text-2xl font-bold uppercase tracking-[0.04em] text-white m-0 mt-0.5">
-          Carnet de Progression
+          Ton Carnet de Progression
         </h2>
       </div>
       <form method="dialog">
         <button
           type="submit"
-          class="px-2.5 py-1 rounded-md text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[#E5BE53]/50 cursor-pointer"
+          aria-label="Fermer"
+          class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[34px] px-2.5 py-1 rounded-md text-base sm:text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[var(--hud-border-strong)] cursor-pointer"
         >
-          ESC
+          <span class="sm:hidden" aria-hidden="true">×</span><span class="hidden sm:inline">ESC</span>
         </button>
       </form>
     </div>
@@ -231,83 +447,402 @@ const searchIndex = [
     <div class="py-5 space-y-4">
       <div class="flex items-baseline justify-between">
         <span class="text-sm text-[#94A3B8]">Fiches maîtrisées</span>
-        <span id="hud-profile-count" class="font-[var(--hud-font-display)] text-2xl font-bold text-[#E5BE53]">
+        <span
+          id="hud-profile-count"
+          data-total={ALL_GUIDE_PAGES.length}
+          class="font-[var(--hud-font-display)] text-2xl font-bold text-[var(--hud-accent-text)]"
+        >
           0 / {ALL_GUIDE_PAGES.length}
         </span>
       </div>
       <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
-        <div id="hud-profile-bar" class="h-full bg-[#E5BE53] transition-all duration-300" style="width: 0%"></div>
+        <div id="hud-profile-bar" class="h-full bg-[var(--hud-accent)] transition-all duration-300" style="width: 0%"></div>
       </div>
+
+      <!-- Avancement détaillé par dossier -->
+      <div id="hud-profile-sections-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+        {GUIDE_SECTIONS.map((sec) => (
+          <a
+            href={withBase(`/${sec.pages[0].slug}/`)}
+            data-profile-sec-card={sec.id}
+            class="p-3 rounded-lg bg-[#090E17]/80 border border-white/[0.07] hover:border-[var(--hud-border-strong)] no-underline transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <span class="font-semibold text-[#E2E8F0] truncate">
+                {sec.code}. {sec.shortTitle}
+              </span>
+              <span data-profile-sec-count class="font-[var(--hud-font-mono)] text-[11px] text-[var(--hud-accent-text)] shrink-0">
+                0/{sec.pages.length}
+              </span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
+              <div data-profile-sec-bar class="h-full bg-[var(--hud-accent)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </a>
+        ))}
+      </div>
+
       <p class="text-xs text-[#8E9BB0] m-0">
-        Utilisez le bouton « Marquer cette fiche maîtrisée » dans chaque dossier pour suivre votre progression locale.
+        Utilise le bouton « Marquer cette fiche maîtrisée » dans chaque fiche pour sauvegarder ton avancée en local (zéro compte, zéro cookie).
       </p>
     </div>
 
-    <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
-      <a href="/01-debuter/05-decollage-vol-et-atterrissage/" class="hud-btn hud-btn--primary text-xs">
-        Continuer le guide &rarr;
+    <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+      <a
+        id="hud-profile-continue"
+        href={withBase(`/${ALL_GUIDE_PAGES[0].slug}/`)}
+        class="hud-btn hud-btn--primary text-xs"
+      >
+        Démarrer : {ALL_GUIDE_PAGES[0].title} &rarr;
       </a>
       <button
         type="button"
         id="hud-profile-reset"
         class="text-xs text-[#8E9BB0] hover:text-[#EF4444] transition-colors cursor-pointer bg-transparent border-0"
       >
-        Réinitialiser
+        Réinitialiser ma progression
       </button>
     </div>
   </div>
 </dialog>
 
 <script>
+  import {
+    runSearch,
+    escapeHtml,
+    normalizeSearchQuery,
+    type SearchPayload,
+  } from '../utils/search';
+
+  function bindDialogBackdropClose(dialog: HTMLDialogElement) {
+    if (dialog.dataset.backdropBound === 'true') return;
+    dialog.dataset.backdropBound = 'true';
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
   function initHudHeaderModals() {
-    // 1. Modale Recherche
+    // 0. Drawer Mobile
+    const menuToggle = document.getElementById('hud-mobile-menu-toggle') as HTMLButtonElement | null;
+    const drawer = document.getElementById('hud-mobile-drawer') as HTMLElement | null;
+    const drawerClose = document.getElementById('hud-mobile-drawer-close') as HTMLButtonElement | null;
+
+    if (menuToggle && drawer && menuToggle.dataset.drawerBound !== 'true') {
+      menuToggle.dataset.drawerBound = 'true';
+
+      const setDrawerOpen = (open: boolean) => {
+        drawer.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', String(open));
+        document.documentElement.classList.toggle('overflow-hidden', open);
+        if (open) {
+          requestAnimationFrame(() => drawerClose?.focus());
+        } else {
+          menuToggle.focus();
+        }
+      };
+
+      menuToggle.addEventListener('click', () => {
+        setDrawerOpen(drawer.hidden);
+      });
+
+      drawerClose?.addEventListener('click', () => setDrawerOpen(false));
+
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) {
+          setDrawerOpen(false);
+        }
+      });
+
+      drawer.querySelectorAll<HTMLElement>('[data-drawer-link]').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer.hidden = true;
+          menuToggle.setAttribute('aria-expanded', 'false');
+          document.documentElement.classList.remove('overflow-hidden');
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.hidden) {
+          e.preventDefault();
+          setDrawerOpen(false);
+        }
+      });
+    }
+
+    // 1. Modale Recherche plein texte + Dictionnaire
     const dialog = document.getElementById('hud-search-dialog') as HTMLDialogElement | null;
     const trigger = document.getElementById('hud-search-trigger');
     const input = document.getElementById('hud-search-input') as HTMLInputElement | null;
-    const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-search-item]'));
+    const resultsEl = document.getElementById('hud-search-results');
+    const emptyEl = document.getElementById('hud-search-empty');
+    const emptyTermEl = document.getElementById('hud-search-empty-term');
+    const statusEl = document.getElementById('hud-search-status');
+    const allLinkEl = document.getElementById('hud-search-all-link') as HTMLAnchorElement | null;
 
-    if (dialog && trigger && input && trigger.dataset.searchBound !== 'true') {
+    if (dialog && trigger && input && resultsEl && trigger.dataset.searchBound !== 'true') {
       trigger.dataset.searchBound = 'true';
+      bindDialogBackdropClose(dialog);
 
-      const filterItems = (query: string) => {
-        const q = query.trim().toLowerCase();
-        items.forEach((li) => {
-          const hay = li.dataset.searchText || '';
-          li.style.display = !q || hay.includes(q) ? '' : 'none';
+      let indexData: SearchPayload | null = null;
+      let loadingPromise: Promise<SearchPayload | null> | null = null;
+      let activeIndex = -1;
+      const baseSearchPageUrl = dialog.dataset.searchPageUrl || '/recherche/';
+
+      const loadIndex = (): Promise<SearchPayload | null> => {
+        if (indexData) return Promise.resolve(indexData);
+        if (loadingPromise) return loadingPromise;
+        const url = dialog.dataset.indexUrl || '/search-index.json';
+        loadingPromise = fetch(url)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data: SearchPayload | null) => {
+            if (data) indexData = data;
+            return data;
+          })
+          .catch(() => null);
+        return loadingPromise;
+      };
+
+      const updateHighlight = () => {
+        const links = Array.from(resultsEl.querySelectorAll<HTMLAnchorElement>('a[data-search-result]'));
+        links.forEach((a, i) => {
+          const active = i === activeIndex;
+          a.classList.toggle('bg-[var(--hud-accent-soft)]', active);
+          a.classList.toggle('border-[var(--hud-border-strong)]', active);
+          a.setAttribute('aria-selected', String(active));
+          if (active) a.scrollIntoView({ block: 'nearest' });
         });
       };
 
-      trigger.addEventListener('click', () => {
+      const renderResults = (queryRaw: string) => {
+        const q = normalizeSearchQuery(queryRaw);
+        const trimmed = queryRaw.trim();
+        const fullSearchHref = trimmed
+          ? `${baseSearchPageUrl}?q=${encodeURIComponent(trimmed)}`
+          : baseSearchPageUrl;
+        if (allLinkEl) {
+          allLinkEl.href = fullSearchHref;
+        }
+        activeIndex = -1;
+
+        if (!indexData) {
+          const lis = Array.from(resultsEl.querySelectorAll<HTMLLIElement>('li'));
+          let visible = 0;
+          lis.forEach((li) => {
+            const match = !q || normalizeSearchQuery(li.textContent || '').includes(q);
+            li.style.display = match ? '' : 'none';
+            if (match) visible++;
+          });
+          if (emptyEl) emptyEl.hidden = visible > 0;
+          if (emptyTermEl) emptyTermEl.textContent = trimmed;
+          return;
+        }
+
+        if (!q) {
+          const html = indexData.pages
+            .map(
+              (p) => `
+              <li>
+                <a href="${escapeHtml(p.href)}" data-search-result class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-transparent hover:bg-white/[0.06] text-sm text-[#E2E8F0] hover:text-white no-underline transition-colors">
+                  <span class="font-medium truncate">${escapeHtml(p.title)}</span>
+                  <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent-text)] shrink-0">${escapeHtml(p.section)}</span>
+                </a>
+              </li>`
+            )
+            .join('');
+          resultsEl.innerHTML = html;
+          if (emptyEl) emptyEl.hidden = true;
+          if (statusEl) statusEl.textContent = `${indexData.pages.length} FICHES • ${indexData.glossary.length} TERMES`;
+          if (allLinkEl) allLinkEl.textContent = 'Page Recherche →';
+          return;
+        }
+
+        const {
+          pages,
+          totalPages,
+          glossary,
+          totalGlossary,
+          isPagesTruncated,
+          isGlossaryTruncated,
+        } = runSearch(indexData, queryRaw, { pageLimit: 12, glossaryLimit: 8 });
+
+        const totalHits = totalPages + totalGlossary;
+        const anyTruncated = isPagesTruncated || isGlossaryTruncated;
+
+        if (totalHits === 0) {
+          resultsEl.innerHTML = '';
+          if (emptyEl) emptyEl.hidden = false;
+          if (emptyTermEl) emptyTermEl.textContent = `« ${trimmed} »`;
+          if (statusEl) statusEl.textContent = '0 RÉSULTAT';
+          if (allLinkEl) allLinkEl.textContent = 'Page Recherche →';
+          return;
+        }
+
+        if (emptyEl) emptyEl.hidden = true;
+        if (statusEl) {
+          const pageLabel = isPagesTruncated ? `${pages.length} / ${totalPages}` : `${totalPages}`;
+          const glossLabel = isGlossaryTruncated ? `${glossary.length} / ${totalGlossary}` : `${totalGlossary}`;
+          statusEl.textContent = `${pageLabel} FICHE(S) • ${glossLabel} TERME(S) DICO`;
+        }
+        if (allLinkEl) {
+          allLinkEl.textContent = anyTruncated
+            ? `Voir tout (${totalHits}) →`
+            : 'Page Recherche →';
+        }
+
+        const chunks: string[] = [];
+
+        if (pages.length > 0) {
+          chunks.push(
+            `<li class="px-3.5 pt-2 pb-1 flex items-center justify-between gap-2 text-[10px] font-[var(--hud-font-mono)] uppercase tracking-[0.14em] text-[var(--hud-accent-text)]">
+              <span>Fiches du guide (${isPagesTruncated ? `${pages.length} / ${totalPages}` : totalPages})</span>
+              ${isPagesTruncated ? `<a href="${escapeHtml(fullSearchHref)}" class="text-[var(--hud-accent-text)] hover:text-white underline underline-offset-2">${pages.length} / ${totalPages} — voir tout &rarr;</a>` : ''}
+            </li>`
+          );
+          for (const p of pages) {
+            chunks.push(`
+              <li>
+                <a href="${escapeHtml(p.href)}" data-search-result class="block px-3.5 py-2.5 rounded-lg border border-transparent hover:bg-white/[0.06] no-underline transition-colors">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-medium text-sm text-white truncate">${escapeHtml(p.title)}</span>
+                    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[var(--hud-accent-text)] shrink-0">${escapeHtml(p.section)}</span>
+                  </div>
+                  <p class="text-xs text-[#94A3B8] line-clamp-1 m-0 mt-0.5">${escapeHtml(p.description)}</p>
+                </a>
+              </li>`);
+          }
+        }
+
+        if (glossary.length > 0) {
+          chunks.push(
+            `<li class="px-3.5 pt-3 pb-1 flex items-center justify-between gap-2 text-[10px] font-[var(--hud-font-mono)] uppercase tracking-[0.14em] text-[#38BDF8]">
+              <span>Dictionnaire Star Citizen (${isGlossaryTruncated ? `${glossary.length} / ${totalGlossary}` : totalGlossary})</span>
+              ${isGlossaryTruncated ? `<a href="${escapeHtml(fullSearchHref)}" class="text-[#7DD3FC] hover:text-white underline">${glossary.length} / ${totalGlossary} — voir tout &rarr;</a>` : ''}
+            </li>`
+          );
+          for (const g of glossary) {
+            chunks.push(`
+              <li>
+                <a href="${escapeHtml(g.dictHref)}" data-search-result class="block px-3.5 py-2.5 rounded-lg border border-transparent hover:bg-white/[0.06] no-underline transition-colors">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-medium text-sm text-white truncate">${escapeHtml(g.title)}${g.aka ? ` <span class="text-xs font-[var(--hud-font-mono)] text-[var(--hud-accent-text)]">(${escapeHtml(g.aka)})</span>` : ''}</span>
+                    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#38BDF8] shrink-0">DICO</span>
+                  </div>
+                  <p class="text-xs text-[#94A3B8] line-clamp-1 m-0 mt-0.5">${escapeHtml(g.description)}</p>
+                </a>
+              </li>`);
+          }
+        }
+
+        resultsEl.innerHTML = chunks.join('');
+        activeIndex = 0;
+        updateHighlight();
+      };
+
+      const openSearch = async () => {
         if (!dialog.open) dialog.showModal();
         input.value = '';
-        filterItems('');
+        renderResults('');
         requestAnimationFrame(() => input.focus());
+        if (!indexData) {
+          await loadIndex();
+          renderResults(input.value);
+        }
+      };
+
+      trigger.addEventListener('click', openSearch);
+      input.addEventListener('input', () => renderResults(input.value));
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          dialog.close();
+          return;
+        }
+        const links = Array.from(resultsEl.querySelectorAll<HTMLAnchorElement>('a[data-search-result]'));
+        if (links.length === 0) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIndex = (activeIndex + 1) % links.length;
+          updateHighlight();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIndex = activeIndex <= 0 ? links.length - 1 : activeIndex - 1;
+          updateHighlight();
+        } else if (e.key === 'Enter' && activeIndex >= 0 && links[activeIndex]) {
+          e.preventDefault();
+          window.location.href = links[activeIndex].href;
+        }
       });
 
-      input.addEventListener('input', () => filterItems(input.value));
+      (window as any).__openHudSearch = openSearch;
     }
 
-    // 2. Modale Carnet de Pilote
+    // 2. Modale Carnet de Pilote (Progression dynamique par dossier)
     const profDialog = document.getElementById('hud-profile-dialog') as HTMLDialogElement | null;
     const profTrigger = document.getElementById('hud-profile-trigger');
     const profCount = document.getElementById('hud-profile-count');
     const profBar = document.getElementById('hud-profile-bar');
     const profReset = document.getElementById('hud-profile-reset');
+    const profContinue = document.getElementById('hud-profile-continue') as HTMLAnchorElement | null;
+    const profDot = document.getElementById('hud-profile-dot');
 
     if (profDialog && profTrigger && profTrigger.dataset.profileBound !== 'true') {
       profTrigger.dataset.profileBound = 'true';
+      bindDialogBackdropClose(profDialog);
+
       const STORAGE_KEY = 'sc-guide-mastered-v1';
-      const total = 36;
+      let sectionsData: Array<{
+        id: string;
+        code: string;
+        title: string;
+        pages: Array<{ slug: string; title: string; href: string }>;
+      }> = [];
+      try {
+        sectionsData = JSON.parse(profDialog.dataset.profileSections || '[]');
+      } catch {}
+
+      const allPages = sectionsData.flatMap((s) => s.pages);
+      const total = allPages.length || Number(profCount?.dataset.total || '41');
 
       const syncProfile = () => {
-        let count = 0;
+        let masteredSet = new Set<string>();
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          count = raw ? JSON.parse(raw).length : 0;
+          if (raw) masteredSet = new Set(JSON.parse(raw));
         } catch {}
-        if (profCount) profCount.textContent = `${count} / ${total}`;
-        if (profBar) profBar.style.width = `${Math.min(100, Math.round((count / total) * 100))}%`;
+
+        const validCount = allPages.filter((p) => masteredSet.has(p.slug)).length;
+        if (profCount) profCount.textContent = `${validCount} / ${total}`;
+        const profBadge = document.getElementById('hud-profile-badge');
+        if (profBadge) profBadge.textContent = `${validCount}/${total}`;
+        if (profBar) profBar.style.width = `${Math.min(100, Math.round((validCount / total) * 100))}%`;
+        if (profDot) profDot.hidden = validCount === 0;
+
+        for (const sec of sectionsData) {
+          const card = profDialog.querySelector<HTMLElement>(`[data-profile-sec-card="${sec.id}"]`);
+          if (!card) continue;
+          const done = sec.pages.filter((p) => masteredSet.has(p.slug)).length;
+          const cnt = card.querySelector('[data-profile-sec-count]');
+          const bar = card.querySelector<HTMLElement>('[data-profile-sec-bar]');
+          if (cnt) cnt.textContent = `${done}/${sec.pages.length}`;
+          if (bar) bar.style.width = `${Math.round((done / sec.pages.length) * 100)}%`;
+        }
+
+        if (profContinue && allPages.length > 0) {
+          const nextUnfinished = allPages.find((p) => !masteredSet.has(p.slug)) ?? allPages[0];
+          profContinue.href = nextUnfinished.href;
+          profContinue.textContent =
+            validCount === 0
+              ? `Démarrer : ${nextUnfinished.title} →`
+              : validCount >= total
+                ? `Guide 100 % maîtrisé — Revoir l'étape 1 →`
+                : `Continuer : ${nextUnfinished.title} →`;
+        }
       };
+
+      syncProfile();
 
       profTrigger.addEventListener('click', () => {
         syncProfile();
@@ -319,6 +854,53 @@ const searchIndex = [
           localStorage.removeItem(STORAGE_KEY);
         } catch {}
         syncProfile();
+        window.dispatchEvent(new CustomEvent('sc-mastered-updated'));
+      });
+
+      window.addEventListener('sc-mastered-updated', syncProfile);
+    }
+
+    // 3. Boutons Mode Jeu / Éco (synchronisés entre header desktop & drawer mobile)
+    const ecoBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-eco-toggle]'));
+    if (ecoBtns.length > 0) {
+      const ECO_KEY = 'sc-guide-eco-mode';
+
+      const applyEco = (enabled: boolean) => {
+        if (enabled) {
+          document.documentElement.dataset.ecoMode = 'true';
+        } else {
+          delete document.documentElement.dataset.ecoMode;
+        }
+        ecoBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(enabled));
+          btn.classList.toggle('bg-[#10B981]/18', enabled);
+          btn.classList.toggle('border-[#10B981]/60', enabled);
+          btn.classList.toggle('text-[#34D399]', enabled);
+          const stateLabel = btn.querySelector<HTMLElement>('[data-eco-state]');
+          if (stateLabel) {
+            stateLabel.textContent = enabled ? 'ON' : 'OFF';
+            stateLabel.classList.toggle('text-[#34D399]', enabled);
+            stateLabel.classList.toggle('text-[#8E9BB0]', !enabled);
+          }
+        });
+      };
+
+      let initial = false;
+      try {
+        initial = localStorage.getItem(ECO_KEY) === 'true';
+      } catch {}
+      applyEco(initial);
+
+      ecoBtns.forEach((btn) => {
+        if (btn.dataset.ecoBound === 'true') return;
+        btn.dataset.ecoBound = 'true';
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.ecoMode !== 'true';
+          try {
+            localStorage.setItem(ECO_KEY, String(next));
+          } catch {}
+          applyEco(next);
+        });
       });
     }
   }
@@ -329,17 +911,11 @@ const searchIndex = [
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         const dialog = document.getElementById('hud-search-dialog') as HTMLDialogElement | null;
-        const input = document.getElementById('hud-search-input') as HTMLInputElement | null;
         if (!dialog) return;
         if (dialog.open) {
           dialog.close();
-        } else {
-          dialog.showModal();
-          if (input) {
-            input.value = '';
-            input.dispatchEvent(new Event('input'));
-            requestAnimationFrame(() => input.focus());
-          }
+        } else if (typeof (window as any).__openHudSearch === 'function') {
+          (window as any).__openHudSearch();
         }
       }
     });

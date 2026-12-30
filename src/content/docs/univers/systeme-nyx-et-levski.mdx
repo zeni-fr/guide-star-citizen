@@ -1,0 +1,181 @@
+---
+title: "Système Nyx, Levski & Nyx I"
+description: "Guide complet du système Nyx en Alpha 5.0 LIVE : Levski, stations PSS, surface Genesis V5 de Nyx I, factions InterSec, minage haute qualité et pièges à éviter."
+section: "06-pyro-endgame"
+theme: "amber"
+order: 2
+status: "complete"
+difficulty: "Avancé"
+readingTime: "6 min"
+banner: "/images/spawn-levski.webp"
+bannerAlt: "Station minière historique Levski sur l'astéroïde Delamar dans le système Nyx"
+tldr:
+  goal: "Préparer ta traversée vers Nyx, choisir ta base sûre (Levski ou PSS) et exploiter ses activités uniques (minage Savrilium/Sadaryx, raids InterSec, blueprints)."
+  keyAction: "Fixe ton imprint sur Levski ou une PSS sûre (Alpha/Lambda/Theta) avant toute descente sur Nyx I, et évite PSS Delta (RRR HS et PvP permanent)."
+  avoid: "Acheter un vaisseau commun chez Teach's à Levski (+5 % plus cher qu'à Lorville) ou atterrir près d'un complexe hostile de Nyx I sans véhicule sol."
+externalTools:
+  - name: "Location Finder (Nyx)"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "CARTE NYX I"
+    desc: "Repérer les stations PSS, avant-postes, zones de minage et points d'intérêt de Nyx."
+    accent: "amber"
+  - name: "SCMiner"
+    url: "https://scminer.rocks/"
+    tag: "SAVRILIUM"
+    desc: "Localiser les gisements haute qualité (>900) dans Glaciem Ring, Keeger Belt et Nyx I."
+    accent: "emerald"
+  - name: "SCCrafter"
+    url: "https://sccrafter.com/"
+    tag: "BLUEPRINTS NYX"
+    desc: "Lister les schémas d'armures et composants droppés sur les contrats InterSec et Nyx."
+    accent: "cyan"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import BaseLink from '../../../components/BaseLink.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import HudCallout from '../../../components/HudCallout.astro';
+import Checklist from '../../../components/Checklist.astro';
+import Term from '../../../components/Term.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="SYSTÈME FRONTALIER" />
+  <HudBadge type="profit" label="GENESIS V5 & BLUEPRINTS" />
+  <HudBadge type="info" label="LEVSKI & NYX I" />
+</div>
+
+Troisième système jouable aux côtés de [Stanton](/univers/systeme-stanton/) et [Pyro](/univers/systeme-pyro-et-jump-points/), **Nyx** est un territoire indépendant au passé rebelle, articulé autour de la célèbre station astéroïdale **Levski** (sur *Delamar*), de la ceinture **Glaciem Ring**, des plateformes orbitales **PSS** et de la planète **Nyx I** (propulsée par le terrain **Genesis V5** en Alpha 5.0). Moins chaotique que Pyro mais nettement plus dangereux que Stanton, Nyx est la destination privilégiée pour le **minage qualité <Term id="Crafting" label="Crafting T0" />**, les **raids de flotte InterSec** et les **exclusivités Drake**.
+
+---
+
+## 1. Repères géographiques & stations clés de Nyx
+
+Contrairement à Stanton et ses grandes métropoles sécurisées, Nyx impose de choisir sa base avec discernement : certaines stations sont des refuges fiables, d'autres de véritables guet-apens techniques et PvP.
+
+| Lieu / Station | Rôle principal | Services & Spécificités Alpha 5.0 | Niveau de risque |
+| :--- | :--- | :--- | :--- |
+| **Levski (Delamar)** | Hub historique & base principale | Clinique (<Term id="Imprint" />), raffinerie, *Teach's Ship Shop* (exclusivités Drake comme l'*Ironclad*, mais **+5 %** sur les vaisseaux communs) | Modéré (surveillé localement) |
+| **Pyro Gateway (Nyx)** | Porte d'entrée depuis Pyro | Station calme pour ravitailler, réparer et réinitialiser ton respawn avant de t'enfoncer dans Nyx | Faible à modéré |
+| **PSS Alpha / Lambda / Theta** | Stations orbitales secondaires | Relais fiables pour <Term id="RRR" />, stock local et point de repli rapide au-dessus de Nyx I | Modéré |
+| **PSS Delta** | Zone chaude à éviter en solo | **RRR souvent en panne** en Alpha 5.0 + très forte activité PvP opportuniste | **Extrême** |
+| **Glaciem Ring & Keeger Belt** | Ceintures d'astéroïdes minières | Gisements majeurs de **Savrilium** et minerais haute qualité `>750–900+` (idéal <Term id="MOLE" label="ARGO MOLE" />) | Élevé (piraterie ciblée) |
+| **Nyx I (Surface Genesis V5)** | Planète frontalière accidentée | Sols calcaires minables partout, **Sadaryx** côtier, forêts/marais denses, défenses sol-air autour des sites hostiles | Élevé (aucun RRR au sol) |
+
+<HudCallout type="warn" title="Règle d'or avant toute descente sur Nyx I">
+  Il n'existe <strong>aucun service RRR (réparation/ravitaillement) fiable au sol sur Nyx I</strong>. Fixe impérativement ton <Term id="Imprint" /> à <strong>Levski</strong> ou sur une station <strong>PSS Alpha/Lambda/Theta</strong> avant de franchir l'atmosphère, et embarque toujours un véhicule terrestre adapté au biome visé.
+</HudCallout>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="REPÈRE 01"
+    title="Levski &amp; le Grand Barter"
+    subtitle="HUB HISTORIQUE SUR DELAMAR"
+    image="/images/img-levski-market.webp"
+    imageAlt="Intérieur du Grand Barter et des galeries minières de Levski"
+    verdict="BASE PRINCIPALE"
+    verdictTone="amber"
+  >
+    Creusée dans l'astéroïde <strong>Delamar</strong>, Levski rassemble clinique médicale, raffinerie, marché souterrain <em>Grand Barter</em> et <strong>Teach's Ship Shop</strong>. Idéale pour ancrer ton imprint avant d'explorer Nyx.
+  </VisualCard>
+
+  <VisualCard
+    step="REPÈRE 02"
+    title="Glaciem Ring &amp; Astéroïdes de Nyx"
+    subtitle="CEINTURE MINIÈRE HAUTE QUALITÉ"
+    image="/images/img-nyx-system.webp"
+    imageAlt="Champ d'astéroïdes dense de Glaciem Ring dans le système Nyx"
+    verdict="SAVRILIUM 900+"
+    verdictTone="cyan"
+  >
+    La ceinture dense de <strong>Glaciem Ring</strong> abrite les roches les plus recherchées pour le <em>Crafting T0</em>, mais sa visibilité réduite en fait aussi un terrain d'embuscade prisé des pirates.
+  </VisualCard>
+</div>
+
+---
+
+## 2. Quoi faire dans Nyx ? Les 4 boucles les plus rentables
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="BOUCLE 01"
+    title="Raids & Contrats InterSec"
+    subtitle="273K–493K SOLO · 2 À 2,88 M EN FLOTTE"
+    image="/images/img-idris.webp"
+    imageAlt="Opération de flotte InterSec dans le système Nyx"
+    verdict="BLUEPRINTS LOURDS"
+    verdictTone="amber"
+  >
+    Les contrats <strong>InterSec</strong> paient entre <strong>273k et 493k aUEC</strong> en solo vétéran tout en lootant des <strong>blueprints d'armures lourdes</strong>. En groupe/organisation, les raids capitaux (<em>Draw Out Maulers</em> à <strong>2,00 M</strong> et <em>TSG</em> à <strong>2,88 M</strong>) figurent au sommet du PvE Alpha 5.0.
+  </VisualCard>
+
+  <VisualCard
+    step="BOUCLE 02"
+    title="Minage Qualité Craft &amp; Recco Battaglia"
+    subtitle="SAVRILIUM · SADARYX · VAISSEAUX OFFERTS"
+    image="/images/img-mole.webp"
+    imageAlt="ARGO MOLE exploitant un astéroïde de Glaciem Ring"
+    verdict="QUALITÉ 900+"
+    verdictTone="emerald"
+  >
+    Dans <strong>Glaciem Ring</strong> et <strong>Keeger Belt</strong>, les roches de <strong>Savrilium</strong> (qualité <code>900+</code>) alimentent le marché <BaseLink href="/metiers/crafting-et-blueprints/">Crafting T0</BaseLink>. En parallèle, la réputation <em>Support the Miners</em> (<strong>Recco Battaglia</strong>) débloque gratuitement des variantes minières aux paliers <code>2 400</code> (Golem), <code>2 700</code> (Prospector) et <code>3 000</code> (MOLE).
+  </VisualCard>
+
+  <VisualCard
+    step="BOUCLE 03"
+    title="Exploration &amp; Terrain Genesis V5 (Nyx I)"
+    subtitle="FORÊTS · MARAIS · NEIGE · DÉFENSES SOL-AIR"
+    image="/images/img-carrack.webp"
+    imageAlt="Vaisseau d'exploration en approche des reliefs de Nyx I"
+    verdict="VÉHICULE SOL REQUIS"
+    verdictTone="cyan"
+  >
+    Le relief dense de <strong>Nyx I</strong> rend l'atterrissage direct impossible autour des complexes hostiles (tourelles AA et végétation épaisse). Pose-toi à 2–3 km hors portée et approche en <strong>Nox</strong> (forêts/marais) ou en châssis multi-roues <strong>Anvil HM6</strong> (Ballista, Centurion, Spartan) sur glace et neige.
+  </VisualCard>
+
+  <VisualCard
+    step="BOUCLE 04"
+    title="Exclusivités Teach's Ship Shop (Levski)"
+    subtitle="DRAKE IRONCLAD · PITBULL · MARCHÉ GRIS"
+    image="/images/img-caterpillar.webp"
+    imageAlt="Vaisseau industriel Drake amarré près de Levski"
+    verdict="+5 % SUR COMMUNS"
+    verdictTone="red"
+  >
+    Le concessionnaire historique <strong>Teach's Ship Shop</strong> propose des exclusivités Drake introuvables dans Stanton (notamment le <strong>Drake Ironclad</strong> à ~41,8 M aUEC). En revanche, n'y achète jamais un vaisseau vendu à Lorville : Levski applique une surtaxe d'environ <strong>+5 %</strong>.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Survivre à Nyx : erreurs classiques et réflexes d'expert
+
+- **Prépare ton carburant Quantum avant le Jump Point :** Vérifie toujours ta réserve d'hydrogène et de Quantum avant de quitter Pyro ou Stanton ; équipe un moteur Quantum équilibré en portée plutôt qu'un moteur militaire trop gourmand sur un petit chasseur.
+- **Évite les contrats Red Wind buggés sur Nyx I :** En Alpha 5.0, certains contrats *Red Wind* générés sur la surface de Nyx I souffrent de caisses absentes (voir [Résolution des Bugs Courants](/outils/resolution-bugs-courants/)). Privilégie les routes orbitales ou change de shard si l'objectif n'apparaît pas.
+- **Sécurise ton équipement Item Recovery T0 :** En zone contestée ou près de PSS Delta, ne reste jamais au sol en état *incapacitated* face à des joueurs hostiles — force le respawn (<Term id="Imprint" />) via `Backspace` pour préserver ton armure équipée.
+- **Centralise ton inventaire :** Comme *NikNax* reste capricieux entre les 3 systèmes, garde une seule station d'attache dans Nyx (Levski ou PSS Alpha) pour y stocker tes composants et blueprints.
+
+<HudAccordion title="Itinéraire conseillé pour un premier voyage Stanton → Nyx" tag="ITINÉRAIRE" tone="amber">
+  <ol>
+    <li>Depuis Stanton, prépare un vaisseau doté d'une bonne autonomie Quantum (ex. <em>Cutlass Black</em>, <em>Zeus</em>, <em>Corsair</em>, <em>Taurus</em>) et vérifie ta <BaseLink href="/outils/checklist-prevol/">Checklist Pré-vol</BaseLink>.</li>
+    <li>Traverse le <BaseLink href="/univers/systeme-pyro-et-jump-points/">Jump Point vers Pyro</BaseLink> puis enchaîne directement vers le <strong>Jump Point Nyx</strong> sans t'attarder aux abords des stations PvP.</li>
+    <li>Dès ton arrivée, fais escale à <strong>Pyro Gateway (Nyx)</strong> ou file à <strong>Levski</strong> pour enregistrer ton <em>imprint</em> médical et stocker un kit de secours.</li>
+  </ol>
+</HudAccordion>
+
+---
+
+## 4. Checklist Expédition Nyx
+
+<Checklist
+  id="checklist-univers-nyx"
+  title="Préparer son déploiement dans Nyx"
+  items={[
+    "Vaisseau équipé d'un moteur Quantum longue portée avec réservoirs Hydrogène & Quantum à 100 %",
+    "Imprint médical enregistré à Levski ou sur PSS Alpha / Lambda / Theta (jamais PSS Delta)",
+    "Véhicule terrestre adapté embarqué avant toute mission sur la surface de Nyx I (Genesis V5)",
+    "Armure adaptée + MedGun + 2 Cruz Lux en stock avant d'aborder un contrat InterSec ou un gisement Glaciem Ring",
+    "Prix vérifiés sur UEX Corp avant tout achat chez Teach's Ship Shop (+5 % sur les modèles communs)"
+  ]}
+/>

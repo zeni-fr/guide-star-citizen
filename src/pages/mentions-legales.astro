@@ -1,0 +1,84 @@
+---
+import MobiGlasLayout from '../layouts/MobiGlasLayout.astro';
+import {
+  withBase,
+  REPO_URL,
+  REPO_ISSUES_URL,
+  CONTACT_EMAIL,
+  contactMailto,
+  SITE_VERIFIED_LABEL,
+  GLOBAL_VERIFIED_DATE,
+} from '../utils/url';
+---
+
+<MobiGlasLayout
+  title="À propos & Mentions légales"
+  description="Mentions légales (LCEN), contact direct, hébergeur GitHub Pages, statut Fan Site Star Citizen non officiel, RGPD (zéro cookie) et suivi Alpha 5.0."
+>
+  <article class="hud-prose max-w-3xl mx-auto">
+    <div class="font-[var(--hud-font-mono)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text)] mb-2">
+      TRANSPARENCE &bull; LCEN &bull; FAN SITE COMMUNAUTAIRE
+    </div>
+    <h1>À propos &amp; Mentions légales</h1>
+
+    <h2 id="contact">1. Éditeur, Contact &amp; Hébergement (LCEN)</h2>
+    <ul>
+      <li><strong>Éditeur &amp; Responsable de publication :</strong> Projet communautaire francophone indépendant <strong>Compagnon Star Citizen</strong> (maintenu bénévolement sur le dépôt open-source <a href={REPO_URL} target="_blank" rel="noopener noreferrer">github.com/zeni-fr/guide-star-citizen</a>).</li>
+      <li><strong>Contact direct (sans compte GitHub) :</strong> <a href={contactMailto('[Compagnon SC] Contact / Signalement')}>{CONTACT_EMAIL}</a> — pour toute question, demande légale ou signalement d’erreur de patch.</li>
+      <li><strong>Signalement technique communautaire :</strong> tu peux aussi ouvrir un ticket public sur la <a href={REPO_ISSUES_URL} target="_blank" rel="noopener noreferrer">page Issues du dépôt GitHub</a>.</li>
+      <li><strong>Hébergement public :</strong> <strong>GitHub Pages</strong> — <em>GitHub, Inc.</em>, 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis (<a href="https://docs.github.com/fr/pages" target="_blank" rel="noopener noreferrer">docs.github.com/pages</a>).</li>
+      <li><strong>Mode hors-ligne / local :</strong> le guide peut également être exécuté en local sur la machine de l'utilisateur via le serveur statique intégré (<code>127.0.0.1:4321</code>), sans aucun transfert réseau.</li>
+    </ul>
+
+    <h2>2. Statut du site (Fan Site non officiel CIG)</h2>
+    <p>
+      <strong>Compagnon Star Citizen</strong> est un guide communautaire francophone indépendant, gratuit et sans publicité. Ce site n'est <strong>ni affilié, ni approuvé, ni sponsorisé</strong> par Cloud Imperium Games (CIG) ou Roberts Space Industries (RSI).
+    </p>
+    <p>
+      <em>Star Citizen&reg;</em>, <em>Squadron 42&reg;</em>, les noms de vaisseaux, planètes, factions ainsi que les illustrations de l'univers appartiennent exclusivement à <strong>Cloud Imperium Rights LLC</strong> et sont utilisés à titre informatif et communautaire dans le respect du <em>Star Citizen Fan Site Kit</em>.
+    </p>
+
+    <h2>3. Vie privée, cookies &amp; stockage local (RGPD)</h2>
+    <ul>
+      <li><strong>Zéro cookie publicitaire ou de suivi :</strong> le site n'utilise aucun traceur analytics tiers, aucun pixel publicitaire et aucun compte utilisateur.</li>
+      <li><strong>Stockage 100 % local (<code>localStorage</code>) :</strong> tes préférences (Mode Jeu <code>⚡</code>, fiches marquées maîtrisées dans le Carnet de Pilote, dernière fiche consultée et cases cochées des checklists) restent uniquement sur ton appareil et ne sont jamais transmises à un serveur.</li>
+      <li>Tu peux effacer ces données à tout moment via le bouton <em>Réinitialiser</em> du Carnet de Pilote ou les paramètres de ton navigateur.</li>
+    </ul>
+
+    <h2>4. Méthodologie &amp; Journal de mises à jour ({SITE_VERIFIED_LABEL})</h2>
+    <p>
+      Star Citizen évolue à chaque patch majeur. L'ensemble des fiches, raccourcis clavier, rendements aUEC et contournements de bugs de ce compagnon sont vérifiés pour la branche <strong>{SITE_VERIFIED_LABEL}</strong> (dernière vérification globale le <strong>{GLOBAL_VERIFIED_DATE}</strong>). En cas d'écart constaté après un correctif CIG, consulte le portail officiel{' '}
+      <a href="https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues" target="_blank" rel="noopener noreferrer">
+        RSI Known Issues
+      </a>{' '}
+      ou{' '}
+      <a href={contactMailto('[Compagnon SC] Correction fiche')}>
+        écris-nous par email
+      </a>{' '}
+      (ou sur{' '}
+      <a href={REPO_ISSUES_URL} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>).
+    </p>
+
+    <ul>
+      <li><strong>Alpha 5.0 LIVE :</strong> ajout des fiches dédiées <em>Système Nyx, Levski &amp; Nyx I</em> et <em>Secrets, Lieux Cachés &amp; Astuces d'Experts</em>, 7 pages Hubs thématiques, tableaux comparatifs, 4 schémas tactiques SVG, infobulles lexique et recherche plein texte complète.</li>
+      <li><strong>Dictionnaire 5.0 :</strong> 150 termes et acronymes vérifiés avec recherche instantanée, filtres par catégorie et liens directs vers les fiches.</li>
+    </ul>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={withBase('/')} class="hud-btn hud-btn--primary">
+        Retour à l'accueil &rarr;
+      </a>
+      <a href={withBase('/debuter/bienvenue-installation-et-fr/')} class="hud-btn">
+        Démarrer le guide (Étape 1)
+      </a>
+      <a href={contactMailto('[Compagnon SC] Feedback')} class="hud-btn">
+        Contacter par email
+      </a>
+      <a href={REPO_ISSUES_URL} target="_blank" rel="noopener noreferrer" class="hud-btn">
+        Signaler sur GitHub ↗
+      </a>
+    </div>
+  </article>
+</MobiGlasLayout>

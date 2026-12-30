@@ -1,10 +1,29 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection, render } from 'astro:content';
 import MobiGlasLayout from '../layouts/MobiGlasLayout.astro';
 import TldrStrip from '../components/TldrStrip.astro';
 import SectionIcon from '../components/SectionIcon.astro';
-import { ALL_GUIDE_PAGES, getSectionById, getSectionBySlug } from '../data/navigation';
+import ResponsiveTable from '../components/ResponsiveTable.astro';
+import BaseLink from '../components/BaseLink.astro';
+import {
+  ALL_GUIDE_PAGES,
+  getSectionById,
+  getSectionBySlug,
+  getRelatedPages,
+} from '../data/navigation';
 import { getExternalToolsForSection } from '../data/externalTools';
+import { GLOSSARY_ENTRIES } from '../data/glossaryTerms';
+import {
+  withBase,
+  computeReadingTime,
+  canonicalUrl,
+  formatIsoDate,
+  formatFrDate,
+  contactMailto,
+  REPO_ISSUES_URL,
+} from '../utils/url';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -19,75 +38,176 @@ export async function getStaticPaths() {
 const { doc } = Astro.props;
 const { Content, headings } = await render(doc);
 
+// Date de modification dynamique réelle (mtime du fichier source), bornée >= datePublished
+const datePublished = doc.data.datePublished ?? '2026-01-15';
+let dateModified = formatIsoDate(new Date());
+try {
+  const filePath = doc.filePath
+    ? path.resolve(doc.filePath)
+    : path.resolve('src/content/docs', `${doc.id}.mdx`);
+  if (fs.existsSync(filePath)) {
+    dateModified = formatIsoDate(fs.statSync(filePath).mtime);
+  }
+} catch {}
+if (dateModified < datePublished) {
+  dateModified = datePublished;
+}
+
 const sectionMeta = getSectionBySlug(doc.id) ?? getSectionById(doc.data.section);
-const sectionId = sectionMeta?.id ?? doc.data.section ?? (doc.id.includes('/') ? doc.id.split('/')[0] : undefined);
+const sectionId =
+  sectionMeta?.id ?? doc.data.section ?? (doc.id.includes('/') ? doc.id.split('/')[0] : undefined);
 const pageMeta = ALL_GUIDE_PAGES.find((p) => p.slug === doc.id);
 
 const bannerSrc = doc.data.banner ?? pageMeta?.banner ?? sectionMeta?.banner;
 const bannerAlt =
-  doc.data.bannerAlt ??
-  pageMeta?.bannerAlt ??
-  sectionMeta?.bannerAlt ??
-  doc.data.title;
+  doc.data.bannerAlt ?? pageMeta?.bannerAlt ?? sectionMeta?.bannerAlt ?? doc.data.title;
 
+const computedReadingTime = computeReadingTime(doc.body ?? '', doc.data.readingTime);
 const tocHeadings = headings.filter((h) => h.depth === 2);
+const hasToc = tocHeadings.length > 1;
+const isDictionary = doc.id === 'outils/dictionnaire-star-citizen';
 const externalTools =
   doc.data.externalTools && doc.data.externalTools.length > 0
     ? doc.data.externalTools
     : getExternalToolsForSection(sectionId);
-const showCockpitRail = doc.id !== 'test-da' && (tocHeadings.length > 0 || externalTools.length > 0);
+const showCockpitRail = hasToc || externalTools.length > 0 || Boolean(sectionMeta);
 const totalGuides = ALL_GUIDE_PAGES.length;
+const relatedPages = getRelatedPages(doc.id);
+const reportIssueUrl = `${REPO_ISSUES_URL}?title=${encodeURIComponent(`[Mise à jour] ${doc.data.title}`)}`;
+const reportEmailUrl = contactMailto(`[Mise à jour] ${doc.data.title}`);
+
+// Données structurées JSON-LD (TechArticle + Fil d'Ariane + DefinedTermSet complet)
+const pageCanonical = canonicalUrl(`/${doc.id}/`, Astro.site);
+const homeCanonical = canonicalUrl('/', Astro.site);
+const jsonLdSchemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: doc.data.title,
+    description: doc.data.description,
+    inLanguage: 'fr-FR',
+    url: pageCanonical,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': pageCanonical,
+    },
+    image: bannerSrc ? canonicalUrl(bannerSrc, Astro.site) : undefined,
+    datePublished,
+    dateModified,
+    ...(doc.data.difficulty ? { proficiencyLevel: doc.data.difficulty } : {}),
+    author: {
+      '@type': 'Organization',
+      name: 'Compagnon Star Citizen',
+      url: homeCanonical,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Compagnon Star Citizen',
+      url: homeCanonical,
+      logo: {
+        '@type': 'ImageObject',
+        url: canonicalUrl('/icon-512.png', Astro.site),
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: homeCanonical },
+      ...(sectionMeta
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: `${sectionMeta.code}. ${sectionMeta.title}`,
+              item: canonicalUrl(`/dossiers/${sectionMeta.hubSlug}/`, Astro.site),
+            },
+          ]
+        : []),
+      {
+        '@type': 'ListItem',
+        position: sectionMeta ? 3 : 2,
+        name: doc.data.title,
+        item: pageCanonical,
+      },
+    ],
+  },
+];
+
+if (isDictionary) {
+  jsonLdSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    name: 'Dictionnaire Star Citizen Alpha 5.0',
+    description: doc.data.description,
+    url: pageCanonical,
+    hasDefinedTerm: GLOSSARY_ENTRIES.map((entry) => ({
+      '@type': 'DefinedTerm',
+      name: entry.term,
+      description: entry.definition,
+    })),
+  });
+}
 ---
 
 <MobiGlasLayout
   title={doc.data.title}
+  seoTitle={doc.data.seoTitle}
   description={doc.data.description}
   theme={doc.data.theme}
   sectionId={sectionId}
   currentSlug={doc.id}
+  ogImage={bannerSrc}
+  ogImageAlt={bannerAlt}
+  ogType="article"
+  jsonLd={jsonLdSchemas}
 >
   {bannerSrc && (
-    <header class="relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] mb-6 min-h-[250px] sm:min-h-[320px] flex items-end shadow-[0_14px_38px_rgba(0,0,0,0.38)]">
+    <header class="relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] mb-4 sm:mb-6 min-h-[180px] sm:min-h-[285px] flex items-end shadow-[0_14px_38px_rgba(0,0,0,0.38)]">
       <img
-        src={bannerSrc}
+        src={withBase(bannerSrc)}
         alt={bannerAlt}
+        width="1600"
+        height="640"
         loading="eager"
         decoding="async"
         fetchpriority="high"
         class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-[#090E17] via-[#090E17]/55 to-transparent"
+        class="absolute inset-0 bg-gradient-to-t from-[#090E17] via-[#090E17]/65 to-transparent"
         aria-hidden="true"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-r from-[#090E17]/90 via-[#090E17]/35 to-transparent"
+        class="absolute inset-0 bg-gradient-to-r from-[#090E17]/92 via-[#090E17]/40 to-transparent"
         aria-hidden="true"
       />
-      <div class="relative z-10 w-full p-6 sm:p-8">
-        <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+      <div class="relative z-10 w-full p-4 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
           {sectionMeta && (
-            <span class="inline-flex items-center gap-1.5 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53]">
+            <a
+              href={withBase(`/dossiers/${sectionMeta.hubSlug}/`)}
+              class="inline-flex items-center gap-1.5 font-[var(--hud-font-sans)] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text,var(--hud-accent))] hover:text-white no-underline transition-colors"
+            >
               <SectionIcon section={sectionMeta.id} class="w-4 h-4 shrink-0" />
               <span>DOSSIER {sectionMeta.code} &bull; {sectionMeta.title}</span>
-            </span>
+            </a>
           )}
           {doc.data.difficulty && (
-            <span class="px-2.5 py-0.5 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E2E8F0]">
+            <span class="px-2 py-0.5 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E2E8F0]">
               {doc.data.difficulty}
             </span>
           )}
-          {doc.data.readingTime && (
-            <span class="px-2.5 py-0.5 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#94A3B8]">
-              {doc.data.readingTime}
-            </span>
-          )}
+          <span class="px-2 py-0.5 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#94A3B8]">
+            {computedReadingTime}
+          </span>
         </div>
-        <h1 class="font-[var(--hud-font-display)] text-3xl sm:text-5xl font-bold uppercase tracking-[0.02em] text-white leading-[1.04] m-0">
+        <h1 class="font-[var(--hud-font-display)] text-2xl sm:text-5xl font-bold uppercase tracking-[0.02em] text-white leading-[1.04] m-0">
           {doc.data.title}
         </h1>
         {doc.data.description && (
-          <p class="mt-2.5 max-w-3xl text-sm sm:text-base text-[#B5C1D3] leading-relaxed m-0">
+          <p class="mt-2 max-w-3xl text-xs sm:text-base text-[#CBD5E1] leading-relaxed m-0">
             {doc.data.description}
           </p>
         )}
@@ -103,18 +223,120 @@ const totalGuides = ALL_GUIDE_PAGES.length;
     />
   )}
 
+  {/* Barre rapide Mobile & Tablette (< xl) : Sommaire repliable (si > 1 titre) + Bouton Maîtrisée */}
+  {showCockpitRail && (
+    <div
+      class:list={[
+        'xl:hidden mb-5 rounded-[12px] bg-[#101725] border border-white/[0.08] p-3 flex flex-col sm:flex-row sm:items-center gap-2.5',
+        hasToc ? 'justify-between' : 'sm:justify-end',
+      ]}
+    >
+      {hasToc && (
+        <details class="group flex-1 min-w-0">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-[var(--hud-font-mono)] font-semibold uppercase tracking-wider text-[var(--hud-accent-text,var(--hud-accent))] select-none py-1.5 min-h-[44px]">
+            <span>☰ Sommaire de la fiche ({tocHeadings.length})</span>
+            <span class="text-[#8E9BB0] text-[10px] group-open:hidden">Dérouler</span>
+            <span class="text-[#8E9BB0] text-[10px] hidden group-open:inline">Replier</span>
+          </summary>
+          <ul class="mt-2 pt-2 border-t border-white/[0.07] space-y-1 m-0 p-0 list-none">
+            {tocHeadings.map((h) => (
+              <li>
+                <a
+                  href={`#${h.slug}`}
+                  class="block py-1.5 text-xs text-[#CBD5E1] hover:text-[var(--hud-accent-text,var(--hud-accent))] no-underline"
+                >
+                  &rarr; {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <button
+        type="button"
+        data-mastered-toggle={doc.id}
+        aria-pressed="false"
+        class="sc-mastered-btn shrink-0 min-h-[44px] px-3.5 py-2 rounded-lg text-[11px] font-[var(--hud-font-sans)] font-semibold uppercase tracking-[0.05em] border border-white/12 bg-white/[0.04] text-[#E2E8F0] hover:border-[var(--hud-border-strong,var(--hud-accent))] hover:text-white transition-all cursor-pointer"
+      >
+        ○ Marquer maîtrisée
+      </button>
+    </div>
+  )}
+
   <div class:list={[showCockpitRail && 'grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_310px] gap-8 items-start']}>
     <article class="hud-prose min-w-0">
       {!bannerSrc && <h1>{doc.data.title}</h1>}
-      <Content />
+      <Content components={{ table: ResponsiveTable, a: BaseLink }} />
+
+      {/* Bandeau de vérification & signalement de patch en fin de fiche */}
+      <div class="mt-8 rounded-[12px] bg-[#101725]/85 border border-white/[0.07] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-[var(--hud-font-mono)] text-[#8E9BB0]">
+        <span>
+          <span class="text-[#34D399]">●</span> Vérifié Alpha 5.0 LIVE &middot; Mis à jour le {formatFrDate(dateModified)}
+        </span>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a
+            href={reportEmailUrl}
+            class="text-[var(--hud-accent-text,var(--hud-accent))] hover:text-white no-underline py-1"
+          >
+            Signaler une erreur par email
+          </a>
+          <span class="text-white/20" aria-hidden="true">&bull;</span>
+          <a
+            href={reportIssueUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#CBD5E1] hover:text-white no-underline py-1"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      {/* Maillage interne thématique : Pour aller plus loin */}
+      {relatedPages.length > 0 && (
+        <section
+          aria-label="Fiches complémentaires recommandées"
+          class="mt-10 pt-6 border-t border-white/[0.08]"
+        >
+          <div class="font-[var(--hud-font-mono)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text,var(--hud-accent))] mb-3">
+            POUR ALLER PLUS LOIN &bull; FICHES LIÉES
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {relatedPages.map((rel) => {
+              const relSec = getSectionById(rel.section);
+              return (
+                <a
+                  href={withBase(`/${rel.slug}/`)}
+                  data-hud-theme={relSec?.theme ?? rel.theme}
+                  class="hud-card-link rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong,var(--hud-accent))] hover:bg-[#151F32] p-3.5 flex flex-col justify-between gap-2 no-underline transition-all"
+                >
+                  <div>
+                    {relSec && (
+                      <div class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[var(--hud-accent-text,var(--hud-accent))] mb-1">
+                        {relSec.code}. {relSec.shortTitle}
+                      </div>
+                    )}
+                    <div class="font-[var(--hud-font-display)] text-lg font-bold uppercase tracking-[0.02em] text-white leading-tight">
+                      {rel.title}
+                    </div>
+                  </div>
+                  <span class="font-[var(--hud-font-mono)] text-[11px] text-[#94A3B8]">
+                    Ouvrir la fiche &rarr;
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </article>
 
     {showCockpitRail && (
       <aside aria-label="Copilote de fiche" class="xl:sticky xl:top-24 space-y-4">
-        {/* Mini-sommaire interactif */}
-        {tocHeadings.length > 0 && (
-          <nav aria-label="Plan de la fiche" class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
-            <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53] mb-3">
+        {/* Mini-sommaire interactif (uniquement si >= 2 sections h2) */}
+        {hasToc && (
+          <nav aria-label="Plan de la fiche" class="hidden xl:block rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
+            <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text,var(--hud-accent))] mb-3">
               SOMMAIRE DE LA FICHE
             </div>
             <ul class="space-y-1 m-0 p-0 list-none" data-toc-list>
@@ -123,7 +345,7 @@ const totalGuides = ALL_GUIDE_PAGES.length;
                   <a
                     href={`#${h.slug}`}
                     data-toc-link={h.slug}
-                    class="block px-3 py-1.5 rounded-lg text-xs text-[#B5C1D3] hover:text-white hover:bg-white/[0.05] border-l-2 border-transparent transition-colors no-underline"
+                    class="sc-toc-link block px-3 py-1.5 rounded-lg text-xs text-[#B5C1D3] hover:text-white hover:bg-white/[0.05] border-l-2 border-transparent transition-colors no-underline"
                   >
                     {h.text}
                   </a>
@@ -136,7 +358,7 @@ const totalGuides = ALL_GUIDE_PAGES.length;
         {/* Progression Pilote (localStorage) */}
         <div class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53]">
+            <span class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text,var(--hud-accent))]">
               CARNET DE PILOTE
             </span>
             <span
@@ -151,16 +373,27 @@ const totalGuides = ALL_GUIDE_PAGES.length;
             type="button"
             data-mastered-toggle={doc.id}
             aria-pressed="false"
-            class="w-full px-3.5 py-2.5 rounded-lg text-xs font-[var(--hud-font-sans)] font-semibold uppercase tracking-[0.06em] border border-white/12 bg-white/[0.04] text-[#E2E8F0] hover:border-[#E5BE53]/50 hover:text-white transition-all cursor-pointer"
+            class="sc-mastered-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-lg text-xs font-[var(--hud-font-sans)] font-semibold uppercase tracking-[0.06em] border border-white/12 bg-white/[0.04] text-[#E2E8F0] hover:border-[var(--hud-border-strong,var(--hud-accent))] hover:text-white transition-all cursor-pointer"
           >
             ○ Marquer cette fiche maîtrisée
           </button>
+          <div class="mt-3 pt-3 border-t border-white/[0.07] flex items-center justify-between text-[11px] font-[var(--hud-font-mono)] text-[#8E9BB0]">
+            <span class="text-[#34D399]">● Alpha 5.0 · {formatFrDate(dateModified)}</span>
+            {!isDictionary && (
+              <a
+                href={withBase('/outils/dictionnaire-star-citizen/')}
+                class="text-[#CBD5E1] hover:text-[var(--hud-accent-text,var(--hud-accent))] no-underline transition-colors"
+              >
+                Dico &rarr;
+              </a>
+            )}
+          </div>
         </div>
 
         {/* Outils externes Star Citizen contextuels */}
         {externalTools.length > 0 && (
           <section aria-label="Sites et outils Star Citizen utiles" class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4">
-            <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53] mb-3">
+            <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text,var(--hud-accent))] mb-3">
               RESSOURCES EXTERNES
             </div>
             <div class="space-y-2.5">
@@ -169,15 +402,17 @@ const totalGuides = ALL_GUIDE_PAGES.length;
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="block p-3 rounded-lg bg-[#090E17]/75 border border-white/[0.07] hover:bg-[#151F32] hover:border-[#E5BE53]/40 transition-all no-underline"
+                  data-hud-theme={tool.accent}
+                  class="block p-3 rounded-lg bg-[#090E17]/75 border border-white/[0.07] hover:bg-[#151F32] hover:border-[var(--hud-border-strong,var(--hud-accent))] transition-all no-underline"
                 >
-                  <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="font-[var(--hud-font-display)] text-[15px] font-bold uppercase tracking-[0.03em] text-white">
-                      {tool.name} ↗
+                  <div class="font-[var(--hud-font-mono)] text-[9.5px] uppercase tracking-[0.12em] text-[var(--hud-accent-text,var(--hud-accent))] mb-0.5">
+                    {tool.tag}
+                  </div>
+                  <div class="flex items-baseline justify-between gap-1.5 mb-1">
+                    <span class="font-[var(--hud-font-display)] text-[15.5px] font-bold uppercase tracking-[0.03em] text-white leading-snug">
+                      {tool.name}
                     </span>
-                    <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#E5BE53]">
-                      {tool.tag}
-                    </span>
+                    <span class="shrink-0 text-xs text-[var(--hud-accent)]" aria-hidden="true">↗</span>
                   </div>
                   <p class="text-[11px] text-[#8E9BB0] leading-snug m-0">
                     {tool.desc}
@@ -192,9 +427,31 @@ const totalGuides = ALL_GUIDE_PAGES.length;
   </div>
 </MobiGlasLayout>
 
+<style>
+  .sc-toc-link.is-active {
+    border-left-color: var(--hud-accent);
+    background-color: var(--hud-accent-soft);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .sc-mastered-btn[aria-pressed='true'] {
+    background-color: var(--hud-accent);
+    border-color: var(--hud-accent);
+    color: var(--hud-accent-contrast, #081018);
+  }
+</style>
+
 <script>
+  let cleanupTocScroll: (() => void) | null = null;
+
   function initCockpitRail() {
-    // 1. Surlignage actif du mini-sommaire au scroll
+    if (cleanupTocScroll) {
+      cleanupTocScroll();
+      cleanupTocScroll = null;
+    }
+
+    // 1. Surlignage actif du mini-sommaire au scroll via requestAnimationFrame
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
     if (tocLinks.length > 0) {
       const headings = tocLinks
@@ -204,33 +461,59 @@ const totalGuides = ALL_GUIDE_PAGES.length;
       const setActive = (slug: string) => {
         tocLinks.forEach((link) => {
           const isCur = link.dataset.tocLink === slug;
-          link.classList.toggle('border-[#E5BE53]', isCur);
-          link.classList.toggle('bg-[#E5BE53]/10', isCur);
-          link.classList.toggle('text-white', isCur);
-          link.classList.toggle('font-semibold', isCur);
+          link.classList.toggle('is-active', isCur);
           link.classList.toggle('border-transparent', !isCur);
         });
       };
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.find((e) => e.isIntersecting);
-          if (visible?.target.id) setActive(visible.target.id);
-        },
-        { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
-      );
-      headings.forEach((h) => observer.observe(h));
-      if (headings[0]?.id) setActive(headings[0].id);
+      let rafId = 0;
+      const updateActiveToc = () => {
+        rafId = 0;
+        if (headings.length === 0) return;
+        const atBottom =
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          const last = headings[headings.length - 1];
+          if (last?.id) setActive(last.id);
+          return;
+        }
+        const threshold = 140;
+        let active = headings[0];
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= threshold) {
+            active = h;
+          }
+        }
+        if (active?.id) setActive(active.id);
+      };
+
+      const onScroll = () => {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(updateActiveToc);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateActiveToc();
+
+      const teardown = () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      };
+      cleanupTocScroll = teardown;
+      window.addEventListener('pagehide', teardown, { once: true });
     }
 
-    // 2. Bouton "Fiche maîtrisée" sauvegardé en localStorage
+    // 2. Boutons "Fiche maîtrisée" (mobile + desktop synchronisés)
     const STORAGE_KEY = 'sc-guide-mastered-v1';
-    const btn = document.querySelector<HTMLButtonElement>('[data-mastered-toggle]');
-    const counter = document.querySelector<HTMLElement>('[data-mastered-count]');
-    if (!btn || btn.dataset.masteredBound === 'true') return;
-    btn.dataset.masteredBound = 'true';
+    const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mastered-toggle]'));
+    const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-mastered-count]'));
+    if (btns.length === 0) return;
 
-    const slug = btn.dataset.masteredToggle || '';
     const loadSet = (): Set<string> => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -240,29 +523,41 @@ const totalGuides = ALL_GUIDE_PAGES.length;
       }
     };
 
-    const renderState = () => {
+    const renderAll = () => {
       const mastered = loadSet();
-      const isDone = mastered.has(slug);
-      btn.setAttribute('aria-pressed', String(isDone));
-      btn.textContent = isDone ? '✓ Fiche maîtrisée' : '○ Marquer cette fiche maîtrisée';
-      btn.classList.toggle('bg-[#E5BE53]', isDone);
-      btn.classList.toggle('border-[#E5BE53]', isDone);
-      btn.classList.toggle('text-[#0B111C]', isDone);
-      if (counter) {
-        counter.textContent = `${mastered.size}/${counter.dataset.total || '36'}`;
-      }
+      btns.forEach((btn) => {
+        const slug = btn.dataset.masteredToggle || '';
+        const isDone = mastered.has(slug);
+        btn.setAttribute('aria-pressed', String(isDone));
+        btn.textContent = isDone ? '✓ Fiche maîtrisée' : '○ Marquer cette fiche maîtrisée';
+      });
+      counters.forEach((counter) => {
+        counter.textContent = `${mastered.size}/${counter.dataset.total || '41'}`;
+      });
     };
 
-    renderState();
-    btn.addEventListener('click', () => {
-      const mastered = loadSet();
-      if (mastered.has(slug)) mastered.delete(slug);
-      else mastered.add(slug);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered]));
-      } catch {}
-      renderState();
+    renderAll();
+
+    btns.forEach((btn) => {
+      if (btn.dataset.masteredBound === 'true') return;
+      btn.dataset.masteredBound = 'true';
+      const slug = btn.dataset.masteredToggle || '';
+      btn.addEventListener('click', () => {
+        const mastered = loadSet();
+        if (mastered.has(slug)) mastered.delete(slug);
+        else mastered.add(slug);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered]));
+        } catch {}
+        renderAll();
+        window.dispatchEvent(new CustomEvent('sc-mastered-updated'));
+      });
     });
+
+    if (!(window as unknown as { __scMasteredListener?: boolean }).__scMasteredListener) {
+      (window as unknown as { __scMasteredListener?: boolean }).__scMasteredListener = true;
+      window.addEventListener('sc-mastered-updated', renderAll);
+    }
   }
 
   initCockpitRail();

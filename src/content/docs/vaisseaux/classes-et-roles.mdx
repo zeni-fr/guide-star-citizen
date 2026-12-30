@@ -1,0 +1,306 @@
+---
+title: "Classes & Rôles"
+description: "Comprends les grands rôles de vaisseaux en Alpha 5.0 LIVE : refonte du TTK, survie des chasseurs moyens/lourds, capitaux et choix de ton châssis."
+section: "04-vaisseaux"
+theme: "cyan"
+order: 1
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-hangar.webp"
+bannerAlt: "Vaisseaux spatiaux stationnés dans un hangar Star Citizen"
+tldr:
+  goal: "Identifier rapidement quelle classe de vaisseau correspond à ton gameplay et à l'équilibrage Alpha 5.0."
+  keyAction: "Compare les rôles ci-dessous, puis vérifie les dimensions exactes (hangars/soutes) et stats à jour sur Erkul ou SPViewer."
+  avoid: "Juger un chasseur léger sur d'anciennes stats : en 5.0, le TTK léger baisse tandis que les Medium, Heavy et Capitaux encaissent beaucoup mieux."
+externalTools:
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "STATS & VOL"
+    desc: "Comparer les performances de vol, HP, armure et dimensions exactes de chaque vaisseau."
+    accent: "cyan"
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "LOADOUTS"
+    desc: "Inspecter les emplacements d'armes, de tourelles et de composants de 290+ châssis."
+    accent: "emerald"
+  - name: "Hangar.link"
+    url: "https://hangar.link/"
+    tag: "FLOTTE"
+    desc: "Visualiser la taille relative des vaisseaux côte à côte et planifier ta flotte."
+    accent: "amber"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="REFONTE TTK" />
+  <HudBadge type="profit" label="296+ CHÂSSIS" />
+</div>
+
+Plus de **296 vaisseaux et véhicules** peuplent le Verse (avec de nouveaux venus en 5.0 comme l'**Origin M60**, le **MISC Pelican** ou le **Raptor**). Pas besoin d'apprendre un tableau de 300 lignes : l'Alpha 5.0 suit une logique simple — les **duels légers sont plus nerveux**, tandis que les **coques moyennes, lourdes et capitales** deviennent de vrais navires endurants.
+
+---
+
+## 1. Quel rôle veux-tu jouer dans le Verse ?
+
+Clique sur ton style de jeu pour découvrir les classes et vaisseaux phares :
+
+<ProfileSwitcher
+  id="ship-class-selector"
+  label="Choisis ton style de jeu"
+  options={[
+    {
+      id: "combat",
+      eyebrow: "COMBAT // REFONTE TTK",
+      label: "Chasseurs & Bombardiers",
+      hint: "Light, Medium, Heavy Fighters et Stealth.",
+      accent: "red",
+    },
+    {
+      id: "multi",
+      eyebrow: "POLYVALENT // SOLO & DUO",
+      label: "Starters, Daily & Cargo",
+      hint: "Faire un peu de tout ou transporter en masse.",
+      accent: "cyan",
+    },
+    {
+      id: "indus",
+      eyebrow: "MÉTIERS & FLOTTE",
+      label: "Industriel, Médical & Capital",
+      hint: "Minage, Salvage, Refuel et navires amiraux.",
+      accent: "emerald",
+    },
+  ]}
+>
+  {/* PANNEAU COMBAT */}
+  <div data-switcher-panel="combat">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Light Fighters &amp; Intercepteurs"
+        subtitle="GLADIUS · ARROW · BUCCANEER · M50 / M60"
+        image="/images/img-gladius.webp"
+        imageAlt="Aegis Gladius chasseur léger en vol"
+        verdict="AGILITÉ PURE"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>Idéal pour le 1v1</strong> et l'escorte rapide à faible coût d'entretien.</li>
+          <li><strong>Alpha 5.0</strong> : légère baisse d'armure (~-8 %) qui raccourcit le TTK — l'esquive et le placement sont rois.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Medium Fighters"
+        subtitle="HORNET MK II · SABRE · STINGRAY"
+        image="/images/img-sabre.webp"
+        imageAlt="Aegis Sabre chasseur moyen furtif"
+        verdict="GRANDS GAGNANTS 5.0"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Gros gain d'armure</strong> en 5.0 (~+21 %, ex. Stingray passé à près de 8 000 HP).</li>
+          <li>Le meilleur équilibre entre maniabilité, puissance de feu et furtivité.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Heavy Fighters"
+        subtitle="F8C LIGHTNING · VANGUARD · GUARDIAN · ARES"
+        image="/images/img-f8c.webp"
+        imageAlt="Anvil F8C Lightning chasseur lourd"
+        verdict="~22 000 HP"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Encaisse l'attrition</strong> : la majorité des chasseurs lourds tournent autour de <code>~22 000 HP</code> en 5.0.</li>
+          <li>Parfaits pour les primes lourdes (VHRT/ERT) et la chasse aux corvettes.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Bombardiers &amp; Furtifs"
+        subtitle="ECLIPSE · A1 SPIRIT · A2 HERCULES"
+        image="/images/img-eclipse.webp"
+        imageAlt="Aegis Eclipse bombardier furtif"
+        verdict="FRAPPE LOURDE"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Torpilles &amp; bombes</strong> : racks de bombes S3/S10 (et 30×S3 pour les Hercules) ajoutés en boutiques PU en 5.0.</li>
+          <li>Spécialisés dans la destruction rapide de cibles capitales ou au sol.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU MULTI-ROLE & CARGO */}
+  <div data-switcher-panel="multi" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Starters &amp; Snubs"
+        subtitle="AVENGER TITAN · CUTTER · INTREPID · SALVATION · GOLEM"
+        image="/images/banner-starter-avenger-titan.webp"
+        imageAlt="Aegis Avenger Titan vaisseau starter polyvalent"
+        verdict="PREMIER PAS"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Apparition ultra rapide</strong> et coût dérisoire pour découvrir toutes les boucles.</li>
+          <li>Le <strong>Salvation</strong> (Salvage) et le <strong>Golem</strong> (Mining) ouvrent l'industrie dès le palier starter ; le <strong>MPUV</strong> passe à <code>4 SCU</code> en 5.0.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Multi-Role / Daily Drivers"
+        subtitle="CUTLASS BLACK · CLIPPER · ZEUS · CORSAIR · TAURUS"
+        image="/images/img-cutlass.webp"
+        imageAlt="Drake Cutlass Black vaisseau multi-rôle polyvalent"
+        verdict="CŒUR DE FLOTTE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Un seul vaisseau pour tout faire</strong> : combat PvE, hauling moyen, transport de rover et bunkers.</li>
+          <li><strong>Nouveauté 5.0</strong> : le <em>Drake Clipper</em> (12 SCU, lit T3) active son fabricateur embarqué.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Freight &amp; Cargo Lourd"
+        subtitle="HULL A · RAFT · CATERPILLAR · C2 HERCULES · HULL C · IRONCLAD"
+        image="/images/img-c2-hercules.webp"
+        imageAlt="Crusader C2 Hercules cargo lourd"
+        verdict="GROS PROFITS"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Hauling de masse</strong> et transport de véhicules blindés.</li>
+          <li><strong>QD S2 à S3</strong> pour traverser Stanton, Pyro et Nyx sans escale ; le <em>Drake Ironclad</em> est dispo à Levski.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Exploration &amp; Gunships Moyens"
+        subtitle="ZEUS ES · CORSAIR · CONSTELLATION ANDROMEDA"
+        image="/images/img-corsair.webp"
+        imageAlt="Drake Corsair vaisseau d'exploration armé"
+        verdict="SOLO / DUO"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Grosse autonomie Quantum</strong> et puissance de feu frontale redoutable pour les missions ERT.</li>
+          <li>Espace de vie complet pour jouer à 2 ou 3 amis confortablement.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU INDUSTRIEL & CAPITAL */}
+  <div data-switcher-panel="indus" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Industriel : Mining, Salvage &amp; Refuel"
+        subtitle="PROSPECTOR · MOLE · VULTURE · RECLAIMER · STARLITE"
+        image="/images/img-prospector.webp"
+        imageAlt="MISC Prospector vaisseau de minage solo"
+        verdict="AUEC / HEURE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Minage &amp; Salvage</strong> : <em>Prospector</em> et <em>Vulture</em> dominent en solo ; le <em>Gatac Hyūn</em> joue le bi-rôle.</li>
+          <li><strong>Alpha 5.0</strong> : <em>Refueling 2.0</em> actif (<em>MISC Starlite</em>) et raffinage des matériaux de salvage en <strong>CMAT</strong>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Médical &amp; Support"
+        subtitle="C8R PISCES · CUTLASS RED · APOLLO · LIBERATOR"
+        image="/images/img-cutlass-red.webp"
+        imageAlt="Drake Cutlass Red vaisseau de soutien médical"
+        verdict="RESPAWN MOBILE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Lits T3 à T1</strong> avec respawn mobile (tant que tu embarques du MedGel).</li>
+          <li>L'<strong>Anvil Liberator</strong> transporte chasseurs et véhicules d'un système à l'autre.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Sub-Capital &amp; Corvettes"
+        subtitle="HAMMERHEAD · PERSEUS · CARRACK"
+        image="/images/img-carrack.webp"
+        imageAlt="Anvil Carrack vaisseau d'exploration sub-capital"
+        verdict="MULTI-ÉQUIPAGE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Contrôle de zone</strong> et appui-feu grâce aux tourelles lourdes (<em>Hammerhead</em> en Gold Standard intérieur).</li>
+          <li>Le <strong>Carrack</strong> dispose des services de hangar actifs (réparation/carburant/munitions pour son snub).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Navires Capitaux"
+        subtitle="POLARIS · 890 JUMP · IDRIS-P / IDRIS-M"
+        image="/images/img-polaris.webp"
+        imageAlt="RSI Polaris corvette capitale"
+        verdict="BOUCLIERS +200–300 %"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Forteresses mobiles</strong> : boucliers boostés de <strong>+200 à +300 %</strong> en 5.0 et services de hangar opérationnels.</li>
+          <li><strong>Point faible 5.0</strong> : les contre-mesures des Idris ont été réduites d'environ <strong>90 %</strong> face aux torpilles.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Les 3 notions clés à connaître en Alpha 5.0
+
+<HudAccordion title="Modèle de vol SCM / NAV &amp; vitesses atmosphériques" tag="VOL 5.0" tone="cyan">
+  Le vol reste divisé entre <strong>SCM</strong> (boucliers et armes actifs) et <strong>NAV</strong> (vitesse max + Quantum Travel). Un correctif 5.0 a rétabli des vitesses atmosphériques élevées : même les grands vaisseaux quittent l'atmosphère beaucoup plus vite qu'avant. Pense à ta <em>Flight Suit</em> pour encaisser les G-Forces !
+</HudAccordion>
+
+<HudAccordion title="Les 3 types de tourelles (Manned, Remote, PDC)" tag="ARMEMENT" tone="amber">
+  <ul>
+    <li><strong>Manned</strong> : un joueur s'assoit physiquement dans la tourelle.</li>
+    <li><strong>Remote</strong> : pilotée à distance depuis une console de passerelle.</li>
+    <li><strong>PDC (Point Defense Cannons)</strong> : tourelles automatiques qui interceptent missiles et petits chasseurs sur les gros navires.</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Comment vérifier si un véhicule rentre dans ma soute ?" tag="OUTILS" tone="emerald">
+  Les cotes métriques changent souvent entre patchs : ne devine pas ! Ouvre <strong>SPViewer</strong> ou <strong>Hangar.link</strong> (dans le rail de droite) pour comparer visuellement les dimensions avant d'acheter un snub ou un rover.
+</HudAccordion>
+
+---
+
+## 3. Checklist avant de choisir ton prochain vaisseau
+
+<Checklist
+  id="checklist-vaisseaux-classes"
+  title="Bien choisir sa classe de vaisseau"
+  items={[
+    "Définir ta boucle principale (Combat, Polyvalent, Cargo ou Industriel)",
+    "Vérifier si le vaisseau est pilotable efficacement en solo ou pensé pour du multi-équipage",
+    "Consulter SPViewer / Erkul pour confirmer les stats 5.0 (HP, soute SCU, taille du Quantum Drive)",
+    "Tester le vaisseau en location (~2,5 % du prix pour 24 h) avant de l'acheter en aUEC"
+  ]}
+/>

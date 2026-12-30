@@ -1,41 +1,143 @@
 ---
 /**
- * Checklist.astro — Bloc Récapitulatif visuel « À retenir » (style Origin Systems).
+ * Checklist.astro — Checklist interactive avec cases à cocher réelles,
+ * compteur de complétion et persistance localStorage par identifiant.
  */
+import { pad2 } from '../utils/url';
+
 interface Props {
   id: string;
   title?: string;
   items: string[];
 }
 
-const { id, title = 'Récapitulatif à retenir', items } = Astro.props;
-const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
+const { id, title = 'Checklist à valider', items } = Astro.props;
 ---
 
-<section class="hud-recap" id={id} aria-labelledby={`${id}-title`}>
+<section
+  class="hud-recap"
+  id={id}
+  data-checklist-root={id}
+  data-checklist-total={items.length}
+  aria-labelledby={`${id}-title`}
+>
   <header class="hud-recap__header">
     <div>
-      <span class="hud-recap__eyebrow">RÉCAP EXPRESS &bull; À RETENIR</span>
-      <h3 class="hud-recap__title" id={`${id}-title`}>{displayTitle}</h3>
+      <span class="hud-recap__eyebrow">CHECKLIST INTERACTIVE &bull; SAUVEGARDE LOCALE</span>
+      <h3 class="hud-recap__title" id={`${id}-title`}>{title}</h3>
     </div>
-    <span class="hud-recap__badge">{items.length} POINTS CLÉS</span>
+    <div class="flex items-center gap-2">
+      <span class="hud-recap__badge" data-checklist-progress>
+        0 / {items.length} VALIDÉS
+      </span>
+      <button
+        type="button"
+        data-checklist-reset
+        hidden
+        class="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/12 text-[10px] font-[var(--hud-font-mono)] uppercase tracking-wider text-[#94A3B8] hover:text-white cursor-pointer transition-colors"
+      >
+        Reset
+      </button>
+    </div>
   </header>
 
   <ol class="hud-recap__grid">
-    {items.map((item, idx) => (
-      <li class="hud-recap__item">
-        <span class="hud-recap__num">0{idx + 1}</span>
-        <span class="hud-recap__text">{item}</span>
-      </li>
-    ))}
+    {items.map((item, idx) => {
+      const inputId = `${id}-item-${idx}`;
+      return (
+        <li class="hud-recap__li">
+          <label for={inputId} class="hud-recap__item">
+            <input
+              id={inputId}
+              type="checkbox"
+              data-checklist-box={idx}
+              class="hud-recap__checkbox"
+            />
+            <span class="hud-recap__num">{pad2(idx + 1)}</span>
+            <span class="hud-recap__text">{item}</span>
+          </label>
+        </li>
+      );
+    })}
   </ol>
 </section>
+
+<script>
+  function initChecklists() {
+    document.querySelectorAll<HTMLElement>('[data-checklist-root]').forEach((root) => {
+      if (root.dataset.checklistBound === 'true') return;
+      root.dataset.checklistBound = 'true';
+
+      const id = root.dataset.checklistRoot || 'default';
+      const storageKey = `sc-guide-checklist-v1:${id}`;
+      const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('[data-checklist-box]'));
+      const progressEl = root.querySelector<HTMLElement>('[data-checklist-progress]');
+      const resetBtn = root.querySelector<HTMLButtonElement>('[data-checklist-reset]');
+      const total = boxes.length;
+
+      const loadChecked = (): number[] => {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      };
+
+      const saveChecked = () => {
+        const checkedIndexes = boxes
+          .filter((b) => b.checked)
+          .map((b) => Number(b.dataset.checklistBox));
+        try {
+          if (checkedIndexes.length === 0) localStorage.removeItem(storageKey);
+          else localStorage.setItem(storageKey, JSON.stringify(checkedIndexes));
+        } catch {}
+      };
+
+      const syncUi = () => {
+        const done = boxes.filter((b) => b.checked).length;
+        const complete = done === total && total > 0;
+        if (progressEl) {
+          progressEl.textContent = complete
+            ? `${done} / ${total} TERMINÉ ✓`
+            : `${done} / ${total} VALIDÉS`;
+          progressEl.classList.toggle('is-complete', complete);
+        }
+        if (resetBtn) resetBtn.hidden = done === 0;
+      };
+
+      const saved = new Set(loadChecked());
+      boxes.forEach((box) => {
+        const idx = Number(box.dataset.checklistBox);
+        box.checked = saved.has(idx);
+        box.addEventListener('change', () => {
+          saveChecked();
+          syncUi();
+        });
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        boxes.forEach((box) => {
+          box.checked = false;
+        });
+        saveChecked();
+        syncUi();
+      });
+
+      syncUi();
+    });
+  }
+
+  initChecklists();
+  document.addEventListener('astro:page-load', initChecklists);
+</script>
 
 <style>
   .hud-recap {
     background: #101725;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 3px solid #E5BE53;
+    border-left: 3px solid var(--hud-accent);
     border-radius: 14px;
     padding: 1.25rem 1.4rem;
     margin-block: 1.6rem;
@@ -60,7 +162,7 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #E5BE53;
+    color: var(--hud-accent-text);
     margin-bottom: 0.2rem;
   }
 
@@ -78,11 +180,18 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: #E5BE53;
-    background: rgba(229, 190, 83, 0.12);
-    border: 1px solid rgba(229, 190, 83, 0.35);
+    color: var(--hud-accent-text);
+    background: var(--hud-accent-soft);
+    border: 1px solid var(--hud-border-strong);
     border-radius: 6px;
     padding: 0.25rem 0.65rem;
+    transition: all 180ms ease;
+  }
+
+  .hud-recap__badge.is-complete {
+    color: #34D399;
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.5);
   }
 
   .hud-recap__grid {
@@ -100,33 +209,100 @@ const displayTitle = title.replace(/^checklist\s*/i, 'Récap — ');
     }
   }
 
+  .hud-recap__li {
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
   .hud-recap__item {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    margin: 0 !important;
+    gap: 0.7rem;
     padding: 0.8rem 0.95rem;
-    background: rgba(9, 14, 23, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(9, 14, 23, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+    height: 100%;
+  }
+
+  .hud-recap__item:hover {
+    border-color: var(--hud-border-strong);
+    background: rgba(16, 23, 37, 0.95);
+  }
+
+  .hud-recap__item:has(.hud-recap__checkbox:checked) {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .hud-recap__checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.14rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--hud-border-strong);
+    background: #090E17;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .hud-recap__checkbox:focus-visible {
+    outline: 2px solid var(--hud-accent-text);
+    outline-offset: 2px;
+  }
+
+  .hud-recap__checkbox:checked {
+    background: #10B981;
+    border-color: #10B981;
+  }
+
+  .hud-recap__checkbox:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border: solid #081018;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
   }
 
   .hud-recap__num {
     flex-shrink: 0;
     font-family: var(--hud-font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    color: #0B111C;
-    background: #E5BE53;
+    color: var(--hud-accent-contrast);
+    background: var(--hud-accent);
     border-radius: 5px;
-    padding: 0.15rem 0.45rem;
+    padding: 0.15rem 0.42rem;
     line-height: 1.3;
     margin-top: 0.1rem;
+    transition: background-color 150ms ease;
+  }
+
+  .hud-recap__item:has(.hud-recap__checkbox:checked) .hud-recap__num {
+    background: #10B981;
   }
 
   .hud-recap__text {
     color: #CBD5E1;
     font-size: 0.9rem;
     line-height: 1.5;
+    transition: color 150ms ease;
+  }
+
+  .hud-recap__item:has(.hud-recap__checkbox:checked) .hud-recap__text {
+    color: #94A3B8;
+    text-decoration: line-through;
+    text-decoration-color: rgba(16, 185, 129, 0.55);
   }
 </style>

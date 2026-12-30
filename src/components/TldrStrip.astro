@@ -13,10 +13,10 @@ const { goal, keyAction, avoid } = Astro.props;
 
 <section
   aria-label="L'essentiel en 10 secondes"
-  class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4 sm:p-5 mb-6 shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
+  class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-3.5 sm:p-5 mb-5 sm:mb-6 shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
 >
-  <div class="flex items-center justify-between gap-2 mb-3.5">
-    <span class="font-[var(--hud-font-sans)] text-[11px] uppercase tracking-[0.14em] text-[#E5BE53] font-semibold">
+  <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3.5">
+    <span class="font-[var(--hud-font-sans)] text-[11px] uppercase tracking-[0.14em] text-[var(--hud-accent-text)] font-semibold">
       BRIEFING 10 SECONDES
     </span>
     <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#8E9BB0]">
@@ -24,30 +24,30 @@ const { goal, keyAction, avoid } = Astro.props;
     </span>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-    <div class="rounded-[10px] bg-[#090E17]/75 border border-white/[0.07] border-l-2 border-l-[#38BDF8] p-3.5">
-      <div class="flex items-center gap-2 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#38BDF8] mb-1.5">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3.5">
+    <div class="rounded-[10px] bg-[#090E17]/75 border border-white/[0.07] border-l-2 border-l-[#38BDF8] p-2.5 sm:p-3.5">
+      <div class="flex items-center gap-2 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#38BDF8] mb-1">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="12" r="3" />
         </svg>
         <span>Objectif</span>
       </div>
-      <p class="text-xs sm:text-[13px] text-[#CBD5E1] leading-relaxed m-0">{goal}</p>
+      <p class="text-xs sm:text-[13px] text-[#CBD5E1] leading-snug sm:leading-relaxed m-0">{goal}</p>
     </div>
 
-    <div class="rounded-[10px] bg-[#090E17]/75 border border-white/[0.07] border-l-2 border-l-[#E5BE53] p-3.5">
-      <div class="flex items-center gap-2 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#E5BE53] mb-1.5">
+    <div class="rounded-[10px] bg-[#090E17]/75 border border-white/[0.07] border-l-2 border-l-[var(--hud-accent)] p-2.5 sm:p-3.5">
+      <div class="flex items-center gap-2 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--hud-accent-text)] mb-1">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <polyline points="20 6 9 17 4 12" />
         </svg>
         <span>Réflexe clé</span>
       </div>
-      <p class="text-xs sm:text-[13px] text-[#CBD5E1] leading-relaxed m-0">{keyAction}</p>
+      <p class="text-xs sm:text-[13px] text-[#CBD5E1] leading-snug sm:leading-relaxed m-0">{keyAction}</p>
     </div>
 
-    <div class="rounded-[10px] bg-[#090E17]/75 border border-white/[0.07] border-l-2 border-l-[#EF4444] p-3.5">
-      <div class="flex items-center gap-2 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#EF4444] mb-1.5">
+    <div class="rounded-[10px] bg-[#090E17]/75 border border-white/[0.07] border-l-2 border-l-[#EF4444] p-2.5 sm:p-3.5">
+      <div class="flex items-center gap-2 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#EF4444] mb-1">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
           <line x1="12" y1="9" x2="12" y2="13" />
@@ -55,7 +55,7 @@ const { goal, keyAction, avoid } = Astro.props;
         </svg>
         <span>Piège à éviter</span>
       </div>
-      <p class="text-xs sm:text-[13px] text-[#CBD5E1] leading-relaxed m-0">{avoid}</p>
+      <p class="text-xs sm:text-[13px] text-[#CBD5E1] leading-snug sm:leading-relaxed m-0">{avoid}</p>
     </div>
   </div>
 </section>

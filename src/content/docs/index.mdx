@@ -1,54 +1,104 @@
 ---
-title: Compagnon Star Citizen — Guide de Voyage Interstellaire
-description: Le manuel de référence pour l'exploration, le commerce et l'excellence aéronautique dans Star Citizen.
-theme: cyan
+title: "Guide Star Citizen FR — De Débutant à Pilote Autonome (5.0)"
+description: "Guide francophone progressif Star Citizen Alpha 5.0 LIVE : installation FR, premier décollage, métiers aUEC, combat, Pyro, Nyx, secrets et 150 termes."
+theme: gold
 status: complete
 ---
 
 import HudCard from '../../components/HudCard.astro';
-import { GUIDE_SECTIONS } from '../../data/navigation';
+import ProfileSwitcher from '../../components/ProfileSwitcher.astro';
+import HomeResumeBanner from '../../components/HomeResumeBanner.astro';
+import { GUIDE_SECTIONS, ALL_GUIDE_PAGES } from '../../data/navigation';
+import {
+  withBase,
+  SITE_VERIFIED_LABEL,
+  GLOBAL_VERIFIED_DATE,
+  contactMailto,
+  CONTACT_EMAIL,
+} from '../../utils/url';
 
 export const sectionImages = {
-  '01-preparation': '/images/card-univers-stanton.jpg',
-  '02-bases-vol': '/images/hero-stanton-orison.jpg',
-  '03-metiers': '/images/card-metiers-mining.jpg',
+  '01-preparation': '/images/card-univers-stanton.webp',
+  '02-bases-vol': '/images/hero-stanton-orison.webp',
+  '03-metiers': '/images/card-metiers-mining.webp',
   '04-vaisseaux': '/images/img-constellation.webp',
-  '05-combat-loi': '/images/card-combat-pyro.jpg',
+  '05-combat-loi': '/images/card-combat-pyro.webp',
   '06-pyro-endgame': '/images/img-xenothreat.webp',
-  '07-outils': '/images/img-mobiglas.webp',
+  '07-outils': '/images/img-port-tressler.webp',
 };
 
-{/* HERO PLEIN CADRE — STYLE ORIGIN SYSTEMS */}
-<section class="rsi-fullbleed-hero min-h-[400px] sm:min-h-[465px] flex items-center">
+{/* SECTION 1 — HERO PLEIN CADRE : PROPOSITION DE VALEUR CLAIRE EN 5 SECONDES */}
+<section class="rsi-fullbleed-hero min-h-[430px] sm:min-h-[485px] flex items-center">
   <img
-    src="/images/hero-stanton-orison.jpg"
-    alt="Origin 400i en vol au-dessus des nuages dorés de Crusader"
+    src={withBase('/images/hero-stanton-orison.webp')}
+    alt="Vaisseau en vol au-dessus des nuages dorés de Crusader dans Star Citizen"
+    width="1600"
+    height="900"
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
     class="rsi-hero-img"
   />
   <div class="rsi-hero-vignette" aria-hidden="true"></div>
 
-  <div class="relative z-10 w-full max-w-[1380px] mx-auto px-6 py-12 sm:py-16">
-    <div class="max-w-xl">
-      <div class="font-[var(--hud-font-sans)] text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E5BE53] mb-3">
-        GUIDE DE VOYAGE INTERSTELLAIRE &bull; ORIGIN SYSTEMS
+  <div class="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 py-9 sm:py-14">
+    <div class="max-w-3xl">
+      <div class="inline-flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-[#10B981]/18 border border-[#10B981]/50 font-[var(--hud-font-mono)] text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#34D399]">
+          ● À JOUR ALPHA 5.0 LIVE
+        </span>
+        <span class="font-[var(--hud-font-mono)] text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--hud-accent)]">
+          GUIDE FR &bull; {ALL_GUIDE_PAGES.length} FICHES &bull; 100 % GRATUIT
+        </span>
       </div>
 
-      <h1 class="font-[var(--hud-font-display)] text-6xl sm:text-7xl lg:text-[78px] font-bold uppercase tracking-[0.015em] leading-[0.98] text-white mb-5">
-        MAÎTRISEZ LE VERSE
+      <h1 class="font-[var(--hud-font-display)] text-4xl sm:text-6xl lg:text-[70px] font-bold uppercase tracking-[0.015em] leading-[0.98] text-white mb-4">
+        GUIDE STAR CITIZEN
+        <span class="block text-[var(--hud-accent)] text-2xl sm:text-4xl lg:text-[42px] mt-1.5 tracking-[0.03em]">
+          DE DÉBUTANT À PILOTE AUTONOME
+        </span>
       </h1>
 
-      <p class="text-[#B5C1D3] text-[15px] sm:text-[17px] leading-[1.6] max-w-[430px] mb-8 font-normal">
-        Le manuel de référence pour l'exploration, le commerce et l'excellence aéronautique.
+      <p class="text-[#E2E8F0] sm:text-[#CBD5E1] text-[15px] sm:text-[17px] leading-[1.6] max-w-[560px] mb-6 font-normal">
+        De ton premier décollage aux secrets de Stanton, Pyro et Nyx : le compagnon progressif, sans pub et pensé second écran pour maîtriser le jeu pas à pas.
       </p>
 
-      <div class="flex flex-wrap items-center gap-3.5">
-        <a href="/01-debuter/05-decollage-vol-et-atterrissage/" class="hud-btn hud-btn--primary">
-          <span>DÉCOUVRIR LE GUIDE</span>
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <a href={withBase('/debuter/bienvenue-installation-et-fr/')} class="hud-btn hud-btn--primary">
+          <span>Démarrer de zéro — Étape 1</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
-        <a href="/04-vaisseaux/01-classes-et-roles/" class="hud-btn">
-          <span>PARCOURIR LA FLOTTE</span>
+        <a href={withBase('/endgame/secrets-lieux-caches-et-astuces-experts/')} class="hud-btn">
+          <span>Secrets &amp; Méta 5.0</span>
           <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      {/* 3 preuves de valeur différenciantes */}
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] font-[var(--hud-font-mono)] text-[#CBD5E1]">
+        <span><span class="text-[#34D399]">✓</span> Parcours 0 → Expert &amp; Secrets</span>
+        <span><span class="text-[var(--hud-accent)]">✓</span> Carnet local sans compte</span>
+        <span><span class="text-[#38BDF8]">✓</span> Second écran (Mode Jeu ⚡)</span>
+      </div>
+
+      {/* Date de vérification globale + contact sans GitHub */}
+      <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-[var(--hud-font-mono)] text-[#CBD5E1]">
+        <span>
+          <span class="text-[#34D399]" aria-hidden="true">&#9679;</span>{' '}
+          Vérifié {SITE_VERIFIED_LABEL} &middot; {GLOBAL_VERIFIED_DATE}
+        </span>
+        <span class="hidden sm:inline text-white/25" aria-hidden="true">&bull;</span>
+        <a
+          href={contactMailto('[Compagnon SC] Retour ou erreur détectée')}
+          class="text-[var(--hud-accent-text,var(--rsi-gold-bright))] hover:text-white underline underline-offset-2 transition-colors"
+        >
+          Feedback &amp; contact ({CONTACT_EMAIL})
+        </a>
+        <a
+          href={withBase('/mentions-legales/#contact')}
+          class="text-[#94A3B8] hover:text-white no-underline transition-colors"
+        >
+          Infos contact &rarr;
         </a>
       </div>
     </div>
@@ -58,204 +108,143 @@ export const sectionImages = {
 {/* FINE LIGNE DORÉE DE SÉPARATION */}
 <div class="rsi-gold-divider" aria-hidden="true"></div>
 
-{/* GRILLE BENTO PRINCIPALE */}
-<div class="max-w-[1380px] mx-auto px-6 py-7 space-y-12">
+{/* CONTENU PRINCIPAL */}
+<div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-7 space-y-10 sm:space-y-12">
 
-  {/* RANGÉE PHARE 3 CARTES (MAQUETTE ORIGIN) */}
-  <section aria-label="Accès rapides" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+  {/* BANDEAU DYNAMIQUE "REPRENDRE MA PROGRESSION" (affiché automatiquement pour les visiteurs récurrents) */}
+  <HomeResumeBanner />
 
-    {/* CARTE 1 : UNIVERS & PLANÈTES */}
-    <a
-      href="/02-univers/02-systeme-stanton/"
-      data-spotlight-card
-      class="lg:col-span-6 group relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/45 p-5 flex flex-col gap-3.5 no-underline transition-all duration-200 hover:-translate-y-0.5 shadow-[0_14px_38px_rgba(0,0,0,0.36)]"
-    >
-      <div class="flex items-baseline justify-between gap-3">
-        <h2 class="font-[var(--hud-font-display)] text-[22px] font-bold uppercase tracking-[0.03em] text-white m-0 leading-none">
-          UNIVERS &amp; PLANÈTES
-        </h2>
-        <span class="font-[var(--hud-font-sans)] text-[11px] font-medium tracking-[0.1em] uppercase text-[#E5BE53]">
-          STANTON SYSTEM &bull; VOIE 04
-        </span>
+  {/* SECTION 2 — SÉLECTEUR DE PROFIL SUR LA HOMEPAGE */}
+  <section aria-labelledby="home-profile-heading">
+    <div class="mb-3">
+      <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent)]">
+        ORIENTATION INSTANTANÉE
       </div>
+      <h2 id="home-profile-heading" class="font-[var(--hud-font-display)] text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-white m-0 mt-0.5">
+        Quel est ton profil aujourd'hui{'\u00A0'}?
+      </h2>
+    </div>
 
-      <div class="relative flex-1 min-h-[215px] rounded-[10px] overflow-hidden border border-white/[0.07]">
-        <img
-          src="/images/card-univers-stanton.jpg"
-          alt="Exploration planétaire dans le système Stanton"
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#090E17]/88 via-[#090E17]/20 to-transparent"></div>
-
-        <div class="absolute bottom-3 left-3 right-3 sm:right-auto sm:min-w-[240px] rounded-[10px] bg-[#101725]/88 backdrop-blur-md border border-white/[0.1] group-hover:border-[#E5BE53]/35 px-4 py-3 transition-colors">
-          <div class="font-[var(--hud-font-display)] text-[17px] font-bold uppercase tracking-[0.03em] text-white leading-tight">
-            EXPLORATION PLANÉTAIRE
-          </div>
-          <div class="mt-1.5 flex items-center gap-3.5 text-[11px] font-[var(--hud-font-sans)] text-[#94A3B8]">
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#8E9BB0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3.6 9h16.8M3.6 15h16.8" />
-              </svg>
-              Stanton &amp; Pyro
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#8E9BB0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <polyline points="12 7 12 12 15 15" />
-              </svg>
-              Jump Points
-            </span>
-          </div>
+    <ProfileSwitcher
+      id="home-entry-profile"
+      label="Choisis ton point d'entrée sur le guide"
+      options={[
+        {
+          id: "debutant",
+          eyebrow: "PARCOURS 01–02 // ZÉRO",
+          label: "Je débute de zéro",
+          hint: "Installer le jeu en français, régler le clavier, choisir ta ville de départ et faire ton premier vol.",
+          accent: "cyan",
+        },
+        {
+          id: "reprise",
+          eyebrow: "RETOUR // ALPHA 5.0 LIVE",
+          label: "Je reprends sur la 5.0",
+          hint: "Nouveaux keybinds, Système Nyx, Crafting T0 et contournements bugs.",
+          accent: "emerald",
+        },
+        {
+          id: "expert",
+          eyebrow: "AUEC & SECRETS // VÉTÉRAN",
+          label: "Rentabilité, PvP & Secrets",
+          hint: "Méta 1–3 M aUEC/h, Contested Zones, Benny Henge et loot Grade A.",
+          accent: "amber",
+        },
+      ]}
+    >
+      <div data-switcher-panel="debutant">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a href={withBase('/debuter/bienvenue-installation-et-fr/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">ÉTAPE 01</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Installer le jeu en français</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Disque rapide conseillé, bonus de création de compte, pack de départ et mise en français.</p>
+          </a>
+          <a href={withBase('/debuter/controles-et-reglages/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">ÉTAPE 02</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Clavier AZERTY &amp; Fluidité</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Adapter les touches au clavier français et régler les graphismes pour jouer sans saccades.</p>
+          </a>
+          <a href={withBase('/debuter/creation-et-spawn/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">ÉTAPE 03</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Choisir ta ville de départ</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Quelle ville prendre au début et comment sauvegarder ton point de retour en orbite.</p>
+          </a>
+          <a href={withBase('/debuter/decollage-vol-et-atterrissage/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">ÉTAPE 04</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Premier décollage &amp; Voyage</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Sortir du hangar, piloter ton vaisseau et voyager d'une planète à l'autre.</p>
+          </a>
         </div>
       </div>
-    </a>
 
-    {/* CARTE 2 : SPÉCIFICATIONS (BLUEPRINT ORIGIN 400i) */}
-    <a
-      href="/04-vaisseaux/01-classes-et-roles/"
-      data-spotlight-card
-      class="lg:col-span-3 group relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#38BDF8]/45 p-5 flex flex-col justify-between gap-3 no-underline transition-all duration-200 hover:-translate-y-0.5 shadow-[0_14px_38px_rgba(0,0,0,0.36)]"
-    >
-      <h2 class="font-[var(--hud-font-display)] text-[22px] font-bold uppercase tracking-[0.03em] text-white m-0 leading-none">
-        SPÉCIFICATIONS
-      </h2>
-
-      {/* Blueprint vectoriel cyan flottant */}
-      <div class="flex-1 flex items-center justify-center py-2">
-        <svg viewBox="0 0 320 155" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="bp-glow" cx="55%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <rect width="320" height="155" fill="url(#bp-glow)" />
-          {/* Repères techniques fins */}
-          <g stroke="#38BDF8" stroke-opacity="0.22" stroke-width="0.7">
-            <line x1="20" y1="22" x2="20" y2="128" />
-            <line x1="16" y1="22" x2="24" y2="22" />
-            <line x1="16" y1="75" x2="24" y2="75" />
-            <line x1="16" y1="128" x2="24" y2="128" />
-            <line x1="28" y1="75" x2="306" y2="75" stroke-dasharray="3 4" />
-            <line x1="196" y1="14" x2="196" y2="138" stroke-dasharray="3 4" />
-          </g>
-          {/* Coque Origin 400i vue de dessus */}
-          <g stroke="#38BDF8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M 48 75 L 128 56 L 210 38 L 266 16 L 252 48 L 288 62 L 296 75 L 288 88 L 252 102 L 266 134 L 210 112 L 128 94 Z"
-              stroke-width="1.5"
-              fill="rgba(56, 189, 248, 0.08)"
-            />
-            <path
-              d="M 84 75 L 146 62 L 216 52 L 258 64 L 264 75 L 258 86 L 216 98 L 146 88 Z"
-              stroke-width="1.1"
-              stroke-opacity="0.85"
-            />
-            <path
-              d="M 150 75 C 165 65, 202 64, 224 75 C 202 86, 165 85, 150 75 Z"
-              stroke-width="1"
-              stroke-opacity="0.75"
-              fill="rgba(56, 189, 248, 0.1)"
-            />
-            <path d="M 226 42 L 246 75 L 226 108" stroke-width="0.9" stroke-opacity="0.65" />
-            <path d="M 118 62 L 118 88" stroke-width="0.9" stroke-opacity="0.55" />
-          </g>
-          {/* Mini barres de télémétrie or en bas à gauche */}
-          <g fill="#E5BE53">
-            <rect x="28" y="114" width="24" height="2.2" rx="1" opacity="0.95" />
-            <rect x="28" y="120" width="16" height="2.2" rx="1" opacity="0.65" />
-            <rect x="28" y="126" width="20" height="2.2" rx="1" opacity="0.45" />
-          </g>
-        </svg>
+      <div data-switcher-panel="reprise" hidden="until-found">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a href={withBase('/univers/systeme-nyx-et-levski/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[#10B981]/50 p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[#34D399] mb-1">NOUVEAU 5.0</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Système Nyx &amp; Levski</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Stations PSS, surface Nyx I et InterSec.</p>
+          </a>
+          <a href={withBase('/metiers/crafting-et-blueprints/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[#10B981]/50 p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[#34D399] mb-1">CRAFTING T0</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Crafting &amp; Blueprints</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Qualité 1–1 000, recettes et filières.</p>
+          </a>
+          <a href={withBase('/outils/resolution-bugs-courants/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[#10B981]/50 p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[#34D399] mb-1">SOS PATCH 5.0</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Contournements Bugs</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Freight Elevators, Vulkan, PSS Delta, T0.</p>
+          </a>
+          <a href={withBase('/vaisseaux/ingenierie-et-reparations/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[#10B981]/50 p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[#34D399] mb-1">INGÉNIERIE</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Ingénierie &amp; Fusibles</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Resource Network, relais et réparations.</p>
+          </a>
+        </div>
       </div>
 
-      {/* Pills Spécifications identiques à la maquette */}
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <span class="px-2.5 py-1 rounded-[6px] bg-[#E5BE53] text-[#0B111C] font-[var(--hud-font-sans)] text-[11px] font-bold tracking-[0.04em]">
-          ORIGIN 400i
-        </span>
-        <span class="px-2.5 py-1 rounded-[6px] bg-[#24211A] border border-[#E5BE53]/35 text-[#E5BE53] font-[var(--hud-font-sans)] text-[11px] font-semibold tracking-[0.04em]">
-          42 SCU
-        </span>
-        <span class="px-2.5 py-1 rounded-[6px] bg-[#122238] border border-[#38BDF8]/40 text-[#7DD3FC] font-[var(--hud-font-sans)] text-[11px] font-semibold tracking-[0.04em]">
-          QUANTUM S2
-        </span>
+      <div data-switcher-panel="expert" hidden="until-found">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a href={withBase('/endgame/meta-rentabilite-auec/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">MÉTA 1–3 M/H</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Rentabilité aUEC/h</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Red Wind Pyro, Gauntlets S5–S7 et minage.</p>
+          </a>
+          <a href={withBase('/endgame/secrets-lieux-caches-et-astuces-experts/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">FIN CONNAISSEUR</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Secrets &amp; Lieux Cachés</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Benny Henge, Ghost Hollow, loot Grade A.</p>
+          </a>
+          <a href={withBase('/endgame/zones-contestees-et-pvp/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">PYRO PVPVE</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Contested Zones &amp; Exec</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">7 Compboards et 9 vaisseaux gratuits.</p>
+          </a>
+          <a href={withBase('/vaisseaux/progression-achat-vaisseaux/')} class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="font-[var(--hud-font-mono)] text-[10px] text-[var(--hud-accent)] mb-1">FLOTTE</div>
+            <div class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">Paliers &amp; Wikelo</div>
+            <p class="text-xs text-[#94A3B8] mt-1 m-0">Comparatif prix aUEC et filières Grade A.</p>
+          </a>
+        </div>
       </div>
-    </a>
-
-    {/* CARTE 3 : CYCLE DE VOL (SCHÉMA ORBITAL) */}
-    <a
-      href="/01-debuter/05-decollage-vol-et-atterrissage/"
-      data-spotlight-card
-      class="lg:col-span-3 group relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/45 p-5 flex flex-col justify-between gap-2 no-underline transition-all duration-200 hover:-translate-y-0.5 shadow-[0_14px_38px_rgba(0,0,0,0.36)]"
-    >
-      <h2 class="font-[var(--hud-font-display)] text-[22px] font-bold uppercase tracking-[0.03em] text-white m-0 leading-none">
-        CYCLE DE VOL
-      </h2>
-
-      {/* Diagramme orbital lumineux */}
-      <div class="flex-1 flex items-center justify-center">
-        <svg viewBox="0 0 280 190" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="orb-gold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#E5BE53" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#E5BE53" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          {/* Trajectoires orbitales fluides */}
-          <ellipse cx="140" cy="98" rx="88" ry="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
-          <path d="M 56 96 C 58 56, 108 42, 146 50" fill="none" stroke="#E5BE53" stroke-opacity="0.55" stroke-width="1.5" />
-          <path d="M 156 54 C 198 62, 226 80, 226 98" fill="none" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" />
-          <path d="M 224 106 C 218 134, 182 148, 152 146" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" />
-          <path d="M 142 144 C 98 140, 62 122, 56 102" fill="none" stroke="#E5BE53" stroke-opacity="0.4" stroke-width="1.5" />
-
-          {/* Nœud 1 : HANGAR (gauche, cyan) */}
-          <circle cx="54" cy="98" r="18" fill="url(#orb-cyan)" opacity="0.5" />
-          <circle cx="54" cy="98" r="5" fill="#7DD3FC" />
-          <text x="54" y="128" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-sans)" font-size="10.5" font-weight="600" letter-spacing="0.06em">HANGAR</text>
-          <text x="54" y="140" text-anchor="middle" fill="#7D8A9F" font-family="var(--hud-font-sans)" font-size="8.5">ATC &bull; ASOP</text>
-
-          {/* Nœud 2 : DÉCOLLAGE (haut, or) */}
-          <circle cx="116" cy="48" r="15" fill="url(#orb-gold)" opacity="0.55" />
-          <circle cx="116" cy="48" r="4.5" fill="#F4D374" />
-          <text x="150" y="30" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-sans)" font-size="10.5" font-weight="600" letter-spacing="0.06em">DÉCOLLAGE</text>
-          <text x="150" y="41" text-anchor="middle" fill="#E5BE53" font-family="var(--hud-font-sans)" font-size="8.5">Mode SCM</text>
-
-          {/* Nœud 3 : QUANTUM (droite, cyan) */}
-          <circle cx="226" cy="98" r="18" fill="url(#orb-cyan)" opacity="0.55" />
-          <circle cx="226" cy="98" r="5.5" fill="#7DD3FC" />
-          <text x="226" y="64" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-sans)" font-size="10.5" font-weight="600" letter-spacing="0.06em">QUANTUM</text>
-          <text x="226" y="75" text-anchor="middle" fill="#7DD3FC" font-family="var(--hud-font-sans)" font-size="8.5">Mode NAV</text>
-
-          {/* Nœud 4 : APPROCHE (bas, or) */}
-          <circle cx="164" cy="146" r="15" fill="url(#orb-gold)" opacity="0.55" />
-          <circle cx="164" cy="146" r="4.5" fill="#F4D374" />
-          <text x="196" y="168" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-sans)" font-size="10.5" font-weight="600" letter-spacing="0.06em">APPROCHE</text>
-          <text x="196" y="179" text-anchor="middle" fill="#7D8A9F" font-family="var(--hud-font-sans)" font-size="8.5">Atterrissage</text>
-        </svg>
-      </div>
-    </a>
+    </ProfileSwitcher>
   </section>
 
-  {/* TOUS LES DOSSIERS DU GUIDE (7 PILIERS · 36 FICHES) */}
-  <section aria-labelledby="all-pillars-heading" class="pt-2">
+  {/* SECTION 3 — TOUS LES DOSSIERS DU COMPAGNON (7 PILIERS + BANDEAU OUTILS COMPACT) */}
+  <section aria-labelledby="all-pillars-heading" class="pt-1">
     <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
       <div>
-        <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BE53]">
-          INDEX COMPLET &bull; 36 FICHES
+        <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent)]">
+          PARCOURS COMPLET &bull; DU DÉBUTANT À L'EXPERT ({ALL_GUIDE_PAGES.length} FICHES)
         </div>
         <h2 id="all-pillars-heading" class="font-[var(--hud-font-display)] text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-white m-0 mt-1">
           Tous les Dossiers du Compagnon
         </h2>
       </div>
-      <a href="/test-da/" class="text-xs font-[var(--hud-font-mono)] text-[#8E9BB0] hover:text-[#F4D374] no-underline transition-colors">
-        Voir le Styleguide &rarr;
+      <a
+        href={withBase('/dossiers/preparation/')}
+        class="text-xs font-[var(--hud-font-mono)] text-[var(--hud-accent)] hover:text-[var(--hud-accent-text,var(--rsi-gold-bright))] no-underline transition-colors"
+      >
+        Ouvrir le Dossier 01 &rarr;
       </a>
     </div>
 
@@ -266,13 +255,11 @@ export const sectionImages = {
             ? 'lg:col-span-6'
             : idx === 2 || idx === 3 || idx === 4
               ? 'lg:col-span-4'
-              : 'lg:col-span-6';
+              : idx === 6
+                ? 'md:col-span-2 lg:col-span-6'
+                : 'lg:col-span-6';
 
-        const targetHref =
-          sec.id === '02-bases-vol'
-            ? '/01-debuter/05-decollage-vol-et-atterrissage/'
-            : `/${sec.pages[0].slug}/`;
-
+        const targetHref = `/dossiers/${sec.hubSlug}/`;
         const cardImage = sectionImages[sec.id] ?? sec.banner;
 
         return (
@@ -293,7 +280,7 @@ export const sectionImages = {
                 </span>
               ))}
               {sec.pages.length > 4 && (
-                <span class="font-[var(--hud-font-sans)] text-[11px] px-2 py-0.5 text-[#E5BE53] font-medium">
+                <span class="font-[var(--hud-font-sans)] text-[11px] px-2 py-0.5 text-[var(--hud-accent)] font-medium">
                   +{sec.pages.length - 4} autres
                 </span>
               )}
@@ -301,6 +288,93 @@ export const sectionImages = {
           </HudCard>
         );
       })}
+    </div>
+
+    {/* Accès rapide outils compact en pied de section (sans cartes redondantes) */}
+    <div class="mt-5 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+      <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+        Accès rapide outils :
+      </span>
+      <nav aria-label="Accès rapide outils" class="flex flex-wrap items-center gap-2">
+        <a
+          href={withBase('/outils/checklist-prevol/')}
+          class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] font-[var(--hud-font-mono)] text-xs text-[var(--hud-accent-text,var(--rsi-gold-bright))] no-underline transition-colors"
+        >
+          Checklist Pré-vol &rarr;
+        </a>
+        <a
+          href={withBase('/outils/resolution-bugs-courants/')}
+          class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#101725] border border-white/[0.08] hover:border-[#EF4444]/45 font-[var(--hud-font-mono)] text-xs text-[#FCA5A5] no-underline transition-colors"
+        >
+          Bugs 5.0 &rarr;
+        </a>
+        <a
+          href={withBase('/outils/glossaire-et-outils-externes/')}
+          class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#101725] border border-white/[0.08] hover:border-[#38BDF8]/45 font-[var(--hud-font-mono)] text-xs text-[#7DD3FC] no-underline transition-colors"
+        >
+          Outils externes &rarr;
+        </a>
+        <a
+          href={withBase('/outils/dictionnaire-star-citizen/')}
+          class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] font-[var(--hud-font-mono)] text-xs text-[#E2E8F0] hover:text-white no-underline transition-colors"
+        >
+          Dictionnaire (150 termes) &rarr;
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  {/* SECTION 4 — FAQ DÉBUTANT & ALPHA 5.0 (alignée avec le balisage FAQPage JSON-LD) */}
+  <section aria-labelledby="home-faq-heading" class="pt-2">
+    <div class="mb-5">
+      <div class="font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent)]">
+        QUESTIONS FRÉQUENTES &bull; RÉPONSES DIRECTES
+      </div>
+      <h2 id="home-faq-heading" class="font-[var(--hud-font-display)] text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-white m-0 mt-1">
+        Bien démarrer sans erreur
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <details class="rounded-[12px] bg-[#101725] border border-white/[0.08] p-4 group">
+        <summary class="cursor-pointer font-[var(--hud-font-display)] text-xl font-bold uppercase tracking-[0.02em] text-white list-none flex items-center justify-between gap-2">
+          <span>Peut-on jouer à Star Citizen en français{'\u00A0'}?</span>
+          <span class="text-[var(--hud-accent)] text-sm font-[var(--hud-font-mono)]">+</span>
+        </summary>
+        <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed m-0">
+          Oui. La communauté francophone (<em>Circus PES / SCEFRA</em>) maintient un fichier <code>global.ini</code> officiellement supporté par CIG qui traduit menus, contrats, bornes ASOP et inventaires en 2 minutes sans aucun risque. <a href={withBase('/debuter/bienvenue-installation-et-fr/')} class="text-[var(--hud-accent-text,var(--rsi-gold-bright))] underline">Voir la procédure →</a>
+        </p>
+      </details>
+
+      <details class="rounded-[12px] bg-[#101725] border border-white/[0.08] p-4 group">
+        <summary class="cursor-pointer font-[var(--hud-font-display)] text-xl font-bold uppercase tracking-[0.02em] text-white list-none flex items-center justify-between gap-2">
+          <span>Quel Starter Pack choisir pour débuter{'\u00A0'}?</span>
+          <span class="text-[var(--hud-accent)] text-sm font-[var(--hud-font-mono)]">+</span>
+        </summary>
+        <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed m-0">
+          Un Game Package de base (~45–60 €) suffit pour accéder à 100 % du contenu. L'<strong>Aegis Avenger Titan</strong> est le meilleur choix polyvalent, mais même un pack minimal permet de louer des vaisseaux métiers en aUEC dès le Jour 1. <a href={withBase('/debuter/bienvenue-installation-et-fr/')} class="text-[var(--hud-accent-text,var(--rsi-gold-bright))] underline">Comparer les packs →</a>
+        </p>
+      </details>
+
+      <details class="rounded-[12px] bg-[#101725] border border-white/[0.08] p-4 group">
+        <summary class="cursor-pointer font-[var(--hud-font-display)] text-xl font-bold uppercase tracking-[0.02em] text-white list-none flex items-center justify-between gap-2">
+          <span>Quelle ville de départ choisir en Alpha 5.0{'\u00A0'}?</span>
+          <span class="text-[var(--hud-accent)] text-sm font-[var(--hud-font-mono)]">+</span>
+        </summary>
+        <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed m-0">
+          <strong>Lorville</strong> (Hurston) ou <strong>New Babbage</strong> (microTech) dans Stanton sont les meilleurs choix débutants. Décolle vite vers la station orbitale au-dessus (<em>Everus Harbor</em> ou <em>Port Tressler</em>) pour y transférer ton imprint médical. <a href={withBase('/debuter/creation-et-spawn/')} class="text-[var(--hud-accent-text,var(--rsi-gold-bright))] underline">Comparatif des spawns →</a>
+        </p>
+      </details>
+
+      <details class="rounded-[12px] bg-[#101725] border border-white/[0.08] p-4 group">
+        <summary class="cursor-pointer font-[var(--hud-font-display)] text-xl font-bold uppercase tracking-[0.02em] text-white list-none flex items-center justify-between gap-2">
+          <span>Comment gagner vite des aUEC sans capital{'\u00A0'}?</span>
+          <span class="text-[var(--hud-accent)] text-sm font-[var(--hud-font-mono)]">+</span>
+        </summary>
+        <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed m-0">
+          Fais le tutoriel (+45 000 aUEC), le contrat <em>Ling Family</em> (476 500 aUEC pour 9 SCU), puis loue un <strong>RAFT</strong>, <strong>Freelancer MAX</strong>, <strong>Prospector</strong> ou <strong>Golem</strong> pour monter Red Wind Pyro ou le minage. <a href={withBase('/endgame/meta-rentabilite-auec/')} class="text-[var(--hud-accent-text,var(--rsi-gold-bright))] underline">Voir la méta aUEC/h →</a>
+        </p>
+      </details>
     </div>
   </section>
 </div>

@@ -1,0 +1,9 @@
+---
+const props = Astro.props;
+---
+
+<div class="hud-table-wrap" tabindex="0" role="region" aria-label="Tableau comparatif défilable">
+  <table {...props}>
+    <slot />
+  </table>
+</div>

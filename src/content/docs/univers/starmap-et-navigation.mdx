@@ -1,0 +1,294 @@
+﻿---
+title: "Starmap & Navigation"
+description: "Maîtrise la Starmap 3D Alpha 5.0, les marqueurs orbitaux OM-1 à OM-6, ton Quantum Drive et le ravitaillement dans le triangle Stanton–Pyro–Nyx."
+section: "02-bases-vol"
+theme: "cyan"
+order: 5
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-quantum-travel.webp"
+bannerAlt: "Carte stellaire holographique Starmap 3D dans Star Citizen"
+tldr:
+  goal: "Tracer tes routes sur 3 systèmes, choisir un Quantum Drive qui ne te laisse pas en panne sèche et contourner les planètes via les OM."
+  keyAction: "Ouvre la Starmap (F2), passe en NAV (B) + sous-mode QT (MMB) et garde toujours 10 à 15 % de réserve quantique."
+  avoid: "Garder un moteur militaire gourmand (VK-00, XL-1) pour traverser Pyro ou oublier de quitter la zone d'exclusion QT."
+externalTools:
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "QUANTUM DRIVES"
+    desc: "Calculer exactement la portée en Gm et la vitesse de ton vaisseau selon son moteur QT."
+    accent: "cyan"
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "CARTE 3 SYSTÈMES"
+    desc: "Repérer les stations, Loading Docks, Guild Halls et relais carburant de Stanton, Pyro et Nyx."
+    accent: "emerald"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "PLANÈTES & OM"
+    desc: "Guides visuels pour naviguer sans marqueur QT et repérer les points d'intérêt."
+    accent: "amber"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX CARBURANT"
+    desc: "Comparer les prix de l'Hydrogène, du Quantique et des commodités en direct."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="STANTON · PYRO · NYX" />
+  <HudBadge type="warn" label="AUTONOMIE QT" />
+  <HudBadge type="info" label="GUIDE VISUEL" />
+</div>
+
+En Alpha 5.0, **Stanton, Pyro et Nyx** forment un triangle entièrement navigable (avec la nouvelle planète **Nyx I** sous Genesis V5). La **Starmap 3D** (<Keybind keys={["F2"]} />) affiche désormais directement tes contrats actifs et tous les services de chaque station (Refinery, Cargo Deck, Loading Docks, Clinic et Contract Boards).
+
+---
+
+## 1. Les 4 réflexes de navigation
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="F2"
+    title="Starmap 5.0 & Contrats"
+    subtitle="ROUTAGE DIRECT & SERVICES"
+    image="/images/img-mobiglas.webp"
+    imageAlt="Interface mobiGlas et suivi des contrats sur Starmap"
+    verdict="NOUVEAU 5.0"
+    verdictTone="cyan"
+  >
+    <ul>
+      <li>Tes <strong>contrats acceptés</strong> apparaissent directement sur la carte : route en un clic sans ouvrir l'onglet <em>Contracts</em>.</li>
+      <li>Clique sur une station pour voir ses <strong>Loading Docks</strong> et ses <strong>Contract Boards</strong>. Si la route bloque, appuie sur <Keybind keys={["R"]} /> pour recalculer.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="OM 1–6"
+    title="Contourner via les OM"
+    subtitle="ORBITAL MARKERS"
+    image="/images/banner-stanton.webp"
+    imageAlt="Orbite planétaire dans le système Stanton"
+    verdict="ASTUCE PRO"
+    verdictTone="emerald"
+  >
+    <ul>
+      <li>Chaque planète ou lune possède 6 balises <strong>OM-1 à OM-6</strong> autour de son orbite.</li>
+      <li>Idéal pour passer de l'autre côté d'une planète ou approcher un site dépourvu de balise QT (sortie de saut à ~30 km en surface).</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="B + MMB"
+    title="Séquence Quantum Travel"
+    subtitle="HORS EXCLUSION → NAV → LMB"
+    image="/images/img-jump-point.webp"
+    imageAlt="Tunnel de saut quantique en mode NAV"
+    verdict="5 ÉTAPES"
+    verdictTone="amber"
+  >
+    <ul>
+      <li>Éloigne-toi de la station/surface, maintiens <Keybind keys={["B"]} /> pour passer en <strong>NAV</strong>, puis clique <Keybind keys={["MMB"]} /> pour afficher les losanges QT.</li>
+      <li>Aligne le nez jusqu'à <strong>QUANTUM READY</strong> (5–15 s) puis maintiens <code>LMB</code> pour sauter.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="CARBURANT"
+    title="Plein & Ship-to-Ship"
+    subtitle="LANDING SERVICES & TANKERS"
+    image="/images/img-starfarer.webp"
+    imageAlt="MISC Starfarer ravitailleur de carburant en vol"
+    verdict="RÉSERVE 15 %"
+    verdictTone="cyan"
+  >
+    <ul>
+      <li>Garde toujours <strong>10 à 15 % de réserve QT</strong> pour un déroutement. En station, passe par <em>Landing Services</em> (<Keybind keys={["F1"]} />).</li>
+      <li><strong>Ship-to-Ship actif :</strong> <em>Starfarer</em>, <em>Gemini</em> et <em>Starlite</em> ravitaillent en vol (62 contrats ; le QT paie ~5× plus que l'H₂).</li>
+    </ul>
+  </VisualCard>
+</div>
+
+---
+
+## 2. Quel Quantum Drive équiper en Alpha 5.0 ?
+
+Les anciens réflexes militaires (`VK-00`, `XL-1`) brûlent trop de carburant depuis le rééquilibrage 4.10 reconduit en 5.0. Choisis la taille de ton vaisseau pour voir les meilleurs moteurs :
+
+<ProfileSwitcher
+  id="qdrive-selector"
+  label="Choisis la taille de ton Quantum Drive"
+  options={[
+    {
+      id: "size1",
+      eyebrow: "TAILLE 1 // CHASSEURS & STARTERS",
+      label: "Moteurs S1",
+      hint: "FoxFire, LightFire et Atlas pour petits vaisseaux.",
+      accent: "cyan",
+    },
+    {
+      id: "size2",
+      eyebrow: "TAILLE 2 // POLYVALENTS & CARGO",
+      label: "Moteurs S2",
+      hint: "SunFire, SparkFire et Hemera pour vaisseaux moyens.",
+      accent: "emerald",
+    },
+    {
+      id: "size3",
+      eyebrow: "TAILLE 3 // GROS PORTEURS",
+      label: "Moteurs S3",
+      hint: "Erebos, Agni et Kama pour les grands vaisseaux.",
+      accent: "amber",
+    },
+  ]}
+>
+  {/* PANNEAU S1 */}
+  <div data-switcher-panel="size1">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="FoxFire (Meilleur compromis S1)"
+        subtitle="263 040 km/s · 0,00588 SCU/Gm"
+        image="/images/img-gladius.webp"
+        imageAlt="Chasseur léger Aegis Gladius équipé d'un moteur quantique S1"
+        verdict="RECOMMANDÉ"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li>Meilleur équilibre vitesse + rendement en S1 (équipé d'origine sur le nouvel <strong>Origin M60</strong> : <code>102 Gm</code> avec 0,60 SCU).</li>
+          <li>Parfait pour rayonner entre Stanton, Pyro et Nyx sans stress.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="LightFire & Atlas"
+        subtitle="PORTÉE MAX OU SAUTS COURTS"
+        image="/images/banner-starter-avenger-titan.webp"
+        imageAlt="Aegis Avenger Titan en vol spatial"
+        verdict="ALTERNATIVES"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>LightFire :</strong> portée maximale S1 (~<code>122,4 Gm</code> sur 0,60 SCU, 239 127 km/s) pour les longs sauts dans Pyro.</li>
+          <li><strong>Atlas :</strong> cooldown très court (7,6 s), idéal pour enchaîner de petits sauts dans Stanton (~<code>79,5 Gm</code>).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU S2 */}
+  <div data-switcher-panel="size2" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="SunFire (Meilleur S2 stock)"
+        subtitle="331 131 km/s · 0,00654 SCU/Gm"
+        image="/images/img-cutlass.webp"
+        imageAlt="Drake Cutlass Black en croisière interstellaire"
+        verdict="RECOMMANDÉ"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Le S2 stock le plus rapide tout en conservant une excellente autonomie.</li>
+          <li>Idéal pour les vaisseaux moyens polyvalents (Cutlass, Zeus, Freelancer, C1).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="SparkFire & Hemera"
+        subtitle="AUTONOMIE MAX OU CADENCE"
+        image="/images/img-zeus.webp"
+        imageAlt="RSI Zeus en approche orbitale"
+        verdict="ALTERNATIVES"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>SparkFire :</strong> la plus grande portée S2 (<code>0,00545 SCU/Gm</code>) pour explorer Pyro sans escale.</li>
+          <li><strong>Hemera :</strong> cooldown rapide (<code>9,5 s</code>) pour enchaîner les sauts courts en Hauling ou primes.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU S3 */}
+  <div data-switcher-panel="size3" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Agni (Roi de l'autonomie S3)"
+        subtitle="585 716 km/s · 0,03606 SCU/Gm"
+        image="/images/img-carrack.webp"
+        imageAlt="Anvil Carrack traversant un système stellaire"
+        verdict="ÉCONOME"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Meilleure économie et plus grande portée de la catégorie S3.</li>
+          <li>Surclasse largement le <strong>Kama</strong> (plus lent et moins économe).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Erebos (Vitesse max S3)"
+        subtitle="629 281 km/s · 0,04959 SCU/Gm"
+        image="/images/img-c2-hercules.webp"
+        imageAlt="Crusader C2 Hercules en transit cargo rapide"
+        verdict="RAPIDE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Le S3 stock le plus rapide avec un cooldown court (<code>12,6 s</code>).</li>
+          <li>Parfait pour le Hauling rapide entre hubs bien ravitaillés.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Ce qui n'est PAS encore en Alpha 5.0 (et astuces fuel)
+
+<HudAccordion title="Formule d'autonomie & prix du carburant en 5.0" tag="CARBURANT" tone="cyan">
+  <ul>
+    <li><strong>Formule :</strong> <code>Portée max (Gm) = Capacité QT (SCU) / Conso (SCU/Gm)</code>.</li>
+    <li><strong>Hydrogène (H₂) :</strong> ~196 aUEC/SCU pour les tankers ; 198 à 747 aUEC/SCU sur pads (très sollicité en atmosphère et sous boost).</li>
+    <li><strong>Quantique (QT) :</strong> 970–978 aUEC/SCU pour les tankers (moins cher à <em>Megumi Refueling</em>) ; 815 à 1 681 aUEC/SCU sur pads.</li>
+    <li><strong>Bug Landing Services :</strong> si l'onglet de ravitaillement met du temps à s'activer, patiente 1–2 min puis ferme et rouvre le mobiGlas.</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Mécaniques absentes en Alpha 5.0 LIVE" tag="STATUT 5.0" tone="red">
+  <ul>
+    <li><strong>Quantum Boost</strong> (saut court non calibré) : reporté au futur modèle de vol / 1.0.</li>
+    <li><strong>Solar Flares / CME</strong> sur Pyro : désactivées en LIVE.</li>
+    <li><strong>Jump Point Terra</strong> : la station est ouverte, mais le trou de ver reste fermé.</li>
+    <li><strong>Marker Databank</strong> : partage complet de favoris pas encore disponible.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist Pré-Saut & Navigation
+
+<Checklist
+  id="checklist-univers-navigation"
+  title="Checklist Navigation & Autonomie QT"
+  items={[
+    "Vérifier l'autonomie réelle sur le trajet (Capacité QT / Conso du Quantum Drive) et garder 10 à 15 % de réserve à l'arrivée.",
+    "Quitter la zone d'exclusion QT en SCM avant d'ouvrir la Starmap (F2) et tracer la route (R si l'interface bloque).",
+    "Basculer en mode NAV (maintien B) puis activer le sous-mode QT (MMB) pour afficher les losanges violets.",
+    "Utiliser les marqueurs orbitaux OM-1 à OM-6 pour contourner une planète ou atteindre un site sans balise directe.",
+    "À l'arrivée en station, patienter et rouvrir Landing Services si l'option de ravitaillement tarde à s'afficher."
+  ]}
+/>

@@ -1,0 +1,450 @@
+---
+/**
+ * GlossaryDirectory.astro — Dictionnaire interactif ultra-léger (zéro dépendance,
+ * recherche instantanée + filtres par catégorie + saut alphabétique A-Z).
+ */
+import { GLOSSARY_CATEGORIES, GLOSSARY_ENTRIES } from '../data/glossaryTerms';
+import { withBase } from '../utils/url';
+
+const sortedEntries = [...GLOSSARY_ENTRIES].sort((a, b) =>
+  a.term.localeCompare(b.term, 'fr', { sensitivity: 'base' })
+);
+
+const categoryLabelMap = Object.fromEntries(
+  GLOSSARY_CATEGORIES.map((c) => [c.id, { label: c.label, accent: c.accent }])
+);
+
+const letters = Array.from(
+  new Set(
+    sortedEntries.map((e) => {
+      const ch = e.term
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .charAt(0)
+        .toUpperCase();
+      return /[A-Z]/.test(ch) ? ch : '#';
+    })
+  )
+).sort((a, b) => (a === '#' ? -1 : b === '#' ? 1 : a.localeCompare(b)));
+---
+
+<section class="sc-dict" id="sc-dictionary-root" aria-label="Dictionnaire interactif Star Citizen">
+  {/* Barre de recherche + compteurs + filtres repliables sur mobile */}
+  <div id="sc-dict-controls" class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4 sm:p-5 mb-5 space-y-3.5">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+      <div class="relative flex-1">
+        <svg
+          class="w-4 h-4 text-[var(--hud-accent)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <label for="sc-dict-search" class="sr-only">Rechercher un terme ou un acronyme</label>
+        <input
+          id="sc-dict-search"
+          type="search"
+          autocomplete="off"
+          placeholder="Rechercher un mot, acronyme ou mécanique (ex: SCM, RMC, imprint, blueprint, TTK, Klescher)..."
+          class="w-full h-11 pl-10 pr-4 rounded-lg bg-[#090E17] border border-white/[0.1] focus:border-[var(--hud-border-strong,var(--hud-accent))] text-sm text-white placeholder-[#7D8A9F] focus:outline-none"
+        />
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+        <span
+          id="sc-dict-count"
+          class="min-h-[44px] inline-flex items-center px-3 py-2 rounded-lg bg-[#090E17] border border-white/[0.08] font-[var(--hud-font-mono)] text-xs text-[var(--hud-accent-text,var(--hud-accent))]"
+        >
+          {sortedEntries.length} / {sortedEntries.length} TERMES
+        </span>
+        <button
+          type="button"
+          id="sc-dict-reset"
+          class="min-h-[44px] px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-xs font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <details id="sc-dict-filters-details" class="group">
+      <summary class="md:hidden cursor-pointer list-none flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#090E17] border border-white/[0.1] text-xs font-[var(--hud-font-mono)] font-semibold uppercase tracking-wider text-[var(--hud-accent-text,var(--hud-accent))] select-none">
+        <span>☰ Filtres &amp; Index A–Z</span>
+        <span class="text-[10px] text-[#8E9BB0] group-open:hidden">Dérouler</span>
+        <span class="text-[10px] text-[#8E9BB0] hidden group-open:inline">Réduire</span>
+      </summary>
+
+      <div class="pt-3 md:pt-0 space-y-3.5">
+        {/* Filtres par catégorie */}
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par catégorie">
+          {GLOSSARY_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              data-dict-cat={cat.id}
+              aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+              class:list={[
+                'sc-dict-cat min-h-[44px] md:min-h-[34px] px-3.5 py-2 md:py-1.5 rounded-lg text-xs font-[var(--hud-font-sans)] font-semibold uppercase tracking-[0.04em] border transition-colors cursor-pointer',
+                cat.id === 'all' && 'is-active',
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Index alphabétique rapide */}
+        <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-white/[0.06]" aria-label="Index alphabétique">
+          <span class="font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[#8E9BB0] mr-1">
+            INDEX :
+          </span>
+          <button
+            type="button"
+            data-dict-letter="ALL"
+            aria-pressed="true"
+            class="sc-dict-letter is-active min-h-[44px] md:min-h-0 px-3 md:px-2 py-1.5 md:py-0.5 rounded text-[11px] font-[var(--hud-font-mono)] font-semibold border cursor-pointer"
+          >
+            TOUT
+          </button>
+          {letters.map((letter) => (
+            <button
+              type="button"
+              data-dict-letter={letter}
+              aria-pressed="false"
+              class="sc-dict-letter min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 px-2.5 md:px-2 py-1.5 md:py-0.5 rounded text-[11px] font-[var(--hud-font-mono)] border cursor-pointer"
+            >
+              {letter}
+            </button>
+          ))}
+        </div>
+      </div>
+    </details>
+    <script is:inline>
+      (function () {
+        var el = document.getElementById('sc-dict-filters-details');
+        if (el && window.matchMedia('(min-width: 768px)').matches) {
+          el.setAttribute('open', '');
+        }
+      })();
+    </script>
+  </div>
+
+  {/* Grille des définitions */}
+  <div id="sc-dict-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+    {sortedEntries.map((entry, idx) => {
+      const catMeta = categoryLabelMap[entry.category] ?? { label: entry.category, accent: 'var(--hud-accent)' };
+      const firstChar = entry.term
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .charAt(0)
+        .toUpperCase();
+      const letterKey = /[A-Z]/.test(firstChar) ? firstChar : '#';
+
+      return (
+        <article
+          data-dict-card
+          data-cat={entry.category}
+          data-letter={letterKey}
+          hidden={idx >= 30}
+          class="rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong,var(--hud-accent))] p-4 flex flex-col justify-between gap-2.5 transition-colors"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div>
+                <h3 class="font-[var(--hud-font-display)] text-xl font-bold uppercase tracking-[0.03em] text-white m-0 leading-tight">
+                  {entry.term}
+                </h3>
+                {entry.aka && (
+                  <div class="font-[var(--hud-font-mono)] text-[11px] text-[var(--hud-accent-text,var(--hud-accent))] mt-0.5">
+                    {entry.aka}
+                  </div>
+                )}
+              </div>
+              <span
+                class="shrink-0 px-2 py-0.5 rounded-md bg-[#090E17] border border-white/[0.1] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider"
+                style={`color: ${catMeta.accent};`}
+              >
+                {catMeta.label}
+              </span>
+            </div>
+            <p class="text-[13.5px] text-[#CBD5E1] leading-relaxed m-0">
+              {entry.definition}
+            </p>
+          </div>
+
+          {entry.link && (
+            <div class="pt-2 border-t border-white/[0.06]">
+              <a
+                href={withBase(entry.link.href)}
+                class="inline-flex items-center gap-1 min-h-[36px] text-xs font-[var(--hud-font-mono)] text-[var(--hud-accent-text,var(--hud-accent))] hover:text-white no-underline transition-colors"
+              >
+                <span>Voir la fiche : {entry.link.label}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </div>
+
+  {/* Bouton Pagination (+30) */}
+  <div id="sc-dict-load-more-wrap" class="mt-5 flex justify-center" hidden={sortedEntries.length <= 30}>
+    <button
+      type="button"
+      id="sc-dict-load-more"
+      class="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#101725] hover:bg-[#151F32] border border-[var(--hud-border-strong,var(--hud-accent))] text-xs font-[var(--hud-font-mono)] font-semibold uppercase tracking-wider text-[var(--hud-accent-text,var(--hud-accent))] hover:text-white transition-colors cursor-pointer"
+    >
+      Afficher plus (+{Math.min(30, Math.max(0, sortedEntries.length - 30))}) — {Math.min(30, sortedEntries.length)} / {sortedEntries.length} affichés
+    </button>
+  </div>
+
+  {/* Message si aucun résultat */}
+  <div
+    id="sc-dict-empty"
+    hidden
+    class="rounded-[12px] bg-[#101725] border border-white/[0.08] p-8 text-center text-sm text-[#94A3B8]"
+  >
+    Aucun terme ne correspond à cette recherche. Essaie un autre mot-clé ou clique sur <strong>Reset</strong>.
+  </div>
+
+  {/* Bouton flottant Retour aux filtres (évite de chevaucher les contrôles ou le footer) */}
+  <button
+    type="button"
+    id="sc-dict-top"
+    hidden
+    aria-label="Remonter à la barre de recherche du dictionnaire"
+    class="sc-dict-top-btn fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 min-h-[44px] px-4 py-2.5 rounded-full font-[var(--hud-font-mono)] text-xs font-bold uppercase tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.65)] transition-all cursor-pointer border-0"
+  >
+    ↑ Filtres
+  </button>
+</section>
+
+<style>
+  .sc-dict-cat {
+    background-color: #090e17;
+    color: #cbd5e1;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .sc-dict-cat:hover {
+    border-color: var(--hud-border-strong, var(--hud-accent));
+    color: #ffffff;
+  }
+
+  .sc-dict-cat.is-active {
+    background-color: var(--hud-accent);
+    color: var(--hud-accent-contrast, #081018);
+    border-color: var(--hud-accent);
+  }
+
+  .sc-dict-letter {
+    color: #94a3b8;
+    border-color: transparent;
+  }
+
+  .sc-dict-letter:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .sc-dict-letter.is-active {
+    background-color: var(--hud-accent-soft);
+    color: var(--hud-accent-text, var(--hud-accent));
+    border-color: var(--hud-border-strong, var(--hud-accent));
+  }
+
+  .sc-dict-top-btn {
+    background-color: var(--hud-accent);
+    color: var(--hud-accent-contrast, #081018);
+  }
+
+  .sc-dict-top-btn:hover {
+    filter: brightness(1.08);
+  }
+</style>
+
+<script>
+  const root = document.getElementById('sc-dictionary-root');
+  if (root) {
+    const PAGE_SIZE = 30;
+    const searchInput = document.getElementById('sc-dict-search') as HTMLInputElement | null;
+    const countEl = document.getElementById('sc-dict-count');
+    const emptyEl = document.getElementById('sc-dict-empty');
+    const resetBtn = document.getElementById('sc-dict-reset');
+    const topBtn = document.getElementById('sc-dict-top');
+    const controlsEl = document.getElementById('sc-dict-controls');
+    const filtersDetails = document.getElementById('sc-dict-filters-details') as HTMLDetailsElement | null;
+    const loadMoreWrap = document.getElementById('sc-dict-load-more-wrap');
+    const loadMoreBtn = document.getElementById('sc-dict-load-more');
+    const catBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dict-cat]'));
+    const letterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dict-letter]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-dict-card]'));
+
+    let activeCat = 'all';
+    let activeLetter = 'ALL';
+    let visibleLimit = PAGE_SIZE;
+    const total = cards.length;
+
+    const normalize = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .toLowerCase();
+
+    // Index mémoire léger construit une fois au lieu de dupliquer le HTML
+    const cardSearchMap = new Map<HTMLElement, string>();
+    for (const card of cards) {
+      cardSearchMap.set(card, normalize(card.textContent || ''));
+    }
+
+    const applyFilter = () => {
+      const q = normalize(searchInput?.value || '');
+      let matchedCount = 0;
+      let shownCount = 0;
+
+      for (const card of cards) {
+        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        const matchLetter = activeLetter === 'ALL' || card.dataset.letter === activeLetter;
+        const matchQuery = !q || (cardSearchMap.get(card) || '').includes(q);
+        const match = matchCat && matchLetter && matchQuery;
+
+        if (match) {
+          matchedCount++;
+          if (shownCount < visibleLimit) {
+            card.hidden = false;
+            shownCount++;
+          } else {
+            card.hidden = true;
+          }
+        } else {
+          card.hidden = true;
+        }
+      }
+
+      if (countEl) countEl.textContent = `${matchedCount} / ${total} TERMES`;
+      if (emptyEl) emptyEl.hidden = matchedCount > 0;
+
+      if (loadMoreWrap && loadMoreBtn) {
+        const hasMore = shownCount < matchedCount;
+        loadMoreWrap.hidden = !hasMore;
+        if (hasMore) {
+          const nextStep = Math.min(PAGE_SIZE, matchedCount - shownCount);
+          loadMoreBtn.textContent = `Afficher plus (+${nextStep}) — ${shownCount} / ${matchedCount} affichés`;
+        }
+      }
+    };
+
+    // Garde <details> ouvert sur desktop (>= 768px) et fermé par défaut sur mobile (< 768px)
+    if (filtersDetails) {
+      const mq = window.matchMedia('(min-width: 768px)');
+      const syncDetailsForViewport = () => {
+        filtersDetails.open = mq.matches;
+      };
+      syncDetailsForViewport();
+      mq.addEventListener('change', syncDetailsForViewport);
+      window.addEventListener('pagehide', () => mq.removeEventListener('change', syncDetailsForViewport), {
+        once: true,
+      });
+    }
+
+    if (topBtn) {
+      const footerEl = document.querySelector('footer');
+      let rafId = 0;
+      const updateTopVisibility = () => {
+        rafId = 0;
+        const controlsVisible = controlsEl
+          ? controlsEl.getBoundingClientRect().bottom > 64
+          : window.scrollY < 450;
+        const footerVisible = footerEl
+          ? footerEl.getBoundingClientRect().top < window.innerHeight - 20
+          : false;
+        topBtn.hidden = controlsVisible || footerVisible || window.scrollY < 240;
+      };
+      const onScrollOrResize = () => {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(updateTopVisibility);
+      };
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      updateTopVisibility();
+      window.addEventListener(
+        'pagehide',
+        () => {
+          window.removeEventListener('scroll', onScrollOrResize);
+          window.removeEventListener('resize', onScrollOrResize);
+          if (rafId) window.cancelAnimationFrame(rafId);
+        },
+        { once: true }
+      );
+      topBtn.addEventListener('click', () => {
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => searchInput?.focus(), 350);
+      });
+    }
+
+    const syncCatButtons = () => {
+      for (const btn of catBtns) {
+        const active = btn.dataset.dictCat === activeCat;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('is-active', active);
+      }
+    };
+
+    const syncLetterButtons = () => {
+      for (const btn of letterBtns) {
+        const active = btn.dataset.dictLetter === activeLetter;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('is-active', active);
+      }
+    };
+
+    searchInput?.addEventListener('input', () => {
+      visibleLimit = PAGE_SIZE;
+      applyFilter();
+    });
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.dictCat || 'all';
+        visibleLimit = PAGE_SIZE;
+        syncCatButtons();
+        applyFilter();
+      });
+    });
+
+    letterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLetter = btn.dataset.dictLetter || 'ALL';
+        visibleLimit = PAGE_SIZE;
+        syncLetterButtons();
+        applyFilter();
+      });
+    });
+
+    loadMoreBtn?.addEventListener('click', () => {
+      visibleLimit += PAGE_SIZE;
+      applyFilter();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      activeCat = 'all';
+      activeLetter = 'ALL';
+      visibleLimit = PAGE_SIZE;
+      syncCatButtons();
+      syncLetterButtons();
+      applyFilter();
+    });
+
+    // Pré-remplissage depuis ?q=... (ex. clic depuis la recherche globale Ctrl+K)
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery && searchInput) {
+      searchInput.value = initialQuery;
+    }
+    applyFilter();
+  }
+</script>

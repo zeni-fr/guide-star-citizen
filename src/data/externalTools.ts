@@ -3,11 +3,11 @@ export interface ExternalToolLink {
   url: string;
   tag: string;
   desc: string;
-  accent?: 'cyan' | 'emerald' | 'amber' | 'red';
+  accent?: 'cyan' | 'emerald' | 'amber' | 'red' | 'gold';
 }
 
 export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
-  '01-debuter': [
+  debuter: [
     {
       name: 'Location Finder',
       url: 'https://citizen-starter-guide.com/star-citizen-location-finder/',
@@ -30,7 +30,7 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'cyan',
     },
   ],
-  '02-univers': [
+  univers: [
     {
       name: 'VerseGuide',
       url: 'https://verseguide.com/',
@@ -46,7 +46,7 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'amber',
     },
   ],
-  '03-survie-loi': [
+  'survie-loi': [
     {
       name: 'Cornerstone Finder',
       url: 'https://finder.cstone.space/',
@@ -62,12 +62,12 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'red',
     },
   ],
-  '04-vaisseaux': [
+  vaisseaux: [
     {
       name: 'Erkul Calculator',
       url: 'https://erkul.games/calculator',
       tag: 'LOADOUT & DPS',
-      desc: 'Tester vos composants et obtenir la liste d’achat exacte en jeu.',
+      desc: 'Tester tes composants et obtenir la liste d’achat exacte en jeu.',
       accent: 'cyan',
     },
     {
@@ -85,7 +85,7 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'cyan',
     },
   ],
-  '05-metiers': [
+  metiers: [
     {
       name: 'UEX Corp',
       url: 'https://uexcorp.space/',
@@ -108,7 +108,7 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'emerald',
     },
   ],
-  '06-combat': [
+  combat: [
     {
       name: 'Erkul Calculator',
       url: 'https://erkul.games/calculator',
@@ -124,7 +124,7 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'amber',
     },
   ],
-  '07-endgame': [
+  endgame: [
     {
       name: 'Exec Hangar Timer',
       url: 'https://exec.xyxyll.com/',
@@ -147,7 +147,7 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
       accent: 'emerald',
     },
   ],
-  '08-outils': [
+  outils: [
     {
       name: 'RSI Hotfix Central',
       url: 'https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central',
@@ -166,13 +166,20 @@ export const SECTION_EXTERNAL_TOOLS: Record<string, ExternalToolLink[]> = {
 };
 
 const SECTION_ALIAS: Record<string, string> = {
-  '01-preparation': '01-debuter',
-  '02-bases-vol': '01-debuter',
-  '03-metiers': '05-metiers',
-  '04-vaisseaux': '04-vaisseaux',
-  '05-combat-loi': '06-combat',
-  '06-pyro-endgame': '07-endgame',
-  '07-outils': '08-outils',
+  '01-preparation': 'debuter',
+  '02-bases-vol': 'debuter',
+  '03-metiers': 'metiers',
+  '04-vaisseaux': 'vaisseaux',
+  '05-combat-loi': 'combat',
+  '06-pyro-endgame': 'endgame',
+  '07-outils': 'outils',
+  '01-debuter': 'debuter',
+  '02-univers': 'univers',
+  '03-survie-loi': 'survie-loi',
+  '05-metiers': 'metiers',
+  '06-combat': 'combat',
+  '07-endgame': 'endgame',
+  '08-outils': 'outils',
 };
 
 export function getExternalToolsForSection(sectionId?: string): ExternalToolLink[] {

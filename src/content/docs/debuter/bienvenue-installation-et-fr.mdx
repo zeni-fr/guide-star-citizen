@@ -1,0 +1,288 @@
+---
+title: "Installation, Traduction FR & Starter Pack"
+description: "Prérequis PC (SSD obligatoire), parrainage, Starter Pack et traduction française (global.ini) pour bien démarrer Star Citizen Alpha 5.0 LIVE."
+section: "01-preparation"
+theme: "cyan"
+order: 1
+status: "complete"
+difficulty: "Débutant"
+readingTime: "6 min"
+banner: "/images/banner-starter-avenger-titan.webp"
+bannerAlt: "Aegis Avenger Titan prêt au départ pour un nouveau joueur Star Citizen"
+tldr:
+  goal: "Installer Star Citizen dans les meilleures conditions, passer l'interface en français et choisir un Starter Pack sans payer plus que nécessaire."
+  keyAction: "Installe le jeu sur SSD NVMe, renseigne un code de parrainage à la création du compte, et installe la traduction FR communautaire (global.ini)."
+  avoid: "Installer le jeu sur un disque dur mécanique (HDD), acheter un gros vaisseau en argent réel avant d'avoir testé en aUEC, ou lancer le jeu avec moins de 32 Go de RAM sans fichier d'échange."
+externalTools:
+  - name: "RSI Download & Launcher"
+    url: "https://robertsspaceindustries.com/download"
+    tag: "OFFICIEL CIG"
+    desc: "Télécharger le launcher officiel Roberts Space Industries et vérifier les prérequis."
+    accent: "cyan"
+  - name: "Traduction FR (Circus PES)"
+    url: "https://traduction.circuspes.fr/"
+    tag: "GLOBAL.INI FR"
+    desc: "Télécharger le fichier global.ini français à jour ou l'installateur communautaire."
+    accent: "emerald"
+  - name: "RSI Guide System"
+    url: "https://robertsspaceindustries.com/spectrum/guide"
+    tag: "PARRAINAGE EN JEU"
+    desc: "Trouver gratuitement un guide francophone expérimenté pour ta première session."
+    accent: "amber"
+  - name: "Referral Randomizer"
+    url: "https://gorefer.me/randomizer/STAR"
+    tag: "BONUS UEC"
+    desc: "Obtenir un code de parrainage communautaire avant de créer ton compte RSI."
+    accent: "cyan"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import HudCallout from '../../../components/HudCallout.astro';
+import Checklist from '../../../components/Checklist.astro';
+import BaseLink from '../../../components/BaseLink.astro';
+import Term from '../../../components/Term.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="ÉTAPE 01 — DÉPART ZÉRO" />
+  <HudBadge type="info" label="TRADUCTION FR" />
+  <HudBadge type="warn" label="SSD OBLIGATOIRE" />
+</div>
+
+Bienvenue dans le Verse ! Avant même de créer ton personnage ou de toucher aux commandes, **4 vérifications simples** t'évitent 90 % des galères classiques des nouveaux joueurs francophones (jeu en anglais, freezes sur HDD, mauvais pack de départ).
+
+<HudCallout type="tip" title="Parcours express 3 min">
+  <ol>
+    <li><strong>Vérifie ton PC :</strong> installe Star Citizen sur <strong>SSD NVMe</strong> (150 Go libres) avec idéalement <strong>32 Go de RAM</strong>.</li>
+    <li><strong>Crée ton compte avec un code de parrainage :</strong> saisis un <em>Referral Code</em> à l'inscription pour recevoir le bonus d'UEC de départ.</li>
+    <li><strong>Prends un pack de base :</strong> un Game Package simple (Mustang/Aurora, Cutter ou Avenger Titan) suffit à 100 % — tout le reste s'achète en jeu.</li>
+    <li><strong>Passe le jeu en français :</strong> télécharge <code>global.ini</code> sur <a href="https://traduction.circuspes.fr/" target="_blank" rel="noopener noreferrer">Circus PES</a> avant ton premier lancement.</li>
+  </ol>
+</HudCallout>
+
+---
+
+## 1. Prérequis PC &amp; Compte RSI : l'essentiel avant de cliquer
+
+| Composant PC | Minimum jouable | Recommandé (Alpha 5.0) | Pourquoi c'est critique |
+| :--- | :--- | :--- | :--- |
+| **Stockage** | **SSD SATA** (`150 Go` libres) | **SSD NVMe** (`150+ Go` libres) | Sur disque dur mécanique (HDD), les ascenseurs et sols ne chargent pas |
+| **Mémoire RAM** | `16 Go` *(avec pagefile SSD)* | **`32 Go` DDR4/DDR5** | Évite les crashs mémoire en ville (*Orison*, *Lorville*, *Area18*) |
+| **Carte graphique** | GPU `8 Go` VRAM (Vulkan/DX11) | GPU `12+ Go` VRAM (RTX / RX récent) | Indispensable pour les nuages volumétriques et le terrain *Genesis V5* |
+| **Processeur (CPU)** | 6 cœurs modernes | 8 cœurs+ (séries X3D excellentes) | Star Citizen est très gourmand sur le processeur dans les grandes villes |
+
+<HudAccordion title="Optimisation avancée : fichier d'échange Windows (16 Go de RAM)" tag="TECHNIQUE" tone="amber">
+  <p>Si ton PC ne dispose que de <strong>16 Go de RAM</strong>, configure un fichier d'échange Windows (<em>Pagefile</em>) manuel de <strong>24 à 32 Go (24 576 – 32 768 Mo)</strong> sur ton <strong>SSD NVMe principal</strong> afin d'éviter les retours bureau lors du chargement des grandes villes.</p>
+</HudAccordion>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="CHECK 01"
+    title="SSD NVMe Obligatoire"
+    subtitle="PRÉREQUIS MATÉRIEL N° 1"
+    image="/images/img-hangar.webp"
+    imageAlt="Hangar spatial chargé rapidement sur SSD"
+    verdict="INDISPENSABLE"
+    verdictTone="red"
+  >
+    Star Citizen diffuse ses décors planétaires en continu : prévois <strong>~120–150 Go libres sur SSD</strong> et idéalement <strong>32 Go de RAM</strong> (ou 16 Go + <em>pagefile</em> Windows de 24 Go sur SSD).
+  </VisualCard>
+
+  <VisualCard
+    step="CHECK 02"
+    title="Code de Parrainage (Referral)"
+    subtitle="UNIQUEMENT À LA CRÉATION DU COMPTE"
+    image="/images/img-starmap.webp"
+    imageAlt="Création de compte joueur et bonus de départ Star Citizen"
+    verdict="BONUS UEC"
+    verdictTone="emerald"
+  >
+    Avant de valider ton compte RSI, saisis un <strong>Referral Code</strong> (d'un ami ou via le <a href="https://gorefer.me/randomizer/STAR" target="_blank" rel="noopener noreferrer">générateur communautaire</a>) : il t'offre un bonus d'UEC de départ (et parfois un véhicule offert pendant les événements). Impossible à ajouter après coup.
+  </VisualCard>
+
+  <VisualCard
+    step="CHECK 03"
+    title="Passer le jeu en Français"
+    subtitle="TRADUCTION COMMUNAUTAIRE (GLOBAL.INI)"
+    image="/images/spawn-new-babbage.webp"
+    imageAlt="Station et interface traduite en français dans Stanton"
+    verdict="2 MINUTES"
+    verdictTone="cyan"
+  >
+    Le jeu étant en anglais par défaut, la communauté maintient un fichier <code>global.ini</code> supporté officiellement par CIG (<a href="https://traduction.circuspes.fr/" target="_blank" rel="noopener noreferrer">Circus PES</a> / <a href="https://scefra.fr/" target="_blank" rel="noopener noreferrer">SCEFRA</a>). Il traduit menus, contrats, bornes <Term id="ASOP" /> et inventaires sans aucun risque de bannissement.
+  </VisualCard>
+
+  <VisualCard
+    step="CHECK 04"
+    title="Règle d'or du Starter Pack"
+    subtitle="TOUT S'ACHÈTE EN JEU (aUEC)"
+    image="/images/img-300i.webp"
+    imageAlt="Vaisseau starter personnel prêt au vol"
+    verdict="ZÉRO PAY-TO-WIN"
+    verdictTone="amber"
+  >
+    Un <strong>Game Package de base (~45–60 €)</strong> suffit pour accéder à 100 % du contenu. Presque tous les vaisseaux s'achètent ou se louent rapidement en jeu avec des <Term id="aUEC" /> (voir <BaseLink href="/vaisseaux/progression-achat-vaisseaux/">Progression &amp; Achat de Vaisseaux</BaseLink>).
+  </VisualCard>
+</div>
+
+---
+
+## 2. Comparatif des Starter Packs : lequel choisir ?
+
+Tu n'as besoin que d'un seul **Game Package** contenant *Star Citizen Digital Download*. Voici le comparatif direct pour choisir sans te tromper :
+
+| Starter Pack | Budget indicatif | Soute (<Term id="SCU" />) | Lit intégré | Combat PvE | Profil conseillé |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mustang Alpha / Aurora MR** | `~45 €` *(entrée de gamme)* | `3–4 SCU` | Oui (Aurora) | Léger | Dépenser le strict minimum et tout acheter en <Term id="aUEC" /> |
+| **Drake Cutter** | `~55–60 €` | `4 SCU` + rampe | Oui + rack | Léger | Confort, rampe cargo pratique, grande autonomie Quantum |
+| **Aegis Avenger Titan** | `~70–75 €` *(recommandé)* | **`8 SCU` + rampe** | Oui | **Très bon** | Le roi polyvalent : utile du Jour 1 jusqu'à 100+ heures de jeu |
+| **Test Free Fly** | **`0 €`** *(événements)* | Vaisseaux prêtés | — | — | Vérifier la fluidité de ton PC gratuitement avant d'acheter |
+
+Filtre par profil ci-dessous pour les détails pratiques sur chaque option :
+
+<ProfileSwitcher
+  id="starter-pack-selector"
+  label="Choisis ton profil de Starter Pack"
+  options={[
+    {
+      id: "budget",
+      eyebrow: "ENTRÉE DE GAMME // ~45 €",
+      label: "Budget minimal",
+      hint: "Découvrir le jeu au meilleur prix et acheter le reste en aUEC.",
+      accent: "cyan",
+    },
+    {
+      id: "confort",
+      eyebrow: "POLYVALENT // RECOMMANDÉ",
+      label: "Confort & Polyvalence",
+      hint: "Soute cargo, lit et combat léger dès la première heure.",
+      accent: "emerald",
+    },
+    {
+      id: "freefly",
+      eyebrow: "TEST GRATUIT // 0 €",
+      label: "Tester en Free Fly",
+      hint: "Essayer Star Citizen gratuitement avant tout achat.",
+      accent: "amber",
+    },
+  ]}
+>
+  <div data-switcher-panel="budget">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Mustang Alpha / Aurora MR"
+        subtitle="PACKS D'ENTRÉE DE GAMME"
+        image="/images/banner-stanton.webp"
+        imageAlt="Vol d'entrée de gamme dans le système Stanton"
+        verdict="LE MOINS CHER"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Idéal si tu veux payer le strict minimum</strong> et progresser à 100 % en jeu.</li>
+          <li>Suffisant pour les premières livraisons, bunkers FPS et missions de démarrage (voir <BaseLink href="/metiers/missions-debutant/">Missions Débutant</BaseLink>).</li>
+          <li>Dès ta première session, tu pourras <strong>louer un cargo ou un vaisseau de minage</strong> en aUEC.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Drake Cutter"
+        subtitle="VAN SPATIAL · RAMPE & LIT"
+        image="/images/banner-starter-cutter.webp"
+        imageAlt="Drake Cutter posé dans son hangar"
+        verdict="PRATIQUE"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Rampe arrière confortable</strong> : parfait pour charger caisses, colis ou un petit véhicule sol.</li>
+          <li><strong>Grande autonomie Quantum</strong> et espace de vie complet (lit, rack d'armes).</li>
+          <li>Point faible : armement léger (peu adapté au dogfight prolongé).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  <div data-switcher-panel="confort" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Aegis Avenger Titan"
+        subtitle="LA RÉFÉRENCE POLYVALENTE"
+        image="/images/banner-starter-avenger-titan.webp"
+        imageAlt="Aegis Avenger Titan sur plateforme"
+        verdict="MEILLEUR CHOIX"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>8 SCU de soute avec rampe</strong> + accès rapide au cockpit par échelle.</li>
+          <li><strong>Armement très solide</strong> pour les premières primes PvE et les bunkers.</li>
+          <li>Reste utile même après 100 heures comme navette rapide à faible temps de <Term id="Claim" />.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Drake Cutlass Black (en jeu ou pack)"
+        subtitle="LE PALIER MULTI-RÔLE"
+        image="/images/img-cutlass.webp"
+        imageAlt="Drake Cutlass Black en vol"
+        verdict="ACHETABLE EN aUEC"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>46 SCU + tourelle duo + transport de ROC</strong> pour le minage planétaire.</li>
+          <li>Conseil malin : inutile de l'acheter en euros — il se loue ou s'achète très vite en aUEC (voir <BaseLink href="/vaisseaux/classes-et-roles/">Classes &amp; Rôles</BaseLink>).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  <div data-switcher-panel="freefly" hidden="until-found">
+    <p class="text-sm text-[#CBD5E1] mb-3">
+      Tu peux tester Star Citizen gratuitement à <strong>0 €</strong> lors des périodes <strong>Free Fly</strong> officielles avant d'acheter le moindre pack.
+    </p>
+    <HudAccordion title="Calendrier Free Fly & conseils de test (0 €)" tag="ESSAI GRATUIT" tone="amber">
+      <p>Plusieurs fois par an (<em>Invictus Launch Week</em> en mai, <em>Foundation Festival</em> en juillet, <em>CitizenCon / IAE</em> en novembre), CIG ouvre le jeu gratuitement pendant 7 à 14 jours avec des vaisseaux prêtés. C'est le meilleur moyen de vérifier la fluidité de ton PC avant d'acheter ton Starter Pack.</p>
+    </HudAccordion>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Installer la traduction française (`global.ini`) en 3 étapes
+
+1. **Télécharge le pack FR à jour** sur [**traduction.circuspes.fr**](https://traduction.circuspes.fr/) (ou [**scefra.fr**](https://scefra.fr/)) — tu peux récupérer soit le fichier `global.ini` manuel, soit l'installateur communautaire en 1 clic.
+2. **Copie `global.ini`** dans : `StarCitizen\LIVE\data\Localization\french_(france)\global.ini` (crée les sous-dossiers s'ils n'existent pas encore).
+3. **Active la langue** en créant (ou modifiant) `user.cfg` à la racine de `StarCitizen\LIVE\` avec la ligne : `g_language = french_(france)`.
+
+<HudAccordion title="Détails techniques : user.cfg & libellés @item_Name après un patch" tag="DÉPANNAGE FR" tone="cyan">
+  <ul>
+    <li><strong>Option <code>user.cfg</code> avancée :</strong> vérifie que le fichier s'appelle bien <code>user.cfg</code> (et non <code>user.cfg.txt</code> sous Windows) à la racine de <code>{'StarCitizen\\LIVE\\'}</code> et contient <code>g_language = french_(france)</code>.</li>
+    <li><strong>Correctif après patch majeur :</strong> si tu vois des libellés bruts du type <code>@item_Name...</code> après une mise à jour de CIG, télécharge simplement la nouvelle version de <code>global.ini</code> sur <a href="https://traduction.circuspes.fr/" target="_blank" rel="noopener noreferrer">Circus PES</a>. Garde aussi notre <BaseLink href="/outils/dictionnaire-star-citizen/">Dictionnaire (150 termes)</BaseLink> ouvert pour décoder les sigles anglais du chat.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Comment tirer le maximum de ce Compagnon
+
+- **Suis l'ordre logique** : commence par [Contrôles &amp; Réglages (AZERTY)](/debuter/controles-et-reglages/), puis [Création &amp; Spawn](/debuter/creation-et-spawn/) et [Décollage &amp; Vol](/debuter/decollage-vol-et-atterrissage/).
+- **Active le Mode Jeu (`⚡`)** dans la barre du haut si tu laisses ce guide ouvert sur un second écran pendant ta session : il allège le rendu navigateur.
+- **Utilise `Ctrl + K`** n'importe quand pour chercher instantanément une mécanique, un minerai, une touche ou un acronyme dans toutes les fiches et le dictionnaire.
+- **Coche « Marquer cette fiche maîtrisée »** pour suivre ta progression du Dossier 01 jusqu'à [Nyx](/univers/systeme-nyx-et-levski/) et aux [Secrets d'Experts](/endgame/secrets-lieux-caches-et-astuces-experts/).
+
+---
+
+## 5. Checklist de préparation avant lancement
+
+<Checklist
+  id="checklist-bienvenue-install"
+  title="Checklist Préparation — Premier Lancement"
+  items={[
+    "Star Citizen installé sur SSD NVMe avec au moins 30 Go d'espace libre restant",
+    "Compte RSI créé avec un code de parrainage (Referral Code) et Game Package vérifié dans My Hangar",
+    "Traduction française communautaire (global.ini + user.cfg via Circus PES / SCEFRA) installée",
+    "Pilotes GPU à jour et overlays lourds inutiles désactivés avant le premier lancement",
+    "Prêt à configurer les touches AZERTY dans la fiche suivante (Contrôles & Réglages)"
+  ]}
+/>

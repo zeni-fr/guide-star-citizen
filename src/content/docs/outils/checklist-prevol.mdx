@@ -1,0 +1,128 @@
+---
+title: "Checklist Pré-vol"
+description: "Checklist pré-vol interactive Star Citizen Alpha 5.0 (sauvegarde locale) : kit Engineering, Insured Loadout, imprint orbital et décollage express."
+section: "07-outils"
+theme: "cyan"
+order: 1
+status: "complete"
+difficulty: "Débutant"
+readingTime: "2 min"
+banner: "/images/img-hangar-personal.webp"
+bannerAlt: "Hangar personnel Star Citizen prêt pour les vérifications pré-vol"
+tldr:
+  goal: "Quitter ton hangar sans rien oublier (casque, imprint médical, kit Engineering et Insured Loadout)."
+  keyAction: "Confirme ton snapshot Insured Loadout à l'ASOP après toute modif, puis déroule R-Alt + R → L-Alt + N → Space → N."
+  avoid: "Descendre sur Nyx I sans imprint orbital préalable (aucun imprint ni RRR en surface) ou empiler plusieurs contrats Hauling vers la même destination."
+externalTools:
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "STATIONS & RRR"
+    desc: "Vérifie les stations orbitales disponibles avant de décoller vers Pyro ou Nyx I."
+    accent: "cyan"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "STATUT 5.0"
+    desc: "Vérifie les pannes en cours (auto-loading, hangars, RRR) avant de lancer ta session."
+    accent: "red"
+  - name: "SC Cargo Deck"
+    url: "https://sccargodeck.com/"
+    tag: "ALERTES STATIONS"
+    desc: "Affiche les alertes de pannes stations en direct pour tes trajets cargo."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="CHECKLIST INTERACTIVE" />
+  <HudBadge type="info" label="SAUVEGARDE LOCALE" />
+</div>
+
+Utilise ce tableau de bord avant chaque sortie de hangar ou expédition vers [Pyro / Nyx I](/univers/systeme-pyro-et-jump-points/). Tes cases cochées sont **sauvegardées automatiquement** dans ton navigateur (`localStorage`). En cas de blocage technique, garde sous la main la fiche [Résolution des Bugs Courants](/outils/resolution-bugs-courants/) et le guide [Ingénierie & Réparations](/vaisseaux/ingenierie-et-reparations/).
+
+---
+
+## 1. Ta Checklist Pré-vol (Alpha 5.0 LIVE)
+
+<Checklist
+  id="checklist-prevol-5-0"
+  title="Procédure Pré-vol Opérationnelle — Alpha 5.0"
+  items={[
+    "Vérifier sur le launcher le build 5.0.0-LIVE et recontrôler ses keybinds (doublons effacés et 5 touches tourelles supprimées en 5.0)",
+    "Vérifier son imprint médical sur une station opérationnelle avant d'aller vers Pyro ou Nyx I (éviter PSS Delta tant qu'elle est saturée)",
+    "Contrôler Game Settings > Power - Draw missing power from other pools when assigning si tu utilises F5–F8",
+    "Équiper : casque (L-Alt + H), armure + sac à dos (armes longues compatibles sac léger), Med-Pens et chargeurs",
+    "Emporter un Multi-Tool (4) + Cambio-Lite SRT + canisters RMC pour les réparations Engineering (et fusibles en multicrew)",
+    "Après toute modification du vaisseau, confirmer le snapshot Insured Loadout au terminal ASOP",
+    "Contrôler Hydrogène, Quantum Fuel, Jump Drive, extincteurs rangés et pièces de rechange ≤ Taille 2 (remplaçables en vol)",
+    "Pour le Hauling / Contested Zones : tester le kiosque d'inventaire/ascenseur avant d'engager du fret ou une clé",
+    "Exécuter la séquence départ : R-Alt + R → L-Alt + N → ouverture totale du hangar → Space → N"
+  ]}
+/>
+
+---
+
+## 2. Les 4 contrôles visuels avant de décoller
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="CONTRÔLE 01"
+    title="Séquence cockpit express"
+    subtitle="DÉCOLLAGE EN ~1 MINUTE"
+    image="/images/img-cockpit-mfd.webp"
+    imageAlt="Cockpit prêt pour la séquence Flight Ready et ATC"
+    verdict="4 TOUCHES"
+    verdictTone="cyan"
+  >
+    <Keybind keys={["R-Alt", "R"]} /> Flight Ready → <Keybind keys={["L-Alt", "N"]} /> appel ATC → attends l'ouverture complète des portes → <Keybind keys={["Space"]} /> décollage vertical → <Keybind keys={["N"]} /> rentre le train.
+  </VisualCard>
+
+  <VisualCard
+    step="CONTRÔLE 02"
+    title="Kit Engineering de bord"
+    subtitle="AUTONOMIE EN VOL (TAILLE ≤ 2)"
+    image="/images/img-engineering-fuse.webp"
+    imageAlt="Outils de réparation et composants de rechange S1-S2"
+    verdict="SURVIE 5.0"
+    verdictTone="amber"
+  >
+    Garde toujours un <strong>Multi-Tool</strong> (<Keybind keys={["4"]} />) monté en <strong>Cambio-Lite SRT</strong>, des canisters <strong>RMC</strong>, des <strong>fusibles</strong> (relais actifs dès 1 fusible) et tes extincteurs rangés sur socle.
+  </VisualCard>
+
+  <VisualCard
+    step="CONTRÔLE 03"
+    title="Imprint & RRR avant Nyx I"
+    subtitle="SÉCURITÉ EXPÉDITION FRONTIÈRE"
+    image="/images/spawn-levski.webp"
+    imageAlt="Station Levski servant de base orbitale avant descente sur Nyx I"
+    verdict="OBLIGATOIRE"
+    verdictTone="red"
+  >
+    Aucun <em>imprint</em> médical ni service RRR n'existe sur la surface de <strong>Nyx I</strong>. Enregistre ton respawn sur <strong>PSS Alpha / Lambda / Theta</strong>, <strong>Levski</strong> ou <strong>Pyro Gateway (Nyx)</strong> avant de descendre.
+  </VisualCard>
+
+  <VisualCard
+    step="CONTRÔLE 04"
+    title="Insured Loadout & Hauling"
+    subtitle="ASOP INTERNE & ASCENSEURS"
+    image="/images/img-freight-elevator.webp"
+    imageAlt="Chargement de fret sur ascenseur de hangar interne"
+    verdict="ANTI-BUG 5.0"
+    verdictTone="emerald"
+  >
+    Confirme ton <strong>Insured Loadout</strong> à l'ASOP interne après chaque modif, et ne garde qu'<strong>un seul contrat Hauling actif par destination</strong> pour éviter le refus connu des ascenseurs de fret en 5.0.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Rappel rapide avant session
+
+<HudAccordion title="Pourquoi recontrôler mes touches en Alpha 5.0 ?" tag="KEYBINDS 5.0" tone="cyan">
+  Le passage en <strong>Alpha 5.0 LIVE</strong> a nettoyé les doublons de raccourcis et supprimé <strong>5 touches de tourelles</strong>. Pense aussi à activer <em>Power - Draw missing power from other pools when assigning</em> dans <em>Game Settings</em> si tu pilotes ton énergie avec <Keybind keys={["F5"]} />–<Keybind keys={["F8"]} />.
+</HudAccordion>

@@ -1,0 +1,122 @@
+---
+/**
+ * Term.astro — Infobulle lexique interactive reliée au Dictionnaire (150 termes).
+ * Permet d'expliquer instantanément le jargon Star Citizen aux débutants sans quitter la lecture.
+ */
+import { GLOSSARY_ENTRIES } from '../data/glossaryTerms';
+import { withBase } from '../utils/url';
+
+interface Props {
+  id: string;
+  label?: string;
+}
+
+const { id, label } = Astro.props;
+const norm = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+
+const needle = norm(id);
+const entry =
+  GLOSSARY_ENTRIES.find((e) => norm(e.term) === needle) ??
+  GLOSSARY_ENTRIES.find((e) => e.aka && norm(e.aka).includes(needle)) ??
+  GLOSSARY_ENTRIES.find((e) => norm(e.term).includes(needle));
+
+const displayLabel = label ?? id;
+const dictHref = withBase(
+  `/outils/dictionnaire-star-citizen/?q=${encodeURIComponent(entry?.term ?? id)}`
+);
+---
+
+{entry ? (
+  <span class="sc-term" data-sc-term>
+    <button type="button" class="sc-term__btn" aria-expanded="false">
+      <slot>{displayLabel}</slot>
+    </button>
+    <span class="sc-term__popover" role="tooltip">
+      <span class="block font-[var(--hud-font-display)] text-sm font-bold uppercase tracking-wide text-white mb-0.5">
+        {entry.term}
+        {entry.aka && (
+          <span class="ml-1.5 font-[var(--hud-font-mono)] text-[10px] font-normal text-[var(--hud-accent-text)]">
+            ({entry.aka})
+          </span>
+        )}
+      </span>
+      <span class="block text-[12px] text-[#CBD5E1] leading-snug">{entry.definition}</span>
+      <a
+        href={dictHref}
+        class="inline-block mt-1.5 font-[var(--hud-font-mono)] text-[10.5px] text-[var(--hud-accent-text)] hover:text-white no-underline"
+      >
+        Voir dans le Dictionnaire &rarr;
+      </a>
+    </span>
+  </span>
+) : (
+  <strong><slot>{displayLabel}</slot></strong>
+)}
+
+<script>
+  if (!(window as any).__scTermBound) {
+    (window as any).__scTermBound = true;
+
+    const clampDesktopPopover = (termRoot: HTMLElement) => {
+      if (window.innerWidth < 640) return;
+      const pop = termRoot.querySelector<HTMLElement>('.sc-term__popover');
+      if (!pop) return;
+      pop.style.setProperty('--term-shift-x', '0px');
+      const rect = pop.getBoundingClientRect();
+      const pad = 12;
+      if (rect.left < pad) {
+        pop.style.setProperty('--term-shift-x', `${Math.ceil(pad - rect.left)}px`);
+      } else if (rect.right > window.innerWidth - pad) {
+        pop.style.setProperty('--term-shift-x', `${Math.floor(window.innerWidth - pad - rect.right)}px`);
+      }
+    };
+
+    document.addEventListener('pointerenter', (e) => {
+      const target = e.target as HTMLElement | null;
+      const termRoot = target?.closest?.<HTMLElement>('[data-sc-term]');
+      if (termRoot) clampDesktopPopover(termRoot);
+    }, true);
+
+    document.addEventListener('pointerleave', (e) => {
+      const target = e.target as HTMLElement | null;
+      const termRoot = target?.closest?.<HTMLElement>('[data-sc-term]');
+      if (termRoot) delete termRoot.dataset.dismissed;
+    }, true);
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      const termRoot = target?.closest<HTMLElement>('[data-sc-term]');
+      document.querySelectorAll<HTMLElement>('[data-sc-term][data-open="true"]').forEach((el) => {
+        if (el !== termRoot) {
+          el.dataset.open = 'false';
+          el.querySelector('button')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (termRoot && target?.closest('.sc-term__btn')) {
+        delete termRoot.dataset.dismissed;
+        const next = termRoot.dataset.open !== 'true';
+        termRoot.dataset.open = String(next);
+        termRoot.querySelector('button')?.setAttribute('aria-expanded', String(next));
+        if (next) clampDesktopPopover(termRoot);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll<HTMLElement>('[data-sc-term]').forEach((el) => {
+        el.dataset.open = 'false';
+        el.dataset.dismissed = 'true';
+        const btn = el.querySelector<HTMLButtonElement>('button');
+        if (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+          if (document.activeElement === btn) btn.blur();
+        }
+      });
+    });
+  }
+</script>

@@ -1,0 +1,289 @@
+---
+title: "Système Pyro & Jump Points"
+description: "Traverse les Jump Points Stanton–Pyro–Nyx sans éjection, repère les 3 hubs clés de Pyro et prépare-toi aux Contested Zones et à Storm Breaker."
+section: "06-pyro-endgame"
+theme: "red"
+order: 1
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "4 min"
+banner: "/images/banner-pyro.webp"
+bannerAlt: "Vue dramatique du système hors-la-loi Pyro dans Star Citizen"
+tldr:
+  goal: "Traverser un Jump Point proprement, survivre aux grandes distances de Pyro (13 AU) et savoir où trouver les Contested Zones."
+  keyAction: "Vérifie ton Jump Drive (~16k aUEC chez Platinum Bay), monte un FoxFire/LightFire sur chasseur S1 et embarque tes rations de Stanton."
+  avoid: "Traverser Pyro avec un moteur S1 de combat court rayon ou approcher une station Rough & Ready avec un timer PvP de 5 minutes actif."
+externalTools:
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "CARTE PYRO"
+    desc: "Localiser les 13 stations, avant-postes et relais carburant de Pyro."
+    accent: "red"
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "AUTONOMIE QT"
+    desc: "Vérifier que ton vaisseau encaisse les 50 à 136 Gm de Pyro."
+    accent: "cyan"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "PLANÈTES PYRO"
+    desc: "Explorer les 6 planètes, 6 lunes et sites Storm Breaker de Pyro."
+    accent: "amber"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX PYRO"
+    desc: "Comparer les prix RMC (Rat's Nest) et carburant (Megumi Refueling)."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="danger" label="LAWLESS / PVP" />
+  <HudBadge type="warn" label="13 AU · 13 STATIONS" />
+  <HudBadge type="profit" label="EXECUTIVE HANGAR" />
+</div>
+
+En Alpha 5.0, **Stanton, Pyro et Nyx forment un triangle navigable en un saut** via **6 Gateways actives**. Deux fois plus vaste que Stanton (**13 AU**), **Pyro** est un système **sans loi ni CrimeStat** centré sur une étoile naine de classe K, regroupant **6 planètes**, **6 lunes** et **13 stations spatiales**.
+
+---
+
+## 1. Traverser un Jump Point en 4 étapes
+
+Avant de sauter, vérifie que ton vaisseau possède un **Jump Drive** dans le mobiGlas (<Keybind keys={["F1"]} /> → *Vehicle Loadout*) — sinon, achète-le chez **Platinum Bay** (Gateways, Port Tressler ou Orbituary) pour environ **16 000 aUEC**.
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Plein complet à la Gateway"
+    subtitle="HYDROGÈNE + QUANTIQUE + JUMP DRIVE"
+    image="/images/spawn-everus-harbor.webp"
+    imageAlt="Station Gateway avant la traversée d'un Jump Point"
+    verdict="PRÉPARATION"
+    verdictTone="cyan"
+  >
+    Fais le plein d'<strong>H₂ et de QT</strong> à la Gateway (Stanton, Pyro ou Nyx) et vérifie que ton autonomie couvre les longues distances de Pyro.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Approcher & passer en NAV"
+    subtitle="MAINTIEN B · SOUS-MODE QT"
+    image="/images/img-jump-point.webp"
+    imageAlt="Vortex lumineux d'un Jump Point ouvert dans l'espace"
+    verdict="SYNCHRONISATION"
+    verdictTone="amber"
+  >
+    Approche le marqueur du vortex, passe en mode <strong>NAV</strong> (<Keybind keys={["B"]} />) et aligne ton nez droit sur l'anomalie : la synchronisation démarre toute seule.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Ouvrir & piloter à la main"
+    subtitle="LMB SI FERMÉ · ZÉRO PILOTE AUTO"
+    image="/images/img-pyro-system.webp"
+    imageAlt="Traversée manuelle d'un tunnel de trou de ver"
+    verdict="PILOTAGE ACTIF"
+    verdictTone="red"
+  >
+    Si le trou de ver est fermé, clique <code>LMB</code> dès l'invite HUD. Dans le tunnel, <strong>pilote manuellement</strong> pour rester dans la veine stable et éviter les parois et piliers.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Surveiller la distorsion"
+    subtitle="SORTIE DEVANT LA GATEWAY"
+    image="/images/img-checkmate.webp"
+    imageAlt="Arrivée dans le système Pyro face à la station"
+    verdict="ARRIVÉE"
+    verdictTone="emerald"
+  >
+    Chaque choc augmente ta <strong>distorsion</strong> : au-delà du seuil, tu es éjecté (souvent renvoyé au départ). Si tu tiens le cap, tu ressors devant la Gateway cible !
+  </VisualCard>
+</div>
+
+---
+
+## 2. Explorer Pyro selon ton objectif
+
+Clique sur l'onglet qui correspond à ta sortie :
+
+<ProfileSwitcher
+  id="pyro-focus-selector"
+  label="Choisis ton focus dans Pyro"
+  options={[
+    {
+      id: "hubs",
+      eyebrow: "STATIONS // HANGARS XL",
+      label: "Les 3 Hubs Majeurs",
+      hint: "Checkmate, Orbituary et Ruin Station.",
+      accent: "red",
+    },
+    {
+      id: "planetes-relais",
+      eyebrow: "13 AU // CARBURANT",
+      label: "Planètes & Relais Fuel",
+      hint: "Les 6 planètes et les 8 stations Rough & Ready.",
+      accent: "amber",
+    },
+    {
+      id: "endgame",
+      eyebrow: "PVPVE // LOOT",
+      label: "Contested Zones & Storm",
+      hint: "7 Compboards, Executive Hangar et Storm Breaker.",
+      accent: "emerald",
+    },
+  ]}
+>
+  {/* PANNEAU 3 HUBS */}
+  <div data-switcher-panel="hubs">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Checkmate & Orbituary"
+        subtitle="MONOX (PYR2-L4) & BLOOM (PYRO III)"
+        image="/images/spawn-orbituary.webp"
+        imageAlt="Station Orbituary en orbite de Bloom dans Pyro"
+        verdict="HUBS CENTRAUX"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>Hangars jusqu'à XL</strong>, accès direct Cargo/Refinery depuis les ascenseurs de hangar, Clinique et vente de vaisseaux.</li>
+          <li><strong>Checkmate :</strong> raffinerie (<code>Tungsten +4 %</code>, <code>Quantainium +2 %</code>) et Contested Zone (Compboards 1–3).</li>
+          <li><strong>Orbituary :</strong> hub central idéal pour rayonner + Contested Zone (Compboards 4 et 7).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Ruin Station & Gateways UEE"
+        subtitle="TERMINUS (PYRO VI) · STANTON / NYX GW"
+        image="/images/spawn-ruin-station.webp"
+        imageAlt="Ruin Station en orbite de Terminus"
+        verdict="VÉTÉRANS PVP"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Ruin Station :</strong> 18 boutiques, raffinerie, Contested Zone <em>Ghost Arena</em> (Compboards 5–6) — très fréquentée en PvP.</li>
+          <li><strong>Stanton &amp; Nyx Gateways (Pyro) :</strong> gérées par l'UEE avec Raffinerie, Cargo + Loading Dock et Clinique.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU PLANÈTES & RELAIS */}
+  <div data-switcher-panel="planetes-relais" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Les 6 Planètes & 6 Lunes"
+        subtitle="PYRO I À TERMINUS (PYRO VI)"
+        image="/images/img-pyro-bloom.webp"
+        imageAlt="Planète Bloom dans le système Pyro"
+        verdict="6 PLANÈTES"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Pyro I :</strong> tempêtes électriques, radiations et complexes <em>Lazarus</em> (Storm Breaker) · <em>Akiro Cluster</em> en PYR1-L3.</li>
+          <li><strong>Monox (II) &amp; Bloom (III) :</strong> atmosphère CO sur Monox ; Bloom froid mais respirable (plateformes <code>PYAM-SUPVISR-3-4/3-5</code>).</li>
+          <li><strong>Pyro IV, Pyro V (6 lunes) &amp; Terminus (VI) :</strong> <em>Farro Data Centers</em> (IV), faune <strong>Valakkar</strong> (V) et méthane glacé (VI).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="8 Relais Carburant Rough & Ready"
+        subtitle="NE TOMBE JAMAIS EN PANNE SÈCHE"
+        image="/images/img-starfarer.webp"
+        imageAlt="Ravitaillement en carburant dans le système Pyro"
+        verdict="ESCALE CLÉ"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Bloom :</strong> <em>Starlight</em> (L1), <em>Patch City</em> (L3 — nuage dense, utilise le ping radar).</li>
+          <li><strong>Pyro V :</strong> <em>Gaslight</em> (L2), <em>Rod's Fuel</em> (L4), <em>Rat's Nest</em> (L5 — top revente RMC ~7 700 aUEC/SCU).</li>
+          <li><strong>Terminus :</strong> <em>Endgame</em> (L3), <em>Dudley &amp; Daughters</em> (L4), <em>Megumi Refueling</em> (L5 — QT tanker le moins cher : 970 aUEC/SCU).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ENDGAME */}
+  <div data-switcher-panel="endgame" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Contested Zones & Executive Hangar"
+        subtitle="DONJONS PVPVE → VAISSEAU GRATUIT"
+        image="/images/img-contested-zone.webp"
+        imageAlt="Équipe tactique en combat dans une Contested Zone"
+        verdict="7 COMPBOARDS"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Sans armistice dans Checkmate, Orbituary et Ruin : prévois fusibles et cartes <em>Supervisor</em> (<code>PYAM-SUPVISR-3-4/3-5</code>).</li>
+          <li>Réunis les <strong>7 Compboards</strong> puis insère-les à <strong>PYAM-EXHANG-0-1</strong> en phase verte pour loot militaire et <strong>réclamer un vaisseau gratuit</strong> lié à l'ASOP.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Storm Breaker (Radiations)"
+        subtitle="PYRO IV (FARRO) & PYRO I (LAZARUS)"
+        image="/images/img-pyro-monox.webp"
+        imageAlt="Environnement hostile et tempêtes de radiations dans Pyro"
+        verdict="ACTIF 5.0"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Tempêtes dynamiques, <strong>radiations</strong> et faune irradiée (Kopions, vers <strong>Valakkar</strong> jusqu'à l'Apex).</li>
+          <li><strong>Indispensable :</strong> combinaison antiradiation (<em>Stirling Exploration Suit</em>) et <em>CureLife DeconPen Xtra</em>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Règles de survie & distances critiques
+
+<HudAccordion title="Distances QT critiques dans Pyro (ne pars pas en stock !)" tag="AUTONOMIE" tone="amber">
+  Un chasseur S1 stock plafonne souvent à <code>32–61 Gm</code>. Or les trajets de Pyro montent très vite :
+  <ul>
+    <li><strong>Checkmate ↔ Orbituary :</strong> <code>27,99 Gm</code></li>
+    <li><strong>Orbituary ↔ Ruin Station :</strong> <code>51,59 Gm</code></li>
+    <li><strong>Terminus ↔ Pyro V :</strong> <code>101,00 Gm</code></li>
+    <li><strong>Endgame ↔ Ruin Station :</strong> <code>136,49 Gm</code></li>
+  </ul>
+  Équipe un <strong>FoxFire</strong> ou <strong>LightFire</strong> en S1, ou jalonne tes sauts par les relais Rough &amp; Ready.
+</HudAccordion>
+
+<HudAccordion title="Règles PvP, Timer 5 min, consommables & Solar Flares" tag="SURVIE PYRO" tone="red">
+  <ul>
+    <li><strong>Timer d'hostilité (5 min) :</strong> les stations Rough &amp; Ready accueillent tout le monde sauf si tu as un timer PvP actif (leurs tourelles t'ouvrent alors le feu).</li>
+    <li><strong>Factions au sol :</strong> CFP et Headhunters tirent à vue en réputation négative ; <strong>XenoThreat</strong> tire sur tout le monde.</li>
+    <li><strong>Nourriture locale :</strong> les rations achetées dans Pyro infligent souvent des malus (toxicité) — amène tes boissons de Stanton.</li>
+    <li><strong>Solar Flares / CME :</strong> toujours <strong>NON actives</strong> en Alpha 5.0 LIVE. Portails Terra, Magnus, Hadrian, Oso et Cano encore fermés.</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist Expédition Pyro & Jump Point
+
+<Checklist
+  id="checklist-univers-pyro-jump"
+  title="Checklist Expédition Pyro & Jump Point"
+  items={[
+    "Vérifier la présence d'un Jump Drive dans le mobiGlas (F1 → Vehicle Loadout) ou l'acheter chez Platinum Bay (~16 000 aUEC).",
+    "Contrôler la portée QT pour les sauts Pyro (27,99 à 136,49 Gm) et monter un FoxFire / LightFire sur chasseur S1.",
+    "Faire le plein complet d'H2 et de QT à la station Gateway avant de s'aligner sur l'entrée du vortex.",
+    "En traversée de Jump Point : passer en NAV (B), ouvrir si besoin au LMB, et piloter manuellement sans heurter les piliers.",
+    "Prévoir rations propres (sans malus Pyro), équipement antiradiation pour Storm Breaker et purger tout timer PvP de 5 min avant d'approcher une station R&R."
+  ]}
+/>

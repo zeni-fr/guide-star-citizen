@@ -1,0 +1,72 @@
+---
+/**
+ * FlightCycleDiagram.astro — Schéma vectoriel tactique du cycle de vol en 6 étapes
+ * (extrait en composant Astro pour garantir un rendu SVG intact hors parseur MDX).
+ */
+---
+
+<div class="hud-diagram" role="region" aria-label="Schéma tactique du cycle de vol">
+  <div class="min-w-[760px]">
+    <svg
+      viewBox="0 0 1200 220"
+      width="1200"
+      height="220"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Schéma complet du cycle de vol en 6 étapes : Hangar ATC, Décollage SCM, Transition NAV, Saut Quantique, Approche SCM, Atterrissage"
+    >
+      <defs>
+        <marker id="flight-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+        </marker>
+        <marker id="flight-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+        </marker>
+      </defs>
+      <line x1="16" y1="24" x2="1184" y2="24" stroke="rgba(56,189,248,0.28)" stroke-width="1" stroke-dasharray="4 4" />
+      <text x="16" y="16" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="11" letter-spacing="1.4">
+        MOBI_OS // CYCLE DE VOL COMPLET — MASTER MODES (CYAN = SCM / AMBRE = NAV)
+      </text>
+      <polygon points="16,48 176,48 188,60 188,162 28,162 16,150" fill="rgba(12,22,38,0.9)" stroke="#38BDF8" stroke-width="1.6" />
+      <text x="30" y="74" fill="#38BDF8" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">01 // HANGAR</text>
+      <text x="30" y="98" fill="#F8FAFC" font-family="var(--hud-font-display)" font-size="15" font-weight="700">HANGAR (ATC)</text>
+      <text x="30" y="122" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="10">[R-Alt+R] Ready</text>
+      <text x="30" y="140" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="10">[L-Alt+N] Portes</text>
+      <line x1="192" y1="105" x2="214" y2="105" stroke="#38BDF8" stroke-width="2" marker-end="url(#flight-arrow-cyan)" />
+      <polygon points="218,48 378,48 390,60 390,162 230,162 218,150" fill="rgba(12,22,38,0.9)" stroke="#38BDF8" stroke-width="1.6" />
+      <text x="232" y="74" fill="#38BDF8" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">02 // MODE SCM</text>
+      <text x="232" y="98" fill="#F8FAFC" font-family="var(--hud-font-display)" font-size="15" font-weight="700">DÉCOLLAGE</text>
+      <text x="232" y="122" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="10">[Espace] Vertical</text>
+      <text x="232" y="140" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="10">[N] Train rentré</text>
+      <line x1="394" y1="105" x2="416" y2="105" stroke="#F59E0B" stroke-width="2" marker-end="url(#flight-arrow-amber)" />
+      <polygon points="420,48 580,48 592,60 592,162 432,162 420,150" fill="rgba(12,22,38,0.9)" stroke="#F59E0B" stroke-width="1.6" />
+      <text x="434" y="74" fill="#F59E0B" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">03 // MODE NAV</text>
+      <text x="434" y="98" fill="#F8FAFC" font-family="var(--hud-font-display)" font-size="15" font-weight="700">TRANSITION</text>
+      <text x="434" y="122" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="10">[B] Maintien</text>
+      <text x="434" y="140" fill="#F59E0B" font-family="var(--hud-font-mono)" font-size="10">Boucliers : OFF</text>
+      <line x1="596" y1="105" x2="618" y2="105" stroke="#F59E0B" stroke-width="2" marker-end="url(#flight-arrow-amber)" />
+      <polygon points="622,48 782,48 794,60 794,162 634,162 622,150" fill="rgba(12,22,38,0.9)" stroke="#F59E0B" stroke-width="1.6" />
+      <text x="636" y="74" fill="#F59E0B" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">04 // QUANTUM</text>
+      <text x="636" y="98" fill="#F8FAFC" font-family="var(--hud-font-display)" font-size="15" font-weight="700">SAUT QUANTIQUE</text>
+      <text x="636" y="122" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="10">Calib. 100 %</text>
+      <text x="636" y="140" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="10">[Clic G] Sauter</text>
+      <line x1="798" y1="105" x2="820" y2="105" stroke="#38BDF8" stroke-width="2" marker-end="url(#flight-arrow-cyan)" />
+      <polygon points="824,48 984,48 996,60 996,162 836,162 824,150" fill="rgba(12,22,38,0.9)" stroke="#38BDF8" stroke-width="1.6" />
+      <text x="838" y="74" fill="#38BDF8" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">05 // MODE SCM</text>
+      <text x="838" y="98" fill="#F8FAFC" font-family="var(--hud-font-display)" font-size="15" font-weight="700">APPROCHE</text>
+      <text x="838" y="122" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="10">[B] Retour SCM</text>
+      <text x="838" y="140" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="10">Molette : Vitesse</text>
+      <line x1="1000" y1="105" x2="1022" y2="105" stroke="#38BDF8" stroke-width="2" marker-end="url(#flight-arrow-cyan)" />
+      <polygon points="1026,48 1184,48 1184,150 1172,162 1026,162" fill="rgba(12,22,38,0.9)" stroke="#10B981" stroke-width="1.6" />
+      <text x="1040" y="74" fill="#10B981" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">06 // TOUCHDOWN</text>
+      <text x="1040" y="98" fill="#F8FAFC" font-family="var(--hud-font-display)" font-size="15" font-weight="700">ATTERRISSAGE</text>
+      <text x="1040" y="122" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="10">[L-Alt+N] + [N]</text>
+      <text x="1040" y="140" fill="#10B981" font-family="var(--hud-font-mono)" font-size="10">[N] Maintien Auto</text>
+      <line x1="16" y1="194" x2="1184" y2="194" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+      <text x="16" y="212" fill="#38BDF8" font-family="var(--hud-font-mono)" font-size="10.5">● SCM : Boucliers &amp; armes actifs — vitesse manœuvrable</text>
+      <text x="480" y="212" fill="#F59E0B" font-family="var(--hud-font-mono)" font-size="10.5">● NAV : Haute vitesse &amp; Quantum — boucliers désactivés</text>
+      <text x="920" y="212" fill="#10B981" font-family="var(--hud-font-mono)" font-size="10.5">● TOUCHDOWN : Moteurs [I] coupés</text>
+    </svg>
+  </div>
+  <div class="hud-diagram__caption">Schéma tactique 6 étapes<span class="md:hidden"> · Fais défiler horizontalement sur mobile</span></div>
+</div>

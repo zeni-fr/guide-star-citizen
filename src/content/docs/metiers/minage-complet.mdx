@@ -1,0 +1,291 @@
+﻿---
+title: "Minage Complet"
+description: "Guide complet du minage Alpha 5.0 : revenu aUEC vs qualité Crafting T0 (1–1 000), gemmes ROC/FPS, Golem/Prospector/MOLE et protocole Quantainium."
+section: "03-metiers"
+theme: "emerald"
+order: 5
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/img-mining-laser.webp"
+bannerAlt: "Vaisseau minier fracturant un astéroïde dans Star Citizen"
+tldr:
+  goal: "Extraire les bons minerais selon ton objectif : volume brut pour vendre aux PNJ (Riccite Pyro) ou haute qualité >750–900+ pour le Crafting T0."
+  keyAction: "Scan en cône 45° (V), réalise TOUTES tes fractures et sous-fractures avant la moindre aspiration, puis extrais en une seule passe."
+  avoid: "Aspirer du Quantainium trop tôt (déclenche le chrono d'instabilité) ou tenter de changer le laser Pitman verrouillé du Drake Golem."
+externalTools:
+  - name: "SCMiner"
+    url: "https://scminer.rocks/"
+    tag: "BASE MINAGE"
+    desc: "Consulter les 17 ressources, signatures RS, têtes de minage, modules et gisements par planète."
+    accent: "emerald"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX LIVE"
+    desc: "Vérifier les meilleurs acheteurs PNJ pour le Quantainium, Stileron, Savrilium et gemmes."
+    accent: "cyan"
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "LOADOUTS"
+    desc: "Comparer les têtes de minage (Helix, Lancet, Hofstede) et trouver où les acheter."
+    accent: "amber"
+  - name: "SCCrafter"
+    url: "https://sccrafter.com/"
+    tag: "CRAFTING T0"
+    desc: "Identifier les minerais haute qualité (>750 / 900+) recherchés pour le crafting."
+    accent: "red"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+import MiningRefiningDiagram from '../../../components/MiningRefiningDiagram.astro';
+import Term from '../../../components/Term.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="CRAFTING QUALITÉ T0" />
+  <HudBadge type="info" label="GEMMES & VAISSEAUX" />
+  <HudBadge type="warn" label="QUANTAINIUM" />
+</div>
+
+En **Alpha 5.0**, le minage répond à deux objectifs bien distincts : le **profit direct en aUEC** (la qualité n'influence pas les terminaux PNJ — le **Riccite** sur Pyro reste roi) et le **farm qualité <Term id="Crafting" label="Crafting T0" />** (score `1` à `1 000`, avec un fort attrait pour les lots `>750` / `900+` sur Pyro et [Nyx I](/univers/systeme-nyx-et-levski/)).
+
+<MiningRefiningDiagram />
+
+---
+
+## Comparatif des minerais &amp; gemmes rentables (Alpha 5.0)
+
+| Ressource | Plateforme | Prix indicatif / SCU | Zone phare | Particularité Alpha 5.0 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Janalite** | FPS (OreBit) | **~1,8 M aUEC** | Grottes profondes Stanton | Gemme la plus rare, vente directe sans raffinage |
+| **Hadanite / Feynmaline** | FPS / ROC | **390k – 600k aUEC** | Lunes Stanton &amp; Pyro | Idéal démarrage petit budget (location ROC `~2,5k/j`) |
+| **Quantainium** | Prospector / MOLE | **~170k aUEC** | Ceinture Aaron / Pyro | Instable après aspiration — **vendre au marché libre** |
+| **Stileron / Savrilium** | Prospector / MOLE | **150k – 160k aUEC** | Pyro &amp; Glaciem Ring (Nyx) | Très recherché à qualité `900+` pour le Crafting T0 |
+| **Riccite** (`RS 3385`) | Golem / Prospector | **34k – 84k aUEC** | Pyro (abondant) | Facile à casser, roi du rendement régulier en solo |
+
+---
+
+## 1. Choisis ta plateforme de minage
+
+Clique sur ton format de sortie pour afficher les plateformes et cibles adaptées :
+
+<ProfileSwitcher
+  id="minage-platform-selector"
+  label="À quelle échelle veux-tu miner ?"
+  options={[
+    {
+      id: "gemmes",
+      eyebrow: "SANS RAFFINAGE // DIRECT",
+      label: "Gemmes (FPS & ROC)",
+      hint: "Vente directe sans attendre de raffinerie.",
+      accent: "emerald",
+    },
+    {
+      id: "solo",
+      eyebrow: "VAISSEAU SOLO // 15K–69K/J",
+      label: "Golem & Prospector",
+      hint: "Idéal en location Jour 1 ou en solo sur Pyro/Stanton.",
+      accent: "amber",
+    },
+    {
+      id: "mole",
+      eyebrow: "MULTI-CREW // GROS ROCHERS",
+      label: "ARGO MOLE & Nyx I",
+      hint: "3 lasers S2 pour le Savrilium et les roches massives.",
+      accent: "cyan",
+    },
+  ]}
+>
+  {/* PANNEAU GEMMES */}
+  <div data-switcher-panel="gemmes">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Multi-Tool OreBit & ATLS GEO"
+        subtitle="GROTTES · SITES OLP · SANS RAFFINAGE"
+        image="/images/img-multitool.webp"
+        imageAlt="Multi-Tool équipé de l'embout OreBit pour le minage de gemmes"
+        verdict="VENTE DIRECTE"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Cibles FPS :</strong> <em>Janalite</em> (la plus rare et chère), <em>Hadanite</em>, <em>Dolivine</em> et <em>Aphorite</em>.</li>
+          <li><strong>Argo ATLS GEO :</strong> exosquelette (<code>1 SCU</code>, gagnable via missions Wikelo), parfait sur les sites OLP.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Greycat ROC / ROC-DS"
+        subtitle="VÉHICULE MINIER · LOCATION ~2,5K/J"
+        image="/images/img-roc.webp"
+        imageAlt="Véhicule minier Greycat ROC sur une surface planétaire"
+        verdict="RENTABLE PYRO"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Cibles véhicule :</strong> <em>Feynmaline</em>, <em>Beradom</em> et <em>Glacosite</em> (très présents sur Pyro).</li>
+          <li><strong>Logistique :</strong> embarque le ROC dans un porteur (<em>Cutlass Black</em>, <em>Nomad</em>, <em>Corsair</em>) et revends sans passer par la raffinerie.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU SOLO VAISSEAU */}
+  <div data-switcher-panel="solo" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Drake Golem"
+        subtitle="32 SCU · LOCATION 15 082 aUEC/J"
+        image="/images/img-golem.webp"
+        imageAlt="Drake Golem prêt pour le minage solo"
+        verdict="STARTER MINAGE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Meilleur levier Jour 1 :</strong> location ultra-abordable pour tester le minage de vaisseau.</li>
+          <li><strong>Point clé 5.0 :</strong> son laser <strong>Pitman est verrouillé</strong> (non remplaçable), cible des roches de masse modérée.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="MISC Prospector"
+        subtitle="1× S1 · LOCATION 69 575 aUEC/J"
+        image="/images/img-prospector.webp"
+        imageAlt="MISC Prospector en train de miner un astéroïde"
+        verdict="SOLO CLASSIQUE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Tête personnalisable :</strong> remplace l'<em>Arbor MH1</em> par une <em>Helix I</em>, <em>Lancet MH1</em> ou <em>Hofstede-S1</em> (chez Tammany &amp; Sons, Lorville).</li>
+          <li><strong>Cible phare :</strong> le <strong>Riccite</strong> sur Pyro (RS <code>3385</code>), abondant, facile à casser et rentable même vendu brut.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU MOLE */}
+  <div data-switcher-panel="mole" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="ARGO MOLE (3× S2)"
+        subtitle="MULTI-CREW · GROS GISEMENTS"
+        image="/images/img-mole.webp"
+        imageAlt="ARGO MOLE déployant ses tourelles minières"
+        verdict="ROI DES ROCHES"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Puissance S2 :</strong> indispensable sur les très grosses roches que les têtes S1 ne cassent plus depuis 4.7/4.10.</li>
+          <li><strong>Cible endgame :</strong> le <strong>Savrilium</strong> (Glaciem Ring / Keeger Belt dans Nyx, prisé à <code>900+</code> qualité) exige souvent <code>2–3</code> joueurs.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Spécificité Nyx I (Alpha 5.0)"
+        subtitle="SOLS CALCAIRES · SADARYX CÔTIER"
+        image="/images/spawn-levski.webp"
+        imageAlt="Secteur minier frontalier dans le système Nyx"
+        verdict="QUALITÉ CRAFT"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Gisements partout :</strong> sur Nyx I, les roches minables apparaissent sur toute la surface (sols calcaires/saturés) avec du <strong>Sadaryx</strong> le long des côtes.</li>
+          <li><strong>Rappel survie :</strong> fixe ton imprint en station orbitale avant de descendre sur Nyx I (aucun RRR au sol).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Protocole d'extraction sécurisé en 4 étapes
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Ping en cône de 45°"
+    subtitle="MODE SCAN [V] · JUSQU'À 30 KM"
+    image="/images/img-lyria.webp"
+    imageAlt="Surface glacée de Lyria balayée au scanner minier"
+    verdict="REPÉRAGE"
+    verdictTone="cyan"
+  >
+    Active le mode scan (<Keybind keys={["V"]} />) et lance un ping en cône de <code>45°</code> pour auto-scanner la composition des roches à distance. Repère les signatures clés comme le <strong>Riccite</strong> (<code>RS 3385</code>) sur Pyro.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Fracture TOUT avant d'aspirer"
+    subtitle="FRACTURES & SOUS-FRACTURES D'ABORD"
+    image="/images/img-wala.webp"
+    imageAlt="Lune Wala riche en gisements miniers à fracturer"
+    verdict="RÈGLE D'OR"
+    verdictTone="amber"
+  >
+    Casse <strong>toutes</strong> les roches et sous-fragments avant la moindre aspiration. Si tu mines du <strong>Quantainium</strong>, aspirer trop tôt déclenche le compte à rebours d'instabilité pendant que tu casses encore le reste !
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Trie par pureté & qualité T0"
+    subtitle="SCORE 1–1 000 (>750 / 900+)"
+    image="/images/img-daymar.webp"
+    imageAlt="Surface rocailleuse de Daymar pour le tri des éclats miniers"
+    verdict="SÉLECTIF"
+    verdictTone="emerald"
+  >
+    Scanne chaque éclat isolé et ignore les matériaux inertes. Ne ramasse que les plus forts pourcentages purs — et surveille le score de <strong>qualité (1–1 000)</strong> si tu farmes pour le Crafting T0 ou l'échange joueur.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Aspiration groupée & Quantum"
+    subtitle="SPRINT VERS LA RAFFINERIE"
+    image="/images/img-hangar.webp"
+    imageAlt="Arrivée en station de raffinerie"
+    verdict="EXTRACTION"
+    verdictTone="red"
+  >
+    Aspire tous tes éclats sélectionnés en une seule séquence fluide, puis engage immédiatement un saut Quantum vers ta station de raffinerie cible (critique en cas de Quantainium à bord).
+  </VisualCard>
+</div>
+
+---
+
+## 3. Têtes, modules & alertes Alpha 5.0
+
+<HudAccordion title="Comment choisir sa tête de minage & ses modules ?" tag="ÉQUIPEMENT" tone="emerald">
+  <ul>
+    <li><strong>Empilement multiplicatif :</strong> deux bonus de <code>-20 %</code> donnent <code>-36 %</code> (et non <code>-40 %</code>).</li>
+    <li><strong>Références principales :</strong> <em>Hofstede</em> (facilite la fenêtre verte), <em>Lancet</em> (stabilise les roches instables), <em>Helix</em> (puissance brute pour grosses masses). Consulte <strong>SCMiner</strong> dans le rail de droite pour les stats complètes des 10 têtes et des modules (<em>Surge</em>, <em>Focus</em>, <em>Brandt</em>).</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Alerte 5.0 : bugs connus sur les gadgets d'astéroïdes" tag="KNOWN ISSUE" tone="amber">
+  Les <em>Known Issues</em> officielles d'Alpha 5.0 signalent des bugs lors de la pose de gadgets de minage (<em>BoreMax</em>, <em>Sabir</em>) sur les astéroïdes. Privilégie la puissance de tête (ou un second laser en MOLE) tant que le correctif n'est pas déployé.
+</HudAccordion>
+
+---
+
+## 4. Checklist Expédition Minière
+
+<Checklist
+  id="checklist-metiers-minage"
+  title="Checklist Sortie Minage Alpha 5.0"
+  items={[
+    "Objectif défini : volume aUEC brut (ex. Riccite Pyro) ou haute qualité >750–900+ (Crafting T0)",
+    "Plateforme adaptée équipée (OreBit / ROC pour gemmes sans raffinage, Golem / Prospector / MOLE pour minerais)",
+    "Scan en cône 45° (V) utilisé pour repérer les gisements riches avant de s'approcher",
+    "Toutes les fractures et sous-fractures terminées AVANT la première aspiration",
+    "Fragments triés par pureté/qualité et saut Quantum immédiat vers la raffinerie si Quantainium à bord"
+  ]}
+/>

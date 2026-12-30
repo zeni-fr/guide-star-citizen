@@ -7,6 +7,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -36,6 +37,7 @@ const MIME_TYPES = {
   '.ttf': 'font/ttf',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 function openBrowser(targetUrl) {
@@ -57,11 +59,16 @@ function ensureDistBuilt() {
   if (fs.existsSync(indexFile)) return;
 
   console.log('[MOBI_OS] Dossier dist/ absent — lancement du build Astro...');
-  const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const res = spawnSync(npmBin, ['run', 'build'], {
-    cwd: ROOT_DIR,
-    stdio: 'inherit',
-  });
+  const res =
+    process.platform === 'win32'
+      ? spawnSync('cmd.exe', ['/c', 'npm', 'run', 'build'], {
+          cwd: ROOT_DIR,
+          stdio: 'inherit',
+        })
+      : spawnSync('npm', ['run', 'build'], {
+          cwd: ROOT_DIR,
+          stdio: 'inherit',
+        });
   if (res.status !== 0) {
     console.error('[MOBI_OS] Échec du build Astro. Vérifiez les erreurs ci-dessus.');
     process.exit(res.status || 1);
@@ -77,11 +84,19 @@ function resolveFilePath(reqUrl) {
     return null;
   }
 
-  const normalized = path.normalize(decoded).replace(/^(\.\.[/\\])+/, '');
-  const candidate = path.join(DIST_DIR, normalized);
+  if (decoded === '/' || decoded === '') {
+    const rootIndex = path.join(DIST_DIR, 'index.html');
+    return fs.existsSync(rootIndex) && fs.statSync(rootIndex).isFile() ? rootIndex : null;
+  }
 
-  // Protection contre la traversée de répertoire
-  if (!candidate.startsWith(DIST_DIR)) return null;
+  const relativePath = decoded.replace(/^[/\\]+/, '');
+  const candidate = path.resolve(DIST_DIR, relativePath);
+  const relFromDist = path.relative(DIST_DIR, candidate);
+
+  // Protection stricte contre la traversée de répertoire
+  if (relFromDist.startsWith('..') || path.isAbsolute(relFromDist)) {
+    return null;
+  }
 
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
     return candidate;
@@ -103,6 +118,18 @@ function resolveFilePath(reqUrl) {
 ensureDistBuilt();
 
 const server = http.createServer((req, res) => {
+  const cleanReqPath = (req.url || '/').split('?')[0].split('#')[0];
+  // Purge automatique d'une ancienne redirection 301 en cache navigateur (/ -> /test-da/)
+  if (cleanReqPath === '/test-da' || cleanReqPath === '/test-da/') {
+    res.writeHead(302, {
+      'Clear-Site-Data': '"cache"',
+      'Cache-Control': 'no-store',
+      Location: '/',
+    });
+    res.end();
+    return;
+  }
+
   const filePath = resolveFilePath(req.url);
   if (!filePath) {
     const notFound = path.join(DIST_DIR, '404.html');
@@ -117,12 +144,31 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  res.writeHead(200, {
+  const compressible = ['.html', '.css', '.js', '.mjs', '.json', '.svg', '.xml', '.txt'].includes(ext);
+  const acceptsGzip = compressible && /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
+
+  const headers = {
     'Content-Type': contentType,
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
+    'Cache-Control': ext === '.html' || ext === '.json' ? 'no-cache' : 'public, max-age=86400',
+  };
+  if (acceptsGzip) {
+    headers['Content-Encoding'] = 'gzip';
+    headers['Vary'] = 'Accept-Encoding';
+  }
+  res.writeHead(200, headers);
+
+  const stream = fs.createReadStream(filePath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
   });
-  fs.createReadStream(filePath).pipe(res);
+  if (acceptsGzip) {
+    stream.pipe(zlib.createGzip()).pipe(res);
+  } else {
+    stream.pipe(res);
+  }
 });
+server.keepAliveTimeout = 5000;
 
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
@@ -136,7 +182,7 @@ server.on('error', (err) => {
 
 server.listen(PORT, HOST, () => {
   console.log('==============================================================');
-  console.log('   COMPAGNON STAR CITIZEN // MOBI_OS v4.1 — SERVEUR LOCAL');
+  console.log('   COMPAGNON STAR CITIZEN // ALPHA 5.0 LIVE — SERVEUR LOCAL');
   console.log('==============================================================');
   console.log(`   URL      : ${URL}`);
   console.log('   Statut   : ACTIF (100 % local, faible empreinte RAM/CPU)');

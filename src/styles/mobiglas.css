@@ -36,6 +36,8 @@
 
   /* Couleur d'accent par défaut */
   --hud-accent: #E5BE53;
+  --hud-accent-text: #F4D374;
+  --hud-accent-contrast: #081018;
   --hud-accent-soft: rgba(229, 190, 83, 0.13);
   --hud-accent-glow: rgba(229, 190, 83, 0.25);
   --hud-border: rgba(255, 255, 255, 0.09);
@@ -71,35 +73,45 @@
 
 [data-hud-theme='cyan'] {
   --hud-accent: #38BDF8;
-  --hud-accent-soft: rgba(56, 189, 248, 0.13);
-  --hud-accent-glow: rgba(56, 189, 248, 0.26);
-  --hud-border-strong: rgba(56, 189, 248, 0.45);
+  --hud-accent-text: #7DD3FC;
+  --hud-accent-contrast: #081018;
+  --hud-accent-soft: rgba(56, 189, 248, 0.14);
+  --hud-accent-glow: rgba(56, 189, 248, 0.28);
+  --hud-border-strong: rgba(56, 189, 248, 0.46);
 }
 
 [data-hud-theme='emerald'] {
   --hud-accent: #10B981;
-  --hud-accent-soft: rgba(16, 185, 129, 0.13);
-  --hud-accent-glow: rgba(16, 185, 129, 0.26);
-  --hud-border-strong: rgba(16, 185, 129, 0.45);
+  --hud-accent-text: #34D399;
+  --hud-accent-contrast: #081018;
+  --hud-accent-soft: rgba(16, 185, 129, 0.14);
+  --hud-accent-glow: rgba(16, 185, 129, 0.28);
+  --hud-border-strong: rgba(16, 185, 129, 0.46);
 }
 
 [data-hud-theme='amber'] {
   --hud-accent: #F59E0B;
-  --hud-accent-soft: rgba(245, 158, 11, 0.14);
-  --hud-accent-glow: rgba(245, 158, 11, 0.26);
+  --hud-accent-text: #FBBF24;
+  --hud-accent-contrast: #081018;
+  --hud-accent-soft: rgba(245, 158, 11, 0.15);
+  --hud-accent-glow: rgba(245, 158, 11, 0.28);
   --hud-border-strong: rgba(245, 158, 11, 0.48);
 }
 
 [data-hud-theme='red'] {
   --hud-accent: #EF4444;
-  --hud-accent-soft: rgba(239, 68, 68, 0.14);
-  --hud-accent-glow: rgba(239, 68, 68, 0.26);
+  --hud-accent-text: #FCA5A5;
+  --hud-accent-contrast: #FFFFFF;
+  --hud-accent-soft: rgba(239, 68, 68, 0.15);
+  --hud-accent-glow: rgba(239, 68, 68, 0.28);
   --hud-border-strong: rgba(239, 68, 68, 0.48);
 }
 
 [data-hud-theme='gold'] {
   --hud-accent: #E5BE53;
-  --hud-accent-soft: rgba(229, 190, 83, 0.13);
+  --hud-accent-text: #F4D374;
+  --hud-accent-contrast: #081018;
+  --hud-accent-soft: rgba(229, 190, 83, 0.14);
   --hud-accent-glow: rgba(229, 190, 83, 0.28);
   --hud-border-strong: rgba(229, 190, 83, 0.5);
 }
@@ -112,36 +124,20 @@ html {
   background-color: var(--hud-bg);
   color: var(--hud-text);
   font-family: var(--hud-font-sans);
-  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   background-color: var(--hud-bg);
+  background-image: radial-gradient(
+    ellipse 80% 35% at 50% 0%,
+    rgba(56, 189, 248, 0.065),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
   color: var(--hud-text);
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
-}
-
-/* ==========================================================================
-   FOND GALAXIE / ESPACE PROFOND OFFICIEL STAR CITIZEN (OPAQUE)
-   ========================================================================== */
-
-.sc-ambient-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  background-color: #090E17;
-}
-
-.sc-ambient-backdrop__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 1;
 }
 
 /* ==========================================================================
@@ -164,28 +160,132 @@ body {
   object-position: 62% 40%;
 }
 
-/* Fondu éditorial gauche -> droite identique à la maquette */
+/* Fondu éditorial gauche -> droite desktop + renfort contraste mobile */
 .rsi-hero-vignette {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
-      90deg,
-      #090E17 0%,
-      #090E17 24%,
-      rgba(9, 14, 23, 0.88) 36%,
-      rgba(9, 14, 23, 0.36) 54%,
-      rgba(9, 14, 23, 0.05) 75%,
-      rgba(9, 14, 23, 0.12) 100%
-    ),
-    linear-gradient(
       180deg,
-      rgba(9, 14, 23, 0.35) 0%,
-      transparent 20%,
-      transparent 78%,
-      rgba(9, 14, 23, 0.6) 100%
+      rgba(9, 14, 23, 0.72) 0%,
+      rgba(9, 14, 23, 0.62) 55%,
+      rgba(9, 14, 23, 0.9) 100%
     );
   pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .rsi-hero-vignette {
+    background:
+      linear-gradient(
+        90deg,
+        #090E17 0%,
+        #090E17 24%,
+        rgba(9, 14, 23, 0.88) 38%,
+        rgba(9, 14, 23, 0.36) 56%,
+        rgba(9, 14, 23, 0.08) 76%,
+        rgba(9, 14, 23, 0.14) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(9, 14, 23, 0.35) 0%,
+        transparent 20%,
+        transparent 78%,
+        rgba(9, 14, 23, 0.6) 100%
+      );
+  }
+}
+
+.hud-scroll-thin {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hud-scroll-thin::-webkit-scrollbar {
+  display: none;
+}
+
+.hud-scroll-fade {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .hud-scroll-fade-sm-none {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Infobulle lexique interactive <Term> */
+.sc-term {
+  position: relative;
+  display: inline-block;
+}
+
+.sc-term__btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px dotted var(--hud-border-strong);
+  color: var(--hud-accent-text);
+  font: inherit;
+  font-weight: 500;
+  padding: 0 0.08em;
+  cursor: help;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.sc-term__btn:hover,
+.sc-term__btn:focus-visible {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+  outline: none;
+}
+
+.sc-term__popover {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 1rem;
+  width: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #0D1420;
+  border: 1px solid var(--hud-border-strong);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
+  color: #CBD5E1;
+  font-family: var(--hud-font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  z-index: 80;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
+
+@media (min-width: 640px) {
+  .sc-term__popover {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    bottom: calc(100% + 8px);
+    transform: translateX(calc(-50% + var(--term-shift-x, 0px)));
+    width: min(300px, 82vw);
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.78rem;
+  }
+}
+
+.sc-term:not([data-dismissed='true']):hover .sc-term__popover,
+.sc-term:not([data-dismissed='true']):focus-within .sc-term__popover,
+.sc-term[data-open='true'] .sc-term__popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Fine ligne horizontale dorée sous le hero */
@@ -230,13 +330,12 @@ body {
   font-size: 0.78rem;
   padding: 0.78rem 1.45rem;
   border-radius: var(--hud-radius-sm);
-  background: rgba(24, 33, 49, 0.72);
-  backdrop-filter: blur(10px);
+  background: rgba(24, 33, 49, 0.92);
   color: #E2E8F0;
   border: 1px solid rgba(255, 255, 255, 0.16);
   cursor: pointer;
   text-decoration: none;
-  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .hud-btn:hover {
@@ -247,59 +346,59 @@ body {
 }
 
 .hud-btn--primary {
-  background: #E5BE53;
-  color: #0B111C;
-  border-color: #E5BE53;
+  background: var(--hud-accent);
+  color: var(--hud-accent-contrast);
+  border-color: var(--hud-accent);
   font-weight: 700;
-  box-shadow: 0 6px 20px rgba(229, 190, 83, 0.22);
+  box-shadow: 0 6px 20px var(--hud-accent-glow);
 }
 
 .hud-btn--primary:hover {
-  color: #0B111C;
-  background: #F0CA63;
-  border-color: #F4D374;
-  box-shadow: 0 10px 26px rgba(229, 190, 83, 0.34);
+  color: var(--hud-accent-contrast);
+  background: var(--hud-accent-text);
+  border-color: var(--hud-accent-text);
+  box-shadow: 0 10px 26px var(--hud-accent-glow);
 }
 
 .hud-btn:focus-visible {
-  outline: 2px solid var(--rsi-gold-bright);
+  outline: 2px solid var(--hud-accent-text);
   outline-offset: 2px;
 }
 
-/* ==========================================================================
-   INDICATEUR DE NAVIGATION À LA MOLETTE (SCROLL -> PAGE SUIVANTE / PRÉC.)
-   ========================================================================== */
+/* Scroll horizontal propre pour tous les tableaux Markdown sur mobile */
+.hud-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hud-border-strong) #090E17;
+  border-radius: var(--hud-radius);
+  border: 1px solid var(--hud-hairline);
+  background: var(--hud-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  margin-block: 1.5rem;
+}
 
-.sc-wheel-nav {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%) translateY(18px);
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  background: rgba(13, 20, 32, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 190, 83, 0.45);
+.hud-table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hud-table-wrap::-webkit-scrollbar-track {
+  background: #090E17;
+}
+
+.hud-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--hud-border-strong);
   border-radius: 9999px;
-  padding: 0.55rem 1.15rem 0.65rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-  min-width: 260px;
-  max-width: min(92vw, 440px);
 }
 
-.sc-wheel-nav[data-dir='next'] {
-  bottom: 1.5rem;
-}
-
-.sc-wheel-nav[data-dir='prev'] {
-  top: 5.25rem;
-  transform: translateX(-50%) translateY(-18px);
-}
-
-.sc-wheel-nav.is-visible {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.hud-table-wrap table {
+  width: 100%;
+  min-width: 560px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-block: 0;
 }
 
 /* ==========================================================================
@@ -342,7 +441,7 @@ body {
 .hud-prose h3 {
   font-size: 1.25rem;
   letter-spacing: 0.02em;
-  color: var(--rsi-gold-bright);
+  color: var(--hud-accent-text);
   margin-top: 1.6rem;
   margin-bottom: 0.65rem;
 }
@@ -377,25 +476,25 @@ body {
 }
 
 .hud-prose li::marker {
-  color: var(--rsi-gold);
+  color: var(--hud-accent);
 }
 
 .hud-prose hr {
   border: none;
   height: 1px;
-  background: linear-gradient(90deg, rgba(229, 190, 83, 0.35), rgba(255, 255, 255, 0.08), transparent);
+  background: linear-gradient(90deg, var(--hud-border-strong), rgba(255, 255, 255, 0.08), transparent);
   margin-block: 2.2rem;
 }
 
 .hud-prose a:not(.hud-btn):not(.hud-card-link) {
-  color: var(--rsi-gold-bright);
+  color: var(--hud-accent-text);
   text-decoration: underline;
-  text-decoration-color: rgba(229, 190, 83, 0.4);
+  text-decoration-color: var(--hud-border-strong);
   text-underline-offset: 3px;
 }
 
 .hud-prose a:not(.hud-btn):not(.hud-card-link):hover {
-  text-decoration-color: var(--rsi-gold-bright);
+  text-decoration-color: var(--hud-accent-text);
 }
 
 .hud-prose :not(pre) > code {
@@ -404,8 +503,19 @@ body {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 5px;
-  padding: 0.12em 0.42em;
-  color: var(--rsi-gold-bright);
+  padding: 0.06em 0.28em;
+  color: var(--hud-accent-text);
+}
+
+.hud-prose td code,
+.hud-prose th code {
+  white-space: nowrap;
+}
+
+body[data-current-slug="outils/dictionnaire-star-citizen"] .hud-prose :not(pre) > code,
+.sc-dict :not(pre) > code {
+  padding: 0.04em 0.24em;
+  margin-inline: 0.02em;
 }
 
 /* Tableaux éditoriaux arrondis */
@@ -432,10 +542,10 @@ body {
   letter-spacing: 0.06em;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--rsi-gold-bright);
+  color: var(--hud-accent-text);
   padding: 0.8rem 1rem;
   text-align: left;
-  border-bottom: 1px solid rgba(229, 190, 83, 0.25);
+  border-bottom: 1px solid var(--hud-border-strong);
 }
 
 .hud-prose td {
@@ -509,6 +619,88 @@ dialog.hud-search-dialog {
 }
 
 dialog.hud-search-dialog::backdrop {
-  background: rgba(6, 9, 16, 0.78);
-  backdrop-filter: blur(8px);
+  background: rgba(6, 9, 16, 0.84);
+}
+
+/* ==========================================================================
+   MODE ÉCO / JEU (OPTIMISATION STAR CITIZEN EN ARRIÈRE-PLAN)
+   Désactive les dégradés, ombres et transitions quand le Mode Jeu est activé.
+   ========================================================================== */
+
+html[data-eco-mode='true'] body {
+  background-image: none !important;
+}
+
+html[data-eco-mode='true'] * {
+  animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-eco-mode='true'] .hud-card,
+html[data-eco-mode='true'] .visual-card,
+html[data-eco-mode='true'] .hud-panel,
+html[data-eco-mode='true'] .hud-recap,
+html[data-eco-mode='true'] .hud-diagram,
+html[data-eco-mode='true'] .hud-table-wrap,
+html[data-eco-mode='true'] .hud-prose table {
+  box-shadow: none !important;
+}
+
+.hud-card__bg-wrap {
+  background: #0D1420 linear-gradient(135deg, #0D1420 0%, #141E30 55%, #0D1420 100%);
+  aspect-ratio: 16 / 9;
+}
+
+html[data-eco-mode='true'] .hud-card__bg-wrap {
+  background: #0D1420;
+}
+
+/* Barre de progression de lecture (discrète sous le header sur les fiches) */
+#sc-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--hud-accent), var(--hud-accent-text));
+  z-index: 70;
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
+/* Impression propre (mémos AZERTY & checklists papier) */
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  dialog,
+  #sc-reading-progress,
+  #sc-dict-top,
+  .hud-btn {
+    display: none !important;
+  }
+
+  body,
+  .hud-prose,
+  .hud-panel,
+  .hud-recap,
+  .hud-table-wrap,
+  .hud-prose table {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+  }
+
+  .hud-prose h1,
+  .hud-prose h2,
+  .hud-prose h3,
+  .hud-prose strong,
+  .hud-prose th,
+  .hud-prose td,
+  .hud-prose p,
+  .hud-prose li {
+    color: #111827 !important;
+  }
 }

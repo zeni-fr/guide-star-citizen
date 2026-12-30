@@ -1,41 +1,49 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import '@fontsource/barlow-condensed/500.css';
-import '@fontsource/barlow-condensed/600.css';
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/mobiglas.css';
 
 import Header from '../components/Header.astro';
 import {
   GUIDE_SECTIONS,
   ALL_GUIDE_PAGES,
+  LEGACY_SLUG_MAP,
   getSectionById,
   type HudTheme,
 } from '../data/navigation';
+import { withBase, pad2, canonicalUrl, buildSeoTitle, contactMailto, REPO_URL } from '../utils/url';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
   theme?: HudTheme;
   sectionId?: string;
   currentSlug?: string;
   isHome?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = 'Compagnon Star Citizen — Manuel de référence pour l’exploration, le commerce et l’excellence aéronautique.',
+  seoTitle,
+  description = 'Guide francophone complet Star Citizen Alpha 5.0 LIVE : de ton premier décollage aux secrets de Pyro et Nyx pour devenir totalement autonome.',
   theme = 'cyan',
   sectionId,
   currentSlug,
   isHome = false,
+  ogImage = '/images/hero-stanton-orison.webp',
+  ogImageAlt = 'Compagnon Star Citizen — Guide francophone Alpha 5.0 LIVE',
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const activeSection =
@@ -45,18 +53,22 @@ const activeSection =
     : undefined);
 
 const resolvedSectionId = activeSection?.id ?? sectionId;
-const ambientBgSrc = '/images/bg-official-stanton-nebula.png';
 
 const currentIndex = currentSlug
   ? ALL_GUIDE_PAGES.findIndex((p) => p.slug === currentSlug)
   : -1;
 
 const prevPage = currentIndex > 0 ? ALL_GUIDE_PAGES[currentIndex - 1] : null;
-const nextPage = isHome
-  ? ALL_GUIDE_PAGES[0]
-  : currentIndex >= 0 && currentIndex < ALL_GUIDE_PAGES.length - 1
+const nextPage =
+  currentIndex >= 0 && currentIndex < ALL_GUIDE_PAGES.length - 1
     ? ALL_GUIDE_PAGES[currentIndex + 1]
     : null;
+
+const fullTitle = buildSeoTitle(title, isHome, seoTitle);
+const pagePath = isHome ? '/' : currentSlug ? `/${currentSlug}/` : Astro.url.pathname;
+const resolvedCanonical = canonicalUrl(pagePath, Astro.site);
+const resolvedOgImage = canonicalUrl(ogImage, Astro.site);
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -64,51 +76,123 @@ const nextPage = isHome
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090E17" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{isHome ? title : `${title} — Compagnon Star Citizen`}</title>
-    <ClientRouter />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={resolvedCanonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>{fullTitle}</title>
+
+    <!-- Open Graph (Discord, Facebook, LinkedIn) -->
+    <meta property="og:site_name" content="Compagnon Star Citizen" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={resolvedCanonical} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <script is:inline define:vars={{ legacySlugMap: LEGACY_SLUG_MAP }}>
+      try {
+        if (localStorage.getItem('sc-guide-eco-mode') === 'true') {
+          document.documentElement.dataset.ecoMode = 'true';
+        }
+        var rawMastered = localStorage.getItem('sc-guide-mastered-v1');
+        if (rawMastered) {
+          var masteredArr = JSON.parse(rawMastered);
+          if (Array.isArray(masteredArr)) {
+            var changed = false;
+            var seen = {};
+            var nextMastered = [];
+            for (var i = 0; i < masteredArr.length; i++) {
+              var s = masteredArr[i];
+              if (typeof s !== 'string') continue;
+              var mapped = legacySlugMap[s] || s;
+              if (mapped !== s) changed = true;
+              if (!seen[mapped]) {
+                seen[mapped] = true;
+                nextMastered.push(mapped);
+              } else {
+                changed = true;
+              }
+            }
+            if (changed) {
+              localStorage.setItem('sc-guide-mastered-v1', JSON.stringify(nextMastered));
+            }
+          }
+        }
+        var rawLast = localStorage.getItem('sc-guide-last-visited-v1');
+        if (rawLast) {
+          var lastObj = JSON.parse(rawLast);
+          if (lastObj && typeof lastObj === 'object') {
+            var lastChanged = false;
+            if (typeof lastObj.slug === 'string' && legacySlugMap[lastObj.slug]) {
+              var oldSlug = lastObj.slug;
+              var newSlug = legacySlugMap[oldSlug];
+              lastObj.slug = newSlug;
+              if (typeof lastObj.href === 'string') {
+                lastObj.href = lastObj.href
+                  .replace('/' + oldSlug + '/', '/' + newSlug + '/')
+                  .replace('/' + oldSlug, '/' + newSlug);
+              }
+              lastChanged = true;
+            } else if (typeof lastObj.href === 'string') {
+              for (var k in legacySlugMap) {
+                if (Object.prototype.hasOwnProperty.call(legacySlugMap, k) && lastObj.href.indexOf('/' + k) !== -1) {
+                  lastObj.slug = legacySlugMap[k];
+                  lastObj.href = lastObj.href
+                    .replace('/' + k + '/', '/' + legacySlugMap[k] + '/')
+                    .replace('/' + k, '/' + legacySlugMap[k]);
+                  lastChanged = true;
+                  break;
+                }
+              }
+            }
+            if (lastChanged) {
+              localStorage.setItem('sc-guide-last-visited-v1', JSON.stringify(lastObj));
+            }
+          }
+        }
+      } catch {}
+    </script>
   </head>
   <body
     data-hud-theme={theme}
-    data-prev-url={prevPage ? `/${prevPage.slug}/` : ''}
-    data-prev-title={prevPage ? prevPage.title : ''}
-    data-next-url={nextPage ? `/${nextPage.slug}/` : ''}
-    data-next-title={nextPage ? nextPage.title : ''}
-    class="min-h-screen flex flex-col relative bg-[#090E17]"
+    data-current-slug={currentSlug ?? ''}
+    data-current-title={title}
+    data-prev-url={prevPage ? withBase(`/${prevPage.slug}/`) : ''}
+    data-next-url={nextPage ? withBase(`/${nextPage.slug}/`) : ''}
+    class="min-h-screen flex flex-col relative bg-[#090E17] overflow-x-clip"
   >
+    {/* Barre de progression de lecture (fiches uniquement) */}
+    {!isHome && <div id="sc-reading-progress" aria-hidden="true" />}
+
     {/* Lien d'évitement accessibilité */}
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#E5BE53] focus:text-[#0B111C] focus:font-semibold focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--hud-accent)] focus:text-[var(--hud-accent-contrast)] focus:font-semibold focus:shadow-lg"
     >
       Aller au contenu principal
     </a>
 
-    {/* Liens invisibles utilisés pour déclencher ClientRouter sur la navigation molette / clavier */}
-    {prevPage && (
-      <a href={`/${prevPage.slug}/`} data-nav-prev class="sr-only" tabindex="-1" aria-hidden="true">
-        {prevPage.title}
-      </a>
-    )}
-    {nextPage && (
-      <a href={`/${nextPage.slug}/`} data-nav-next class="sr-only" tabindex="-1" aria-hidden="true">
-        {nextPage.title}
-      </a>
-    )}
-
-    {/* Fond galaxie / espace profond officiel Star Citizen (sans transparence) */}
-    <div class="sc-ambient-backdrop" aria-hidden="true">
-      <img
-        src={ambientBgSrc}
-        alt=""
-        loading="eager"
-        decoding="async"
-        class="sc-ambient-backdrop__img"
-      />
-    </div>
-
-    <div class="relative z-10 flex-1 flex flex-col">
+    <div class="relative z-10 flex-1 flex flex-col min-w-0">
       <Header activeSection={resolvedSectionId} isHome={isHome} />
 
       {isHome ? (
@@ -116,27 +200,30 @@ const nextPage = isHome
           <slot />
         </main>
       ) : (
-        <main id="main-content" class="flex-1 w-full max-w-[1380px] mx-auto px-6 py-8">
+        <main id="main-content" class="flex-1 w-full max-w-[1380px] mx-auto px-4 sm:px-6 py-6 sm:py-8 min-w-0">
           {/* Barre de navigation de la section + Précédente / Suivante */}
           {activeSection && (
-            <div class="mb-7 rounded-[14px] bg-[#101725] border border-white/[0.08] px-5 py-4 flex flex-col gap-3">
+            <div class="mb-6 sm:mb-7 rounded-[14px] bg-[#101725] border border-white/[0.08] px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-[var(--hud-font-mono)]">
-                <div class="flex items-center gap-2 text-[#8E9BB0]">
-                  <a href="/" class="hover:text-[#F4D374] no-underline text-[#8E9BB0] transition-colors">
+                <div class="flex items-center gap-2 text-[#8E9BB0] min-w-0">
+                  <a href={withBase('/')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors shrink-0">
                     ACCUEIL
                   </a>
                   <span class="opacity-40">/</span>
-                  <span class="text-[#E5BE53] font-semibold uppercase tracking-wider">
+                  <a
+                    href={withBase(`/dossiers/${activeSection.hubSlug}/`)}
+                    class="text-[var(--hud-accent-text)] hover:text-white font-semibold uppercase tracking-wider truncate no-underline transition-colors"
+                  >
                     {activeSection.code}. {activeSection.title}
-                  </span>
+                  </a>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                   {prevPage && (
                     <a
-                      href={`/${prevPage.slug}/`}
-                      title={`Fiche précédente : ${prevPage.title} (← ou molette haut)`}
-                      class="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#E5BE53]/50 text-[11px] text-[#CBD5E1] hover:text-white no-underline transition-all"
+                      href={withBase(`/${prevPage.slug}/`)}
+                      title={`Fiche précédente : ${prevPage.title} (Alt + ←)`}
+                      class="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[var(--hud-border-strong)] text-[11px] text-[#CBD5E1] hover:text-white no-underline transition-all"
                     >
                       ← Préc.
                     </a>
@@ -146,9 +233,9 @@ const nextPage = isHome
                   </span>
                   {nextPage && (
                     <a
-                      href={`/${nextPage.slug}/`}
-                      title={`Fiche suivante : ${nextPage.title} (→ ou molette bas)`}
-                      class="px-2.5 py-1 rounded-md bg-[#E5BE53]/14 hover:bg-[#E5BE53] border border-[#E5BE53]/45 text-[11px] text-[#F4D374] hover:text-[#0B111C] font-semibold no-underline transition-all"
+                      href={withBase(`/${nextPage.slug}/`)}
+                      title={`Fiche suivante : ${nextPage.title} (Alt + →)`}
+                      class="px-2.5 py-1 rounded-md bg-[var(--hud-accent-soft)] hover:bg-[var(--hud-accent)] border border-[var(--hud-border-strong)] text-[11px] text-[var(--hud-accent-text)] hover:text-[var(--hud-accent-contrast)] font-semibold no-underline transition-all"
                     >
                       Suiv. →
                     </a>
@@ -156,24 +243,27 @@ const nextPage = isHome
                 </div>
               </div>
 
-              <nav aria-label="Fiches de la section" class="flex flex-wrap items-center gap-2">
+              {/* Rail horizontal compact sur mobile (sans scrollbar native), wrap naturel sur sm+ */}
+              <nav aria-label="Fiches de la section" class="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible hud-scroll-thin hud-scroll-fade hud-scroll-fade-sm-none pr-6 sm:pr-0">
                 {activeSection.pages.map((page, idx) => {
                   const isCurrent = page.slug === currentSlug;
                   return (
                     <a
-                      href={`/${page.slug}/`}
+                      href={withBase(`/${page.slug}/`)}
+                      data-section-pill={page.slug}
                       aria-current={isCurrent ? 'page' : undefined}
                       class:list={[
-                        'px-3.5 py-1.5 rounded-lg text-xs font-medium tracking-[0.02em] border no-underline transition-all',
+                        'shrink-0 max-w-[215px] sm:max-w-none px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-[0.02em] border no-underline transition-all inline-flex items-center gap-1.5',
                         isCurrent
-                          ? 'bg-[#E5BE53] text-[#0B111C] border-[#E5BE53] font-semibold shadow-[0_4px_14px_rgba(229,190,83,0.25)]'
-                          : 'bg-white/[0.03] text-[#CBD5E1] border-white/[0.08] hover:border-[#E5BE53]/45 hover:text-white hover:bg-white/[0.06]',
+                          ? 'bg-[var(--hud-accent)] text-[var(--hud-accent-contrast)] border-[var(--hud-accent)] font-semibold shadow-[0_4px_14px_var(--hud-accent-glow)]'
+                          : 'bg-white/[0.03] text-[#CBD5E1] border-white/[0.08] hover:border-[var(--hud-border-strong)] hover:text-white hover:bg-white/[0.06]',
                       ]}
                     >
-                      <span class="font-[var(--hud-font-mono)] opacity-65 mr-1.5">
-                        0{idx + 1}
+                      <span class="font-[var(--hud-font-mono)] opacity-65 shrink-0">
+                        {pad2(idx + 1)}
                       </span>
-                      {page.title}
+                      <span class="truncate">{page.title}</span>
+                      <span data-pill-done hidden class="text-[11px] font-bold shrink-0" aria-label="Maîtrisée">✓</span>
                     </a>
                   );
                 })}
@@ -187,17 +277,16 @@ const nextPage = isHome
           {(prevPage || nextPage) && (
             <nav
               aria-label="Navigation entre fiches"
-              class="mt-14 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4"
+              class="mt-12 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <div>
                 {prevPage && (
                   <a
-                    href={`/${prevPage.slug}/`}
-                    data-spotlight-card
-                    class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/50 p-4 flex flex-col gap-1 hover:bg-[#151F32] transition-all no-underline"
+                    href={withBase(`/${prevPage.slug}/`)}
+                    class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 flex flex-col gap-1 hover:bg-[#151F32] transition-all no-underline"
                   >
                     <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#8E9BB0]">
-                      ← Fiche précédente
+                      ← Fiche précédente (Alt + ←)
                     </span>
                     <span class="font-[var(--hud-font-display)] font-bold text-lg uppercase tracking-wider text-white">
                       {prevPage.title}
@@ -208,12 +297,11 @@ const nextPage = isHome
               <div class="sm:text-right">
                 {nextPage && (
                   <a
-                    href={`/${nextPage.slug}/`}
-                    data-spotlight-card
-                    class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/50 p-4 flex flex-col gap-1 sm:items-end hover:bg-[#151F32] transition-all no-underline"
+                    href={withBase(`/${nextPage.slug}/`)}
+                    class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 flex flex-col gap-1 sm:items-end hover:bg-[#151F32] transition-all no-underline"
                   >
-                    <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#E5BE53]">
-                      Fiche suivante (molette bas ou →) →
+                    <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent-text)]">
+                      Fiche suivante (Alt + →) →
                     </span>
                     <span class="font-[var(--hud-font-display)] font-bold text-lg uppercase tracking-wider text-white">
                       {nextPage.title}
@@ -227,27 +315,41 @@ const nextPage = isHome
       )}
 
       <footer class="mt-14 border-t border-white/[0.08] bg-[#080C15]">
-        <div class="max-w-[1380px] mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs font-[var(--hud-font-mono)] text-[#8E9BB0]">
-          <span>COMPAGNON STAR CITIZEN &bull; ORIGIN SYSTEMS</span>
-          <div class="flex items-center gap-4">
-            <a href="/test-da/" class="hover:text-[#F4D374] no-underline text-[#8E9BB0] transition-colors">
-              STYLEGUIDE
-            </a>
-            <span class="text-[#E5BE53]">{GUIDE_SECTIONS.length} DOSSIERS &middot; {ALL_GUIDE_PAGES.length} FICHES</span>
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-[var(--hud-font-mono)] text-[#8E9BB0]">
+            <span class="text-[#CBD5E1]">
+              COMPAGNON STAR CITIZEN &bull; GUIDE FR ALPHA 5.0 LIVE
+            </span>
+            <nav aria-label="Liens de pied de page" class="flex flex-wrap items-center gap-4">
+              <a href={withBase('/recherche/')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                RECHERCHE
+              </a>
+              <a href={withBase('/outils/checklist-prevol/')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                CHECKLIST
+              </a>
+              <a href={withBase('/outils/resolution-bugs-courants/')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                BUGS 5.0
+              </a>
+              <a href={withBase('/outils/dictionnaire-star-citizen/')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                DICTIONNAIRE
+              </a>
+              <a href={withBase('/mentions-legales/#contact')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                À PROPOS &amp; CONTACT
+              </a>
+              <a href={contactMailto('[Compagnon SC] Feedback / Signalement')} class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                EMAIL DIRECT
+              </a>
+              <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--hud-accent-text)] no-underline text-[#8E9BB0] transition-colors">
+                GITHUB ↗
+              </a>
+              <span class="text-[var(--hud-accent-text)]">{GUIDE_SECTIONS.length} DOSSIERS &middot; {ALL_GUIDE_PAGES.length} FICHES</span>
+            </nav>
           </div>
+          <p class="text-[11px] text-[#7D8A9F] leading-relaxed m-0 pt-3 border-t border-white/[0.06]">
+            Site communautaire francophone non officiel, non affilié à Cloud Imperium Games (CIG) ni à Roberts Space Industries. Star Citizen&reg;, Squadron 42&reg; et tous les éléments visuels associés sont des marques déposées de Cloud Imperium Rights LLC. Zéro publicité, zéro cookie traceur — ta progression est stockée uniquement en local dans ton navigateur.
+          </p>
         </div>
       </footer>
-    </div>
-
-    {/* Indicateur flottant pour la transition de page à la molette */}
-    <div id="sc-wheel-nav-indicator" class="sc-wheel-nav" data-dir="next" aria-live="polite">
-      <div class="flex items-center justify-between gap-3 text-[11px] font-[var(--hud-font-mono)] uppercase tracking-wider mb-1.5">
-        <span id="sc-wheel-nav-label" class="text-[#E5BE53] truncate">Page suivante</span>
-        <span id="sc-wheel-nav-pct" class="text-[#8E9BB0] shrink-0">0%</span>
-      </div>
-      <div class="h-1 w-full rounded-full bg-white/10 overflow-hidden">
-        <div id="sc-wheel-nav-fill" class="h-full bg-[#E5BE53] transition-[width] duration-75" style="width: 0%"></div>
-      </div>
     </div>
 
     {/* Lightbox globale pour VisualCard */}
@@ -259,15 +361,16 @@ const nextPage = isHome
       <div class="flex flex-col bg-[#0D1420]">
         <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/10">
           <div>
-            <div id="sc-lightbox-sub" class="text-[10px] font-[var(--hud-font-mono)] uppercase tracking-wider text-[#E5BE53]"></div>
+            <div id="sc-lightbox-sub" class="text-[10px] font-[var(--hud-font-mono)] uppercase tracking-wider text-[var(--hud-accent-text)]"></div>
             <div id="sc-lightbox-title" class="font-[var(--hud-font-display)] text-lg font-bold uppercase text-white"></div>
           </div>
           <form method="dialog">
             <button
               type="submit"
-              class="px-2.5 py-1 rounded-md text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[#E5BE53]/50 cursor-pointer"
+              aria-label="Fermer"
+              class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[34px] px-2.5 py-1 rounded-md text-base sm:text-[11px] font-[var(--hud-font-mono)] uppercase text-[#94A3B8] hover:text-white border border-white/15 hover:border-[var(--hud-border-strong)] cursor-pointer"
             >
-              ESC
+              <span class="sm:hidden" aria-hidden="true">×</span><span class="hidden sm:inline">ESC</span>
             </button>
           </form>
         </div>
@@ -278,185 +381,92 @@ const nextPage = isHome
     </dialog>
 
     <script>
-      function initEditorialEffects() {
-        // 1. Spotlight souris subtil sur les cartes
-        const cards = document.querySelectorAll<HTMLElement>('[data-spotlight-card]');
-        cards.forEach((card) => {
-          if (card.dataset.fxBound === 'true') return;
-          card.dataset.fxBound = 'true';
-          card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-            const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-            card.style.setProperty('--mx', `${xPct}%`);
-            card.style.setProperty('--my', `${yPct}%`);
+      // 1. Lightbox VisualCard + fermeture clic backdrop fallback
+      const lb = document.getElementById('sc-lightbox-dialog') as HTMLDialogElement | null;
+      const lbImg = document.getElementById('sc-lightbox-img') as HTMLImageElement | null;
+      const lbTitle = document.getElementById('sc-lightbox-title');
+      const lbSub = document.getElementById('sc-lightbox-sub');
+      if (lb && lbImg) {
+        document.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            lbImg.src = btn.dataset.lightboxSrc || '';
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            if (lbTitle) lbTitle.textContent = btn.dataset.lightboxTitle || '';
+            if (lbSub) lbSub.textContent = btn.dataset.lightboxSubtitle || '';
+            if (!lb.open) lb.showModal();
           });
         });
+        lb.addEventListener('click', (e) => {
+          if (e.target === lb) lb.close();
+        });
+        lb.addEventListener('close', () => {
+          lbImg.removeAttribute('src');
+        });
+      }
 
-        // 2. Lightbox VisualCard
-        const lb = document.getElementById('sc-lightbox-dialog') as HTMLDialogElement | null;
-        const lbImg = document.getElementById('sc-lightbox-img') as HTMLImageElement | null;
-        const lbTitle = document.getElementById('sc-lightbox-title');
-        const lbSub = document.getElementById('sc-lightbox-sub');
-        if (lb && lbImg) {
-          document.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((btn) => {
-            if (btn.dataset.lbBound === 'true') return;
-            btn.dataset.lbBound = 'true';
-            btn.addEventListener('click', () => {
-              lbImg.src = btn.dataset.lightboxSrc || '';
-              lbImg.alt = btn.dataset.lightboxAlt || '';
-              if (lbTitle) lbTitle.textContent = btn.dataset.lightboxTitle || '';
-              if (lbSub) lbSub.textContent = btn.dataset.lightboxSubtitle || '';
-              if (!lb.open) lb.showModal();
-            });
-          });
+      // 2. Navigation clavier sécurisée (Alt + ← / Alt + → uniquement, sans hijacking molette)
+      window.addEventListener('keydown', (e) => {
+        if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const active = document.activeElement as HTMLElement | null;
+        if (
+          active &&
+          (active.tagName === 'INPUT' ||
+            active.tagName === 'TEXTAREA' ||
+            active.tagName === 'SELECT' ||
+            active.isContentEditable)
+        ) {
+          return;
         }
-      }
+        if (document.querySelector('dialog[open]')) return;
 
-      // 3. Navigation entre pages au clavier (← / →) et à la molette de la souris (overscroll haut / bas)
-      if (!(window as any).__scPageNavBound) {
-        (window as any).__scPageNavBound = true;
+        if (e.key === 'ArrowLeft' && document.body.dataset.prevUrl) {
+          e.preventDefault();
+          window.location.href = document.body.dataset.prevUrl;
+        } else if (e.key === 'ArrowRight' && document.body.dataset.nextUrl) {
+          e.preventDefault();
+          window.location.href = document.body.dataset.nextUrl;
+        }
+      });
 
-        const navigateTo = (dir: 'prev' | 'next') => {
-          const anchor = document.querySelector<HTMLAnchorElement>(
-            dir === 'next' ? 'a[data-nav-next]' : 'a[data-nav-prev]'
+      // 3. Synchronisation des badges "✓" sur les pilules de section
+      const syncSectionPills = () => {
+        let mastered = new Set<string>();
+        try {
+          const raw = localStorage.getItem('sc-guide-mastered-v1');
+          if (raw) mastered = new Set(JSON.parse(raw));
+        } catch {}
+        document.querySelectorAll<HTMLElement>('[data-section-pill]').forEach((pill) => {
+          const slug = pill.dataset.sectionPill || '';
+          const check = pill.querySelector<HTMLElement>('[data-pill-done]');
+          if (check) check.hidden = !mastered.has(slug);
+        });
+      };
+      syncSectionPills();
+      window.addEventListener('sc-mastered-updated', syncSectionPills);
+
+      // 4. Mémorisation locale de la dernière fiche consultée (pour le bandeau "Reprendre" de l'accueil)
+      const curSlug = document.body.dataset.currentSlug;
+      const curTitle = document.body.dataset.currentTitle;
+      if (curSlug && curTitle) {
+        try {
+          localStorage.setItem(
+            'sc-guide-last-visited-v1',
+            JSON.stringify({ slug: curSlug, title: curTitle, href: window.location.pathname })
           );
-          if (anchor) {
-            anchor.click();
-            return;
-          }
-          const url = dir === 'next' ? document.body.dataset.nextUrl : document.body.dataset.prevUrl;
-          if (url) window.location.href = url;
-        };
-
-        // Clavier ← / →
-        window.addEventListener('keydown', (e) => {
-          if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-          const active = document.activeElement as HTMLElement | null;
-          if (
-            active &&
-            (active.tagName === 'INPUT' ||
-              active.tagName === 'TEXTAREA' ||
-              active.tagName === 'SELECT' ||
-              active.isContentEditable)
-          ) {
-            return;
-          }
-          if (document.querySelector('dialog[open]')) return;
-
-          if (e.key === 'ArrowLeft' && document.body.dataset.prevUrl) {
-            navigateTo('prev');
-          } else if (e.key === 'ArrowRight' && document.body.dataset.nextUrl) {
-            navigateTo('next');
-          }
-        });
-
-        // Molette souris : overscroll en bas -> page suivante, overscroll en haut -> page précédente
-        let wheelDir: 'next' | 'prev' | null = null;
-        let wheelAccum = 0;
-        let resetTimer: number | undefined;
-        let cooldownUntil = Date.now() + 650;
-        const THRESHOLD = 220;
-
-        const hideIndicator = () => {
-          const el = document.getElementById('sc-wheel-nav-indicator');
-          if (el) el.classList.remove('is-visible');
-          wheelAccum = 0;
-          wheelDir = null;
-        };
-
-        document.addEventListener('astro:page-load', () => {
-          cooldownUntil = Date.now() + 750;
-          hideIndicator();
-          if (!window.location.hash) {
-            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-          }
-        });
-
-        const isInsideScrollableChild = (target: EventTarget | null, deltaY: number): boolean => {
-          let node = target instanceof HTMLElement ? target : null;
-          while (node && node !== document.body && node !== document.documentElement) {
-            const style = window.getComputedStyle(node);
-            const overflowY = style.overflowY;
-            if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
-              if (deltaY > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 2) return true;
-              if (deltaY < 0 && node.scrollTop > 2) return true;
-            }
-            node = node.parentElement;
-          }
-          return false;
-        };
-
-        window.addEventListener(
-          'wheel',
-          (e) => {
-            if (e.ctrlKey || Math.abs(e.deltaY) < 2) return;
-            if (Date.now() < cooldownUntil) return;
-            if (document.querySelector('dialog[open]')) return;
-            if (isInsideScrollableChild(e.target, e.deltaY)) return;
-
-            const scrollTop = window.scrollY || document.documentElement.scrollTop;
-            const maxScroll = Math.max(
-              0,
-              document.documentElement.scrollHeight - window.innerHeight
-            );
-            const atBottom = scrollTop >= maxScroll - 4;
-            const atTop = scrollTop <= 4;
-
-            const nextUrl = document.body.dataset.nextUrl || '';
-            const nextTitle = document.body.dataset.nextTitle || 'Page suivante';
-            const prevUrl = document.body.dataset.prevUrl || '';
-            const prevTitle = document.body.dataset.prevTitle || 'Page précédente';
-
-            let dir: 'next' | 'prev' | null = null;
-            if (e.deltaY > 0 && atBottom && nextUrl) {
-              dir = 'next';
-            } else if (e.deltaY < 0 && atTop && prevUrl) {
-              dir = 'prev';
-            }
-
-            if (!dir) {
-              if (wheelAccum > 0) hideIndicator();
-              return;
-            }
-
-            if (wheelDir !== dir) {
-              wheelDir = dir;
-              wheelAccum = 0;
-            }
-
-            wheelAccum += Math.min(Math.abs(e.deltaY), 140);
-            const pct = Math.min(100, Math.round((wheelAccum / THRESHOLD) * 100));
-
-            const indicator = document.getElementById('sc-wheel-nav-indicator');
-            const label = document.getElementById('sc-wheel-nav-label');
-            const pctEl = document.getElementById('sc-wheel-nav-pct');
-            const fill = document.getElementById('sc-wheel-nav-fill');
-
-            if (indicator && label && pctEl && fill) {
-              indicator.dataset.dir = dir;
-              label.textContent =
-                dir === 'next' ? `Suivante : ${nextTitle} →` : `← Précédente : ${prevTitle}`;
-              pctEl.textContent = `${pct}%`;
-              fill.style.width = `${pct}%`;
-              indicator.classList.add('is-visible');
-            }
-
-            window.clearTimeout(resetTimer);
-            resetTimer = window.setTimeout(hideIndicator, 850);
-
-            if (wheelAccum >= THRESHOLD) {
-              cooldownUntil = Date.now() + 1200;
-              hideIndicator();
-              navigateTo(dir);
-            }
-          },
-          { passive: true }
-        );
+        } catch {}
       }
 
-      initEditorialEffects();
-      document.addEventListener('astro:page-load', initEditorialEffects);
+      // 5. Barre de progression de lecture sur les fiches
+      const readBar = document.getElementById('sc-reading-progress');
+      if (readBar) {
+        const updateReadBar = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          readBar.style.width = `${pct.toFixed(1)}%`;
+        };
+        window.addEventListener('scroll', updateReadBar, { passive: true });
+        updateReadBar();
+      }
     </script>
   </body>
 </html>

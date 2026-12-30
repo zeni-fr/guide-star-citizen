@@ -1,0 +1,284 @@
+---
+title: "Décollage, Vol & Atterrissage"
+description: "Maîtrise le cycle complet de pilotage : sortie de hangar ATC, Master Modes (SCM vs NAV), Saut Quantique, schéma vectoriel de vol et atterrissage en douceur."
+section: "02-bases-vol"
+theme: "cyan"
+order: 4
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/banner-starter-avenger-titan.webp"
+bannerAlt: "Aegis Avenger Titan prêt au décollage dans un hangar Star Citizen"
+tldr:
+  goal: "Réussir ton cycle complet décollage → transit Quantum → atterrissage sans frotter les portes du hangar."
+  keyAction: "Baisse le limiteur de vitesse (L-Alt + Molette) avant de décoller, appelle l'ATC (L-Alt + N) et bascule SCM/NAV via B maintenu."
+  avoid: "Passer en mode NAV sous le feu ennemi (boucliers coupés immédiatement) ou confondre L-Alt + N (ATC) avec R-Alt + N (Cargo)."
+externalTools:
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "PERFS VOL"
+    desc: "Vérifier la vitesse SCM, NAV et le profil de vol de ton vaisseau."
+    accent: "cyan"
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "QUANTUM DRIVE"
+    desc: "Comparer la vitesse et la portée des moteurs quantiques."
+    accent: "emerald"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "REPÈRES"
+    desc: "Repérer les spatioports, stations et conditions atmosphériques."
+    accent: "amber"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import BaseLink from '../../../components/BaseLink.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+import FlightCycleDiagram from '../../../components/FlightCycleDiagram.astro';
+import Term from '../../../components/Term.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="info" label="MASTER MODES" />
+  <HudBadge type="profit" label="ESSENTIEL" />
+  <HudBadge type="info" label="GUIDE VISUEL" />
+</div>
+
+Un vol dans Star Citizen suit toujours la même boucle simple : [**Hangar (SCM)**](/debuter/hangars-et-asop/) → [**Transit haute vitesse & Quantum (NAV)**](/univers/starmap-et-navigation/) → **Approche et atterrissage (<Term id="SCM" />)**. Retiens les 4 étapes visuelles ci-dessous (et utilise notre [Checklist Pré-vol interactive](/outils/checklist-prevol/)) pour décoller sereinement dès ta première heure.
+
+---
+
+## 1. Sortir du hangar en 4 étapes
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Allumer le vaisseau"
+    subtitle="FLIGHT READY : R-ALT + R"
+    image="/images/banner-starter-cutter.webp"
+    imageAlt="Cockpit et démarrage d'un Drake Cutter dans son hangar"
+    verdict="PRÉPARATION"
+    verdictTone="cyan"
+  >
+    Appuie sur <Keybind keys={["R-Alt", "R"]} /> pour démarrer alimentation, moteurs et boucliers d'un coup (ou <Keybind keys={["U"]} /> / <Keybind keys={["I"]} /> / <Keybind keys={["O"]} /> / <Keybind keys={["P"]} /> séparément). <em>Rappel : R seul cycle les sous-cibles.</em>
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Ouvrir les portes (ATC)"
+    subtitle="APPEL TOUR : L-ALT + N"
+    image="/images/img-hangar.webp"
+    imageAlt="Ouverture des grandes portes de hangar Star Citizen"
+    verdict="NE PAS CONFONDRE"
+    verdictTone="amber"
+  >
+    Appuie sur <Keybind keys={["L-Alt", "N"]} /> et <strong>attends l'ouverture complète</strong> des portes (<em>R-Alt + N</em> sert au chargement cargo).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Décoller en douceur"
+    subtitle="ESPACE + LIMITEUR BAS"
+    image="/images/img-300i.webp"
+    imageAlt="Origin 300i en décollage vertical maîtrisé"
+    verdict="PRÉCISION"
+    verdictTone="cyan"
+  >
+    Abaisse d'abord ton limiteur de vitesse (<Keybind keys={["L-Alt", "Molette"]} />) vers le bas, puis appuie brièvement sur <Keybind keys={["Espace"]} /> pour monter proprement.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Rentrer le train"
+    subtitle="TRAIN : N · VTOL : K"
+    image="/images/spawn-everus-harbor.webp"
+    imageAlt="Approche de la station orbitale Everus Harbor après sortie de hangar"
+    verdict="EN VOL"
+    verdictTone="emerald"
+  >
+    Une fois dégagé du sol, rentre le train avec <Keybind keys={["N"]} /> et bascule le <strong>VTOL</strong> (<Keybind keys={["K"]} />) si ton vaisseau en est équipé.
+  </VisualCard>
+</div>
+
+---
+
+## 2. Master Modes : SCM vs NAV (maintien `B`)
+
+Clique sur le mode que tu veux comprendre — tu bascules de l'un à l'autre en maintenant <Keybind keys={["B"]} /> :
+
+<ProfileSwitcher
+  id="flight-mode-selector"
+  label="Choisis un mode de vol"
+  options={[
+    {
+      id: "scm",
+      eyebrow: "TACTIQUE // BOUCLIERS ON",
+      label: "Mode SCM (Combat)",
+      hint: "Hangars, combat, manœuvres et atterrissage.",
+      accent: "cyan",
+    },
+    {
+      id: "nav",
+      eyebrow: "TRANSIT // BOUCLIERS OFF",
+      label: "Mode NAV (Quantum)",
+      hint: "Vitesse max (1 000+ m/s) et Saut Quantique.",
+      accent: "amber",
+    },
+    {
+      id: "landing",
+      eyebrow: "APPROCHE // TOUCHDOWN",
+      label: "Atterrissage & Nyx I",
+      hint: "Auto-land, coupure moteurs et hors-pad.",
+      accent: "emerald",
+    },
+  ]}
+>
+  {/* PANNEAU SCM */}
+  <div data-switcher-panel="scm">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="SCM — Standard Combat Mode"
+        subtitle="VITESSE CONTRÔLÉE (~180–260 m/s)"
+        image="/images/img-gladius.webp"
+        imageAlt="Chasseur Aegis Gladius en vol tactique SCM"
+        verdict="BOUCLIERS 100 %"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li>Mode par défaut au décollage, en combat et à l'atterrissage.</li>
+          <li><strong>Boucliers, armes et contre-mesures</strong> pleinement actifs.</li>
+          <li>Revenir en SCM depuis NAV déclenche un freinage automatique puissant puis recharge vite tes boucliers.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Règle d'or en combat"
+        subtitle="ALPHA 5.0 OPERATOR MODES"
+        image="/images/banner-combat.webp"
+        imageAlt="Combat spatial avec boucliers actifs"
+        verdict="PRUDENCE"
+        verdictTone="red"
+      >
+        <ul>
+          <li>Ne passe jamais en <strong>NAV</strong> sous le feu ennemi : tes boucliers tombent à 0 % et ta signature grimpe en flèche.</li>
+          <li>En 5.0, les bascules d'<em>operator mode</em> se déclenchent désormais <strong>au relâchement de la touche</strong>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU NAV */}
+  <div data-switcher-panel="nav" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="NAV — Navigation Mode"
+        subtitle="VITESSE MAX (1 000+ m/s) & QT"
+        image="/images/img-starmap.webp"
+        imageAlt="Navigation stellaire et trajet Quantum en mode NAV"
+        verdict="BOUCLIERS 0 %"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Indispensable pour quitter vite une atmosphère ou traverser un système.</li>
+          <li>Armes et boucliers désactivés (seules les contre-mesures d'urgence restent disponibles).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Saut Quantique en 4 gestes"
+        subtitle="F2 → B → VISER → CLIC GAUCHE"
+        image="/images/img-jump-point.webp"
+        imageAlt="Saut quantique vers une destination lointaine"
+        verdict="QUANTUM READY"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>1. Trace ta route sur la <strong>Starmap</strong> (<Keybind keys={["F2"]} />) → <em>Set Route</em>.</li>
+          <li>2. Maintiens <Keybind keys={["B"]} /> pour passer en <strong>NAV</strong>.</li>
+          <li>3. Pointe le marqueur jusqu'à <strong>100 %</strong> de spooling &amp; calibration.</li>
+          <li>4. <strong>Clic gauche</strong> pour engager le saut.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ATTERRISSAGE */}
+  <div data-switcher-panel="landing" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Approche & Auto-Land (< 10 km)"
+        subtitle="SCM → L-ALT + N → N → I"
+        image="/images/img-port-tressler.webp"
+        imageAlt="Approche de Port Tressler pour l'atterrissage"
+        verdict="EN DOUCEUR"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Repasse en <strong>SCM</strong> (<Keybind keys={["B"]} />), appelle l'ATC (<Keybind keys={["L-Alt", "N"]} />) et sors le train (<Keybind keys={["N"]} />).</li>
+          <li>Baisse le limiteur, descends avec <Keybind keys={["L-Ctrl"]} /> ou maintiens <Keybind keys={["N"]} /> pour l'<strong>Auto-Land</strong>.</li>
+          <li>Une fois posé, coupe les moteurs (<Keybind keys={["I"]} />) en gardant l'alim (<Keybind keys={["U"]} />) sur pad ouvert.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Poser en surface &amp; hors-pad"
+        subtitle="PLANÈTES · LUNES · VENT &amp; GRAVITÉ"
+        image="/images/img-carrack.webp"
+        imageAlt="Vaisseau d'exploration en approche planétaire douce"
+        verdict="APPROCHE DOUCE"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Sur une lune ou planète, garde ton <strong>limiteur de vitesse bas</strong> et vérifie l'altitude radar avant de descendre (la gravité et le vent varient fortement).</li>
+          <li>Coupe toujours les moteurs (<Keybind keys={["I"]} />) une fois posé en extérieur pour empêcher le vent d'emporter ton vaisseau. Pour les terrains hostiles avancés, consulte notre guide dédié <BaseLink href="/univers/systeme-nyx-et-levski/">Système Nyx &amp; Nyx I</BaseLink>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Schéma Tactique du Cycle de Vol
+
+<FlightCycleDiagram />
+
+---
+
+## 4. Mémo rapide des touches de vol (Alpha 5.0)
+
+Garde ce tableau visible sur ton second écran pour tes premiers vols (zéro clic requis) :
+
+| Action en vol | Raccourci Alpha 5.0 | Conseil débutant |
+| :--- | :--- | :--- |
+| **Allumer tout (Flight Ready)** | `R-Alt + R` | Alim (`U`), Moteurs (`I`), Boucliers (`O`), Armes (`P`) |
+| **Appeler l'ATC (ouvrir hangar)** | `L-Alt + N` | Ne pas confondre avec `R-Alt + N` (Cargo Loading) |
+| **Monter / Descendre** | `Espace` / `L-Ctrl` | Baisse d'abord le limiteur (`L-Alt + Molette`) |
+| **Train d'atterrissage / Auto-Land** | `N` (court / maintien) | Maintiens `N` au-dessus du pad pour te poser seul |
+| **Basculer SCM ↔ NAV** | Maintenir `B` | Toujours en <Term id="SCM" /> pour décoller, combattre et atterrir |
+| **Starmap & Saut Quantique** | `F2` puis `Clic gauche` | Sélectionne la route, passe en <Term id="NAV" />, attends 100 % |
+| **VTOL / Frein spatial** | `K` / `X` | Utilise `X` (Spacebrake) en urgence pour stopper net |
+
+---
+
+## 5. Checklist Pré-Décollage
+
+<Checklist
+  id="checklist-decollage"
+  title="Checklist Pré-Décollage"
+  items={[
+    "Équipement vérifié : casque scellé, combinaison de vol et boisson (Cruz Lux) dans l'inventaire.",
+    "Vaisseau récupéré sur borne ASOP et mis sous tension avec Flight Ready (R-Alt + R).",
+    "Niveaux de carburant Hydrogène & Quantum vérifiés sur le MFD pilote.",
+    "Autorisation ATC demandée (L-Alt + N) et portes du hangar totalement ouvertes.",
+    "Limiteur de vitesse abaissé (L-Alt + Molette), décollage doux (Espace) puis train rentré (N)."
+  ]}
+/>

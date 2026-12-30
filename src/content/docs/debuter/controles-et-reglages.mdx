@@ -1,0 +1,323 @@
+---
+title: "Contrôles & Réglages"
+description: "Configure ton clavier AZERTY en 2 minutes, retiens les raccourcis clés Alpha 5.0 et règle Vulkan, DLSS/TSR et Genesis V5 pour un jeu fluide."
+section: "01-preparation"
+theme: "cyan"
+order: 2
+status: "complete"
+difficulty: "Débutant"
+readingTime: "3 min"
+banner: "/images/img-zeus.webp"
+bannerAlt: "Cockpit haute technologie et instrumentation de vol Star Citizen"
+tldr:
+  goal: "Remapper ton clavier AZERTY proprement et appliquer les réglages graphiques Vulkan 5.0 sans sacrifier tes FPS."
+  keyAction: "Remappe Z Q S D / A E / W, exporte ton profil, garde Vulkan + Overall Quality sur High et coupe Smooth Motion / AFMF."
+  avoid: "Mettre Overall Quality sur Low (surcharge CPU), activer Nvidia Smooth Motion / AMD Fluid Motion Frames (écrans noirs) ou jouer sur HDD."
+externalTools:
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Vérifier les bugs graphiques, Vulkan, VR et keybinds connus en 5.0."
+    accent: "red"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "VAISSEAUX"
+    desc: "Tester et comprendre les comportements de vol et systèmes de ton vaisseau."
+    accent: "cyan"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import HudCallout from '../../../components/HudCallout.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+import Term from '../../../components/Term.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="KEYBINDS 5.0 MODIFIÉS" />
+  <HudBadge type="info" label="VULKAN & GENESIS V5" />
+  <HudBadge type="info" label="GUIDE VISUEL" />
+</div>
+
+En Alpha 5.0, CIG a **supprimé les entrées de raccourcis en double** (si une touche personnalisée a disparu, rebinde l'entrée d'origine), retiré 5 raccourcis de tourelle et passé les **bascules d'<em>operator mode</em> au relâchement**. Voici les réglages essentiels pour piloter confortablement dès ta première session.
+
+<HudCallout type="tip" title="Parcours express 3 min">
+  <ol>
+    <li><strong>Remappe ton clavier AZERTY :</strong> passe le mouvement sur <code>Z Q S D</code>, le roulis sur <code>A / E</code> et la vue libre sur <code>W</code>, puis clique sur <strong>Export</strong>.</li>
+    <li><strong>Active l'énergie automatique :</strong> dans <em>Game Settings</em>, mets <code>Power - Draw missing power...</code> sur <strong>Yes</strong> pour piloter les pools avec <code>F5–F8</code>.</li>
+    <li><strong>Retiens 4 touches vitales :</strong> <code>R-Alt + R</code> (allumer), <code>L-Alt + N</code> (ouvrir le hangar), <code>B</code> maintenu (SCM ↔ NAV) et <code>X</code> (frein d'urgence).</li>
+    <li><strong>Applique le profil fluide 5.0 :</strong> <strong>Vulkan</strong>, <strong>Overall Quality</strong> sur <em>High</em>, <strong>Volumetric Clouds</strong> sur <em>Medium</em>, et coupe <em>Smooth Motion / AFMF</em>.</li>
+  </ol>
+</HudCallout>
+
+---
+
+## 1. Les 2 réglages à faire avant de jouer
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="RÉGLAGE 01"
+    title="Remapping AZERTY rapide"
+    subtitle="OPTIONS > KEYBINDINGS"
+    image="/images/img-zeus.webp"
+    imageAlt="Configuration des commandes sur l'interface Star Citizen"
+    verdict="EXPORTER PROFIL"
+    verdictTone="cyan"
+  >
+    <ul>
+      <li>Remappe les déplacements sur <Keybind keys={["Z"]} /> <Keybind keys={["Q"]} /> <Keybind keys={["S"]} /> <Keybind keys={["D"]} /> et le roulis sur <Keybind keys={["A"]} /> / <Keybind keys={["E"]} />.</li>
+      <li>Passe la vue libre sur <Keybind keys={["W"]} />, puis sauvegarde avec <strong>Export</strong> pour ne rien perdre au prochain patch.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    step="RÉGLAGE 02"
+    title="Énergie automatique (F5–F8)"
+    subtitle="OPTIONS > GAME SETTINGS"
+    image="/images/img-components.webp"
+    imageAlt="Gestion des composants et de l'énergie en cockpit"
+    verdict="INDISPENSABLE"
+    verdictTone="amber"
+  >
+    <ul>
+      <li>Active <code>Power - Draw missing power from other pools when assigning</code> sur <strong>Yes</strong>.</li>
+      <li>Tes touches <Keybind keys={["F5"]} /> (Armes), <Keybind keys={["F6"]} /> (Moteurs), <Keybind keys={["F7"]} /> (Boucliers) et <Keybind keys={["F8"]} /> (Reset) puiseront automatiquement l'énergie libre.</li>
+    </ul>
+  </VisualCard>
+</div>
+
+---
+
+## 2. Tableau Mémo AZERTY Essentiel (Second Écran)
+
+Les 12 raccourcis indispensables à garder sous les yeux sans avoir à ouvrir d'onglet :
+
+| Situation | Action | Raccourci Alpha 5.0 | Note importante |
+| :--- | :--- | :--- | :--- |
+| **Général** | Ouvrir le <Term id="mobiGlas" /> / Starmap | `F1` / `F2` | `F4` bascule la caméra 3e personne |
+| **À pied** | Interagir / Inventaire / Casque | `F` / `I` / `L-Alt + H` | `L-Alt + H` accroche le casque à la hanche |
+| **Cockpit** | Allumer tout (Flight Ready) | `R-Alt + R` | `U` Alim · `I` Moteurs · `O` Boucliers · `P` Armes |
+| **Hangar** | Appeler l'ATC (ouvrir portes) | `L-Alt + N` | Ne pas confondre avec `R-Alt + N` (Cargo) |
+| **Vol** | Décoller / Descendre / Train | `Espace` / `L-Ctrl` / `N` | Maintenir `N` = Auto-Land · `X` = Spacebrake |
+| **Modes** | Basculer <Term id="SCM" /> ↔ <Term id="NAV" /> | Maintenir `B` | Toujours en SCM pour combattre et atterrir |
+| **Combat** | Cibler / Decoy / Noise | `T` / `H` / `J` | `F5`–`F8` gèrent les <Term id="Power Pips" /> |
+| **Métiers** | Scan / Ping radar / Mode métier | `V` / `TAB` / `M` | `R-Alt + K` déverrouille grille cargo &amp; composants |
+
+Besoin du détail complet par discipline ? Filtre ci-dessous :
+
+<ProfileSwitcher
+  id="keybinds-selector"
+  label="Choisis une catégorie de raccourcis"
+  options={[
+    {
+      id: "vol-cockpit",
+      eyebrow: "PILOTAGE // MASTER MODES",
+      label: "Cockpit & Vol",
+      hint: "Démarrage, ATC, SCM/NAV, Cruise et Découplé.",
+      accent: "cyan",
+    },
+    {
+      id: "combat-metiers",
+      eyebrow: "ARMES // SCAN // MINAGE",
+      label: "Combat & Métiers",
+      hint: "Cibles, contre-mesures, scan, minage et salvage.",
+      accent: "amber",
+    },
+    {
+      id: "fps-eva",
+      eyebrow: "À PIED // ZERO-G",
+      label: "FPS, EVA & Caméra",
+      hint: "Armes, soins, casque, EVA et vue 3e personne.",
+      accent: "emerald",
+    },
+  ]}
+>
+  {/* PANNEAU VOL & COCKPIT */}
+  <div data-switcher-panel="vol-cockpit">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Siège, Portes & Lumières"
+        subtitle="CONTRÔLES COCKPIT"
+        image="/images/banner-starter-avenger-titan.webp"
+        imageAlt="Cockpit d'un Avenger Titan prêt au vol"
+        verdict="ESSENTIEL"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Flight Ready :</strong> <Keybind keys={["R-Alt", "R"]} /> · Alim/Moteurs/Boucliers/Armes : <Keybind keys={["U"]} /> <Keybind keys={["I"]} /> <Keybind keys={["O"]} /> <Keybind keys={["P"]} /></li>
+          <li><strong>Sortir siège :</strong> Hold <Keybind keys={["Y"]} /> · <strong>Urgence :</strong> <Keybind keys={["L-Shift", "U"]} /> · <strong>Éjection :</strong> <Keybind keys={["R-Alt", "Y"]} /></li>
+          <li><strong>Verrouiller portes / grille cargo :</strong> <Keybind keys={["R-Alt", "K"]} /> · <strong>Config. coque :</strong> <Keybind keys={["L-Alt", "K"]} /></li>
+          <li><strong>Phares / Vision nocturne / Look Ahead :</strong> <Keybind keys={["L"]} /> / <Keybind keys={["R-Alt", "L"]} /> / <Keybind keys={["L-Alt", "L"]} /></li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Mouvement, ATC & Quantum"
+        subtitle="PILOTAGE & NAVIGATION"
+        image="/images/img-starmap.webp"
+        imageAlt="Navigation spatiale et modes de vol"
+        verdict="MASTER MODES"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>Boost / Spacebrake :</strong> <Keybind keys={["L-Shift"]} /> / <Keybind keys={["X"]} /> · <strong>Découplé / Cruise :</strong> <Keybind keys={["C"]} /> / <Keybind keys={["L-Alt", "C"]} /></li>
+          <li><strong>Limiteur vitesse / accélération :</strong> <Keybind keys={["L-Alt", "Wheel"]} /> / <Keybind keys={["R-Alt", "Wheel"]} /></li>
+          <li><strong>ATC / Cargo Loading :</strong> <Keybind keys={["L-Alt", "N"]} /> / <Keybind keys={["R-Alt", "N"]} /> · <strong>Train / Autoland :</strong> <Keybind keys={["N"]} /> (court / hold)</li>
+          <li><strong>SCM ↔ NAV :</strong> Hold <Keybind keys={["B"]} /> · <strong>Lancer QT :</strong> <code>LMB</code> · <strong>VTOL :</strong> <Keybind keys={["K"]} /></li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU COMBAT & MÉTIERS */}
+  <div data-switcher-panel="combat-metiers" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Combat, Cibles & Contre-mesures"
+        subtitle="DOGFIGHT & MISSILES"
+        image="/images/banner-combat.webp"
+        imageAlt="Combat spatial entre chasseurs"
+        verdict="TACTIQUE"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Cibler / Déverrouiller / Auto :</strong> <Keybind keys={["T"]} /> / <Keybind keys={["L-Alt", "T"]} /> / Hold <Keybind keys={["T"]} /></li>
+          <li><strong>Pin 1–3 :</strong> <Keybind keys={["L-Alt", "1/2/3"]} /> (verrouiller : <Keybind keys={["1/2/3"]} />) · <strong>Missiles :</strong> <Keybind keys={["MMB"]} /> · <strong>Gimbal :</strong> <Keybind keys={["G"]} /></li>
+          <li><strong>Decoy (flare) / Noise (radar) :</strong> <Keybind keys={["H"]} /> / <Keybind keys={["J"]} /></li>
+          <li><strong>Boucliers (Pavé num.) :</strong> <code>8/2</code> Av-Arr · <code>4/6</code> G-D · <code>7/1</code> Haut-Bas · <code>5</code> Reset</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Scan, Minage & Salvage"
+        subtitle="MODES OPÉRATEURS"
+        image="/images/banner-minage.webp"
+        imageAlt="Prospection minière avec ping radar et laser"
+        verdict="MÉTIERS"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Scan / Ping radar / Mode métier :</strong> <Keybind keys={["V"]} /> / <Keybind keys={["TAB"]} /> / <Keybind keys={["M"]} /></li>
+          <li><strong>Minage :</strong> Laser <code>LMB</code> · Changer laser <Keybind keys={["L-Alt", "LMB"]} /> · Puissance <code>Wheel</code> · Modules <Keybind keys={["L-Alt", "1/2/3"]} /></li>
+          <li><strong>Salvage :</strong> Rayon <code>LMB</code> · Fracture <Keybind keys={["R-Alt", "Z"]} /> · Désintégration <Keybind keys={["R-Alt", "S"]} /></li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU FPS & EVA */}
+  <div data-switcher-panel="fps-eva" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="À pied (FPS) & Caméra"
+        subtitle="INTERACTIONS & SOINS"
+        image="/images/img-fps.webp"
+        imageAlt="Opérateur FPS en exploration"
+        verdict="TERRAIN"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Interaction / Roue PIT / Inventaire :</strong> <Keybind keys={["F"]} /> / <Keybind keys={["L-Alt", "F"]} /> / <Keybind keys={["I"]} /></li>
+          <li><strong>Armes &amp; Multi-Tool :</strong> <Keybind keys={["1"]} /> / <Keybind keys={["2"]} /> / <Keybind keys={["4"]} /> · <strong>Recharger / Rengainer :</strong> <Keybind keys={["R"]} /> (tap / hold)</li>
+          <li><strong>Casque / Visière / Lampe :</strong> <Keybind keys={["L-Alt", "H"]} /> / <Keybind keys={["L-Alt", "X"]} /> / <Keybind keys={["T"]} /></li>
+          <li><strong>Vue libre / Caméra 3e pers. :</strong> Hold <Keybind keys={["W"]} /> / <Keybind keys={["F4"]} /></li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Sortie Zero-G (EVA)"
+        subtitle="DÉPLACEMENT DANS L'ESPACE"
+        image="/images/img-multitool.webp"
+        imageAlt="Multi-Tool et intervention en sortie Zero-G"
+        verdict="ZERO-G"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Avant-Arr / G-D / Roulis :</strong> <Keybind keys={["Z"]} /> <Keybind keys={["S"]} /> / <Keybind keys={["Q"]} /> <Keybind keys={["D"]} /> / <Keybind keys={["A"]} /> <Keybind keys={["E"]} />.</li>
+          <li><strong>Haut / Bas :</strong> <Keybind keys={["Espace"]} /> / <Keybind keys={["C"]} />.</li>
+          <li><strong>Boost / Frein EVA :</strong> <Keybind keys={["L-Shift"]} /> / <Keybind keys={["X"]} />.</li>
+          <li><strong>Respawn forcé :</strong> Hold <Keybind keys={["Backspace"]} />.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Réglages graphiques Alpha 5.0 (Vulkan & Genesis V5)
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    title="Vulkan, Quality & Upscaling"
+    subtitle="BASE PERFORMANCES 5.0"
+    image="/images/spawn-orison.webp"
+    imageAlt="Nuages volumétriques au-dessus d'Orison"
+    verdict="RECOMMANDÉ"
+    verdictTone="emerald"
+  >
+    <ul>
+      <li><strong>Renderer :</strong> <strong>Vulkan</strong> (HDR optionnel ajouté en 5.0 ; DirectX uniquement si instable).</li>
+      <li><strong>Overall Quality :</strong> <strong>High</strong> ou <strong>Very High</strong> (<em>Low</em> reporte la charge sur le CPU).</li>
+      <li><strong>Upscaling :</strong> <strong>DLSS</strong> (Nvidia RTX) ou <strong>CIG-TSR</strong> (AMD) en <em>Quality</em>. <em>Sharpening</em> a été supprimé en 5.0.</li>
+      <li><strong>À couper absolument :</strong> Nvidia Smooth Motion, AMD Fluid Motion Frames (écrans noirs), Motion Blur, Film Grain et Chromatic Aberration.</li>
+    </ul>
+  </VisualCard>
+
+  <VisualCard
+    title="Nuages & Matériel recommandé"
+    subtitle="FLUIDITÉ EN VILLE"
+    image="/images/spawn-new-babbage.webp"
+    imageAlt="Paysage planétaire enneigé de New Babbage sur microTech"
+    verdict="SSD NVME + 32 GO"
+    verdictTone="amber"
+  >
+    <ul>
+      <li><strong>Volumetric Clouds :</strong> <strong>Medium</strong> (<em>Low</em> sur Orison pour un gros gain de FPS).</li>
+      <li><strong>Matériel :</strong> <strong>SSD NVMe obligatoire</strong> et <strong>32 Go de RAM</strong> recommandés pour éviter les micro-saccades en ville.</li>
+      <li><strong>Pilotes &amp; écran :</strong> privilégie des pilotes GPU stables (non-bêta) et le mode plein écran sans bordure.</li>
+    </ul>
+  </VisualCard>
+</div>
+
+<HudAccordion title="Réglages avancés Alpha 5.0 : Genesis V5, Textures, Shaders & VR" tag="OPTIMISATION" tone="cyan">
+  <ul>
+    <li><strong>Planet Scattering Density (5.0) :</strong> <strong>Medium / High</strong> selon GPU (densité de végétation et roches Genesis V5).</li>
+    <li><strong>Object Detail :</strong> <strong>Medium</strong> en milieu de gamme ou VR (en VR 5.0, <em>Very High</em> coûte +25 % CPU / +15 % GPU à Orison).</li>
+    <li><strong>Textures &amp; Ground Texture Quality :</strong> garde la jauge VRAM sous le rouge ; <em>Ground Texture Quality</em> est limité à 2 paliers (Medium / High) en 5.0.</li>
+    <li><strong>Tessellation / Scattered Object Distance :</strong> High (Medium sur Distance si micro-saccades).</li>
+    <li><strong>Cache shaders :</strong> stocké dans <code>%LOCALAPPDATA%\Star Citizen</code> (à vider uniquement en cas d'artefacts visuels après mise à jour).</li>
+    <li><strong>RAM 16 Go :</strong> configure un fichier d'échange Windows (<em>Pagefile</em>) manuel de <strong>24–32 Go</strong> sur SSD NVMe.</li>
+    <li><strong>VR Expérimental (5.0) :</strong> dispose d'un profil graphique dédié (<em>Virtual Theater</em>, <em>Body IK</em>) ; vérifie ton <code>user.cfg</code> si besoin.</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Raccourcis secondaires avancés : caméras, boucliers directionnels & configuration coque" tag="EXPERT" tone="amber">
+  <ul>
+    <li><strong>Gestion fine des boucliers (Pavé num.) :</strong> <code>8/2</code> Avant/Arrière · <code>4/6</code> Gauche/Droite · <code>7/1</code> Haut/Bas · <code>5</code> Réinitialiser.</li>
+    <li><strong>Caméra avancée (<Keybind keys={["F4"]} /> maintenu) :</strong> Flèches pour décaler l'angle, Molette pour le zoom, <code>*</code> (pavé num.) pour réinitialiser.</li>
+    <li><strong>Systèmes secondaires :</strong> <Keybind keys={["L-Alt", "K"]} /> (configuration coque / ailes) · <Keybind keys={["L-Shift", "U"]} /> (sortie d'urgence) · <Keybind keys={["R-Alt", "Y"]} /> (éjection).</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist de configuration initiale
+
+<Checklist
+  id="checklist-controles-reglages"
+  title="Mise en place Contrôles & Graphismes"
+  items={[
+    "Remapper Z Q S D, A / E et W pour AZERTY puis exporter le profil",
+    "Activer l'option d'énergie automatique dans Game Settings pour F5–F8",
+    "Sélectionner Vulkan, Overall Quality sur High et Volumetric Clouds sur Medium",
+    "Désactiver Smooth Motion / AFMF, Motion Blur, Film Grain et Chromatic Aberration"
+  ]}
+/>

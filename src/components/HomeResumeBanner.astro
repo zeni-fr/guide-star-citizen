@@ -1,0 +1,116 @@
+---
+import { ALL_GUIDE_PAGES } from '../data/navigation';
+import { withBase } from '../utils/url';
+
+const pagesPayload = ALL_GUIDE_PAGES.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  href: withBase(`/${p.slug}/`),
+}));
+---
+
+<section
+  id="home-resume-banner"
+  hidden
+  aria-label="Reprendre ta progression"
+  data-total={ALL_GUIDE_PAGES.length}
+  data-base={import.meta.env.BASE_URL || '/'}
+  data-all-pages={JSON.stringify(pagesPayload)}
+  class="rounded-[14px] bg-gradient-to-r from-[#101725] via-[#131E31] to-[#101725] border border-[var(--hud-border-strong)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_14px_34px_rgba(0,0,0,0.36)]"
+>
+  <div class="space-y-1.5 min-w-0">
+    <div class="font-[var(--hud-font-mono)] text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--hud-accent-text)]">
+      CARNET DE PILOTE &bull; REPRISE RAPIDE
+    </div>
+    <div id="home-resume-headline" class="font-[var(--hud-font-display)] text-2xl font-bold uppercase text-white leading-tight">
+      Bon retour dans le Verse !
+    </div>
+    <div class="flex items-center gap-3 max-w-md">
+      <div class="flex-1 h-2 rounded-full bg-white/[0.08] overflow-hidden">
+        <div id="home-resume-bar" class="h-full bg-[var(--hud-accent)]" style="width: 0%"></div>
+      </div>
+      <span id="home-resume-count" class="font-[var(--hud-font-mono)] text-xs text-[var(--hud-accent-text)] shrink-0">0/{ALL_GUIDE_PAGES.length}</span>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+    <a id="home-resume-next" href={withBase('/debuter/bienvenue-installation-et-fr/')} class="hud-btn hud-btn--primary text-xs">
+      Continuer le parcours &rarr;
+    </a>
+    <a id="home-resume-last" hidden href={withBase('/')} class="hud-btn text-xs">
+      Dernière fiche lue
+    </a>
+  </div>
+</section>
+
+<script>
+  const banner = document.getElementById('home-resume-banner');
+  if (banner) {
+    let mastered = new Set<string>();
+    let lastVisited: { slug?: string; title?: string; href?: string } | null = null;
+    try {
+      const mRaw = localStorage.getItem('sc-guide-mastered-v1');
+      if (mRaw) mastered = new Set(JSON.parse(mRaw));
+      const lRaw = localStorage.getItem('sc-guide-last-visited-v1');
+      if (lRaw) lastVisited = JSON.parse(lRaw);
+    } catch {}
+
+    let pages: Array<{ slug: string; title: string; href: string }> = [];
+    try {
+      pages = JSON.parse(banner.dataset.allPages || '[]');
+    } catch {}
+
+    const rawBase = banner.dataset.base || '/';
+    const normBase = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+    const normalizeHref = (href?: string) => {
+      if (!href) return '';
+      let p = href.split(/[?#]/)[0];
+      if (normBase && p.startsWith(normBase)) {
+        p = p.slice(normBase.length) || '/';
+      }
+      return p.replace(/\/+$/, '') || '/';
+    };
+
+    const validMastered = pages.filter((p) => mastered.has(p.slug)).length;
+    if (validMastered > 0 || (lastVisited && lastVisited.href)) {
+      banner.hidden = false;
+      const total = pages.length || Number(banner.dataset.total || '41');
+      const pct = Math.min(100, Math.round((validMastered / total) * 100));
+      const bar = document.getElementById('home-resume-bar');
+      const cnt = document.getElementById('home-resume-count');
+      const headline = document.getElementById('home-resume-headline');
+      const nextBtn = document.getElementById('home-resume-next');
+      const lastBtn = document.getElementById('home-resume-last');
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = `${validMastered}/${total} (${pct} %)`;
+      if (headline) {
+        headline.textContent =
+          validMastered >= total
+            ? 'Guide 100 % maîtrisé — Bienvenue parmi les vétérans !'
+            : `Progression active : ${validMastered} fiche${validMastered > 1 ? 's' : ''} maîtrisée${validMastered > 1 ? 's' : ''}`;
+      }
+      const nextUnfinished = pages.find((p) => !mastered.has(p.slug)) || pages[0];
+      if (nextBtn && nextUnfinished) {
+        nextBtn.setAttribute('href', nextUnfinished.href);
+        nextBtn.textContent = `Étape suivante : ${nextUnfinished.title} →`;
+      }
+
+      const isDuplicate = Boolean(
+        lastVisited &&
+        nextUnfinished &&
+        (lastVisited.slug === nextUnfinished.slug ||
+          normalizeHref(lastVisited.href) === normalizeHref(nextUnfinished.href))
+      );
+
+      if (lastBtn) {
+        if (lastVisited && lastVisited.href && lastVisited.title && !isDuplicate) {
+          lastBtn.hidden = false;
+          lastBtn.setAttribute('href', lastVisited.href);
+          lastBtn.textContent = `Reprendre : ${lastVisited.title}`;
+        } else {
+          lastBtn.hidden = true;
+        }
+      }
+    }
+  }
+</script>

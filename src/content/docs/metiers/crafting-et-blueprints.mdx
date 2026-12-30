@@ -1,0 +1,299 @@
+﻿---
+title: "Crafting & Blueprints"
+description: "Guide du Crafting Tier 0 en Alpha 5.0 : débloquer tes blueprints, miner en haute qualité (1–1 000), utiliser les fabricateurs et protéger ton gear."
+section: "03-metiers"
+theme: "emerald"
+order: 8
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "4 min"
+banner: "/images/img-crafting-fabricator.webp"
+bannerAlt: "Atelier technique de composants et blueprints Star Citizen Alpha 5.0"
+tldr:
+  goal: "Fabriquer des armes, armures et composants Grade A introuvables en boutique grâce aux blueprints et aux ressources haute qualité."
+  keyAction: "Débloque tes blueprints via les factions (Headhunters, InterSec, CFP, Covalex, Shubin), mine/raffine des matériaux qualité >750 et confirme ton Insured Loadout à l'ASOP après montage."
+  avoid: "Vendre tes minerais qualité 850–1 000 à un terminal PNJ (qui paie le même prix qu'une qualité 100) ou oublier d'enregistrer ton vaisseau à l'ASOP après avoir équipé un composant crafté."
+externalTools:
+  - name: "SC Crafter"
+    url: "https://sccrafter.com/"
+    tag: "RECETTES & BP"
+    desc: "Catalogue complet des blueprints, recettes, durées de fabrication et seuils de qualité."
+    accent: "amber"
+  - name: "SCMiner"
+    url: "https://scminer.rocks/"
+    tag: "MINERAIS HQ"
+    desc: "Repérer les meilleurs gisements de minerais haute qualité dans Pyro, Nyx et Stanton."
+    accent: "emerald"
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "COMPOSANTS 5.0"
+    desc: "Comparer les stats exactes des composants craftables (XL-1, boucliers, powerplants)."
+    accent: "cyan"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "ÉCHANGES JOUEURS"
+    desc: "Vérifier la valeur des minerais haute qualité et des blueprints entre joueurs."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import BaseLink from '../../../components/BaseLink.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import HudCallout from '../../../components/HudCallout.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="CRAFTING TIER 0" />
+  <HudBadge type="info" label="QUALITÉ 1–1 000" />
+  <HudBadge type="warning" label="BLUEPRINTS HORS BOUTIQUE" />
+</div>
+
+Introduit en Alpha 4.7 et pleinement intégré à la boucle économique d'**Alpha 5.0 LIVE**, le **Crafting Tier 0** repose sur deux piliers : les **Blueprints** (plans de fabrication obtenus en mission, par réputation ou par troc) et la **Qualité des matériaux** (`1` à `1 000`). C'est le moyen principal — avec le loot PvPvE — d'obtenir des **composants Military / Stealth Grade A**, des armes exclusives et des armures rares introuvables dans les boutiques classiques.
+
+---
+
+## 1. La boucle du Crafting en 4 étapes
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Débloquer un Blueprint"
+    subtitle="PLANS DE FABRICATION"
+    image="/images/img-mobiglas.webp"
+    imageAlt="Contrats de faction et suivi des blueprints sur mobiGlas"
+    verdict="PRÉREQUIS"
+    verdictTone="cyan"
+  >
+    Un <strong>Blueprint</strong> est un plan qui t'apprend à fabriquer un objet précis (arme FPS, pièce d'armure, laser de minage ou composant de vaisseau). Il se loot en récompense de contrat, de rang de faction ou via le troc chez <em>Wikelo</em>.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Récolter & raffiner les matériaux"
+    subtitle="QUALITÉ 1 À 1 000"
+    image="/images/img-mole.webp"
+    imageAlt="Extraction minière de matériaux haute qualité pour le crafting"
+    verdict="QUALITÉ > 750"
+    verdictTone="emerald"
+  >
+    Le craft consomme des <strong>minerais raffinés</strong> (ex. <em>Borase, Tungsten, Stileron, Beryl, Savrilium</em>). Plus la <strong>qualité</strong> du minerai est élevée (seuils visés : <code>750+</code> à <code>900+</code>), meilleures sont les performances de l'objet fabriqué.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Lancer la fabrication"
+    subtitle="FABRICATEURS & ATELIERS"
+    image="/images/img-carrack.webp"
+    imageAlt="Anvil Carrack équipé d'un fabricateur embarqué actif en Alpha 5.0"
+    verdict="TEMPS DE CRAFT"
+    verdictTone="amber"
+  >
+    Charge les matériaux requis dans un <strong>fabricateur</strong> (en station ou à bord d'un vaisseau compatible en 5.0 : <em>Carrack, Ironclad Assault, Clipper</em>), choisis ton blueprint et lance le cycle (de quelques minutes à ~45 min pour un composant capital).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Équiper & assurer ton objet"
+    subtitle="INSURED LOADOUT ASOP"
+    image="/images/img-hangar.webp"
+    imageAlt="Hangar personnel pour installer et assurer un composant crafté"
+    verdict="OBLIGATOIRE"
+    verdictTone="red"
+  >
+    Une fois ton composant installé sur ton vaisseau, retourne immédiatement au terminal <strong>ASOP</strong> confirmer ton <strong>Insured Loadout</strong> afin qu'il soit sauvegardé sur ton vaisseau en cas de destruction.
+  </VisualCard>
+</div>
+
+---
+
+## 2. Où obtenir tes Blueprints en Alpha 5.0 ?
+
+Chaque activité du Verse dispose de sa propre réserve de blueprints. Choisis ton style de jeu pour cibler les bonnes sources :
+
+<ProfileSwitcher
+  id="blueprint-sources"
+  label="Choisis ta source de blueprints"
+  options={[
+    {
+      id: "factions-rep",
+      eyebrow: "STANTON // PYRO // NYX",
+      label: "Factions & Réputation",
+      hint: "Les plus gros catalogues de blueprints du jeu (jusqu'à 118 plans).",
+      accent: "cyan",
+    },
+    {
+      id: "missions-terrain",
+      eyebrow: "FPS // PRIMES // HAULING",
+      label: "Missions & Raids",
+      hint: "Bunkers, 44 primes Pyro, Hauling Covalex et raids Nyx.",
+      accent: "emerald",
+    },
+    {
+      id: "troc-joueurs",
+      eyebrow: "WIKELO // COMMERCE P2P",
+      label: "Troc & Économie Joueurs",
+      hint: "Wikelo's Emporium et marché communautaire.",
+      accent: "amber",
+    },
+  ]}
+>
+  <div data-switcher-panel="factions-rep">
+    <table>
+      <thead>
+        <tr>
+          <th>Faction / Guilde</th>
+          <th>Système</th>
+          <th>Pool Blueprints 5.0</th>
+          <th>Exemples notables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Headhunters (HH)</strong></td>
+          <td>Pyro (Hors-la-loi)</td>
+          <td><strong>118 blueprints</strong> (n°1 du jeu)</td>
+          <td><em>Scalpel, Coda, Devastator, Morozov-SH</em></td>
+        </tr>
+        <tr>
+          <td><strong>InterSec</strong></td>
+          <td>Nyx / Frontière</td>
+          <td><strong>99 blueprints</strong></td>
+          <td>Armures lourdes, armes de raid, loots <em>TSG</em></td>
+        </tr>
+        <tr>
+          <td><strong>Hockrow</strong></td>
+          <td>Nyx / Stanton</td>
+          <td><strong>89 blueprints</strong></td>
+          <td>Équipement tactique + contrat <em>MISC Pelican</em></td>
+        </tr>
+        <tr>
+          <td><strong>Citizens for Prosperity (CFP)</strong></td>
+          <td>Pyro / Stanton (Légal)</td>
+          <td><strong>74 blueprints</strong></td>
+          <td><em>Karna, Artimex, FS-9 LMG</em> (opposé aux HH)</td>
+        </tr>
+        <tr>
+          <td><strong>Bit Zeros</strong></td>
+          <td>Pyro / Illégal</td>
+          <td><strong>38 blueprints</strong></td>
+          <td><em>Lumin V, Aves</em></td>
+        </tr>
+        <tr>
+          <td><strong>Covalex / Shubin / BHG</strong></td>
+          <td>Stanton / Nyx</td>
+          <td>Pools spécialisés par métier</td>
+          <td><strong>Covalex :</strong> <code>XL-1</code>, <code>TS-2</code>, boucliers Indu A · <strong>Shubin :</strong> lasers <code>Helix I/II</code> · <strong>BHG :</strong> <em>Palatino, P8-AR</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <HudCallout type="warning" title="Attention aux factions rivales dans Pyro">
+      Monter ta réputation chez <strong>Headhunters</strong> fait chuter celle des <strong>Citizens for Prosperity</strong> (et inversement). Choisis ton camp avant de farmer ton catalogue de blueprints (voir la fiche <BaseLink href="/univers/reputation-et-factions/">Réputation &amp; Factions</BaseLink>).
+    </HudCallout>
+  </div>
+
+  <div data-switcher-panel="missions-terrain" hidden="until-found">
+    <ul>
+      <li><strong>Bunkers &amp; complexes FPS :</strong> certains sets d'armures complets en 3 pièces (combinaison monobloc, casque, porte-munitions) se débloquent en <code>5 à 6 runs</code> (voir <BaseLink href="/metiers/bunkers-et-fps/">Bunkers &amp; FPS</BaseLink>).</li>
+      <li><strong>Bounty Hunting dans Pyro :</strong> <code>44 contrats de primes</code> (<em>Rough &amp; Ready</em>, <em>CFP</em>, gangs) peuvent attribuer des blueprints de crafting en bonus de prime (voir <BaseLink href="/combat/bounty-hunting-pve/">Bounty Hunting PvE</BaseLink>).</li>
+      <li><strong>Hauling (Covalex Master) :</strong> les gros contrats de transport (ex. <em>Master Rank - Direct Bulk Cargo Haul</em>) font partie des sources confirmées de blueprints de composants <strong>Grade A</strong> comme le Quantum Drive <code>XL-1</code>.</li>
+      <li><strong>Raids &amp; Événements Endgame :</strong> <em>Tactical Strike Group (TSG)</em>, <em>Vanduul Incursion</em> (<em>Raider Camo</em>, armures lourdes) et <em>QV Rock Breaker</em> (géodes de <strong>Savrilium</strong> + blueprints) offrent les plans les plus rares.</li>
+    </ul>
+  </div>
+
+  <div data-switcher-panel="troc-joueurs" hidden="until-found">
+    <ul>
+      <li><strong>Wikelo's Emporium :</strong> propose <code>59 contrats de troc</code> permettant d'échanger des ressources rares ou des <strong>Wikelo Favors</strong> (<code>50 MG Scrip = 1 Favor</code> via Foxwell/Eckhart) contre des blueprints permanents et des vaisseaux uniques.</li>
+      <li><strong>Économie entre joueurs :</strong> les joueurs mineurs qui ne craftent pas revendent leurs minerais <strong>qualité 850–1 000</strong> aux crafters et organisations via <em>UEX Corp</em>, bien au-dessus du tarif fixe des terminaux PNJ.</li>
+    </ul>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 3. Qualité des matériaux (1–1 000) & Exemples de recettes
+
+Depuis le Crafting Tier 0, chaque gisement miné possède une note de **qualité comprise entre `1` et `1 000`** :
+
+| Usage du minerai | Impact de la qualité | Où farmer en priorité |
+| :--- | :--- | :--- |
+| **Vente directe aux terminaux PNJ** | **Aucun impact** — un minerai qualité `100` se vend au même prix aUEC qu'un qualité `950`. | Stanton (ceintures d'astéroïdes, lunes calmes) |
+| **Crafting & commerce joueurs** | **Crucial** — vise les paliers **`> 750`** jusqu'à **`900+`** pour optimiser les caractéristiques de tes objets craftés. | **Pyro** (qualité moyenne supérieure à Stanton) &amp; **Nyx / Ceinture de Keeger** (<em>Savrilium</em>) |
+
+### Exemples de recettes vérifiées en Alpha 5.0
+
+| Objet craftable | Catégorie | Temps de craft | Matériaux / Notes Alpha 5.0 |
+| :--- | :--- | :--- | :--- |
+| **XL-1** *(Quantum Drive S2 Military A)* | Composant vaisseau | **21 min** | `1,24 SCU` Borase + `0,5 SCU` Tungsten + `0,5 SCU` Stileron *(blueprint via Hauling Master)* |
+| **Main Powerplant S4** *(Grade A, 29 pips)* | Composant capital | **43 min** | `15 SCU` Stileron + `6 SCU` Beryl + `10,5 SCU` Savrilium |
+| **Lasers Helix I / Helix II** | Outil de minage | Variable | Blueprints débloqués chez **Shubin Interstellar** dès `750 XP` (Helix I) et `1 650 XP` (Helix II) |
+| **UniFlex Crossbow** | Arme FPS silencieuse | Court | Arme tactique craftable (introduite en 4.8, idéale en infiltration FPS) |
+
+> Pour vérifier une recette précise, les taux de drop ou les matériaux exacts d'un blueprint en temps réel, consulte **[SC Crafter](https://sccrafter.com/)** (lié dans le panneau de droite).
+
+---
+
+## 4. Les 3 vaisseaux à Fabricateur actif en Alpha 5.0
+
+En plus des ateliers fixes en station, trois vaisseaux disposent d'un **fabricateur embarqué fonctionnel** en Alpha 5.0 LIVE pour produire des armes, munitions, outils et pièces en pleine expédition :
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
+  <VisualCard
+    title="Drake Clipper"
+    subtitle="SOLO · 12 SCU · MEDBED T3"
+    image="/images/banner-starter-cutter.webp"
+    imageAlt="Vaisseau polyvalent Drake équipé pour l'autonomie solo"
+    verdict="SOLO 5.0"
+    verdictTone="emerald"
+  >
+    Le seul châssis <strong>solo</strong> (~3,6 M aUEC en jeu) qui combine <strong>fabricateur actif</strong>, lit médical T3 et 12 SCU de cargo pour l'autonomie totale en zone frontière.
+  </VisualCard>
+
+  <VisualCard
+    title="Anvil Carrack"
+    subtitle="EXPÉDITION · MULTICREW · T2"
+    image="/images/img-carrack.webp"
+    imageAlt="Anvil Carrack en mission d'exploration longue durée"
+    verdict="EXPLORATION"
+    verdictTone="cyan"
+  >
+    Base mobile d'organisation : lit médical T2, hangar snub et <strong>atelier fabricateur opérationnel</strong> pour réparer et rééquiper l'escouade loin de toute station.
+  </VisualCard>
+
+  <VisualCard
+    title="Drake Ironclad Assault"
+    subtitle="LOGISTIQUE LOURDE · RAIDS"
+    image="/images/img-caterpillar.webp"
+    imageAlt="Transport lourd Drake dédié à la logistique de flotte"
+    verdict="FLOTTE & ORG"
+    verdictTone="amber"
+  >
+    Conçu pour les opérations de guilde (<em>TSG, Vanduul Incursion, Contested Zones</em>) avec grosse capacité de stockage de matériaux et fabrication sur le front.
+  </VisualCard>
+</div>
+
+---
+
+## 5. Protéger son matériel crafté (Assurance & Item Bricking)
+
+<HudAccordion title="Comment ne pas perdre un composant Grade A crafté ?" tag="ASSURANCE 5.0" tone="red" open={true}>
+  <ol>
+    <li><strong>Enregistre ton Insured Loadout :</strong> dès que tu installes un composant crafté sur ton vaisseau, ouvre le terminal <strong>ASOP</strong> dans ton hangar et confirme la sauvegarde du loadout assuré.</li>
+    <li><strong>Ne duplique jamais tes composants :</strong> depuis l'Alpha 4.8, l'<strong>Item Bricking</strong> désactive définitivement les composants dupliqués après un <em>Claim</em>. Utilise toujours la voie légitime (craft, loot ou échange).</li>
+    <li><strong>Garde tes matériaux HQ en sécurité :</strong> stocke tes minerais qualité <code>&gt;800</code> dans ton inventaire de station sécurisée (Stanton ou base d'org) avant de lancer tes séries de fabrication.</li>
+  </ol>
+</HudAccordion>
+
+<Checklist
+  id="checklist-crafting-5-0"
+  title="Récapitulatif Crafting & Blueprints — Alpha 5.0"
+  items={[
+    "Identifier la faction qui possède les blueprints visés (Headhunters 118, InterSec 99, Hockrow 89, CFP 74, Covalex, Shubin)",
+    "Séparer ton minage : vendre les basses qualités aux terminaux PNJ et conserver les qualités >750–900+ pour le craft",
+    "Consulter SC Crafter avant de raffiner pour connaître exactement les SCU de minerais requis par ta recette",
+    "Utiliser un atelier de station ou un vaisseau à fabricateur actif (Drake Clipper, Anvil Carrack, Ironclad Assault)",
+    "Confirmer immédiatement le snapshot Insured Loadout à l'ASOP après montage d'un composant crafté"
+  ]}
+/>

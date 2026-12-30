@@ -1,0 +1,221 @@
+﻿---
+title: "Énergie & Signature"
+description: "Maîtrise les pips du Resource Network, les 3 signatures radar (IR, EM, CS), les contre-mesures Decoys/Noise et les raccourcis Alpha 5.0."
+section: "04-vaisseaux"
+theme: "cyan"
+order: 4
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "2 min"
+banner: "/images/img-cockpit-mfd.webp"
+bannerAlt: "Aegis Sabre en approche furtive dans Star Citizen"
+tldr:
+  goal: "Adapter ta puissance (pips) en combat, réduire ta visibilité radar et esquiver les missiles 5.0."
+  keyAction: "Reste entre 0–40 % de pips pour la discrétion, monte à 80–100 % en duel, et utilise Noise (J) + Decoys contre les missiles."
+  avoid: "Croire que couper les boucliers rend un gros vaisseau invisible (la CS géométrique reste toujours détectable)."
+externalTools:
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "RADAR & SIGNATURES"
+    desc: "Visualiser les valeurs exactes IR, EM et Cross-Section (CS) de chaque vaisseau."
+    accent: "cyan"
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "PIPS & POWER"
+    desc: "Vérifier le nombre de segments (pips) produits par ton Power Plant et consommés par tes systèmes."
+    accent: "emerald"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "KEYBINDS 5.0"
+    desc: "Consulter les notes officielles sur les Operator Modes et la purge des raccourcis 5.0."
+    accent: "amber"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+import EnergyTriangleDiagram from '../../../components/EnergyTriangleDiagram.astro';
+import Term from '../../../components/Term.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="info" label="RESOURCE NETWORK" />
+  <HudBadge type="warn" label="FURTIVITÉ IR / EM / CS" />
+</div>
+
+Ton **Power Plant** produit un nombre fixe de segments d'énergie (<Term id="Power Pips" /> — par ex. `16 pips` sur un Gladius, `29` sur un Power Plant S4). Plus tu injectes de pips dans tes systèmes, plus tu es performant… et plus tu brilles comme un sapin de Noël sur les radars ennemis !
+
+<EnergyTriangleDiagram />
+
+---
+
+## 1. Adapte tes pips &amp; signatures à ta situation
+
+Clique sur ton mode de vol actuel :
+
+<ProfileSwitcher
+  id="power-stealth-selector"
+  label="Choisis ta situation de vol"
+  options={[
+    {
+      id: "combat",
+      eyebrow: "DUEL // 80–100 % PIPS",
+      label: "Pleine puissance (Combat)",
+      hint: "Boucliers et armes au max, contre-mesures prêtes.",
+      accent: "red",
+    },
+    {
+      id: "stealth",
+      eyebrow: "DISCRET // 0–40 % PIPS",
+      label: "Approche furtive",
+      hint: "Réduire IR/EM et présenter la plus petite tranche CS.",
+      accent: "cyan",
+    },
+    {
+      id: "missiles",
+      eyebrow: "SURVIE // +145 % DMG",
+      label: "Esquiver les missiles 5.0",
+      hint: "Decoys (Flares) vs nuage de brouillage Noise.",
+      accent: "amber",
+    },
+  ]}
+>
+  {/* PANNEAU COMBAT */}
+  <div data-switcher-panel="combat">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Pips fixes vs Pips variables"
+        subtitle="BIEN RÉPARTIR SON BUDGET ÉLECTRIQUE"
+        image="/images/img-gladius.webp"
+        imageAlt="Aegis Gladius gérant ses pips d'énergie en combat spatial"
+        verdict="80–100 %"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Coût fixe</strong> : un laser S3 prend <code>1 pip</code> fixe, contre seulement <code>0,1 pip</code> pour une balistique S3.</li>
+          <li><strong>Boucliers &amp; Coolers</strong> : monte-les en plage haute (<code>80–100 %</code>) en duel pour maximiser la regen ; utilise <Keybind keys={["F8"]} /> pour tout réinitialiser vite.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Alerte surcharge &amp; relais touché"
+        subtitle="LIEN AVEC L'INGÉNIERIE 5.0"
+        image="/images/img-components.webp"
+        imageAlt="Réseau électrique et composants internes du vaisseau"
+        verdict="SURVEILLE LE MFD"
+        verdictTone="amber"
+      >
+        <ul>
+          <li>Si un relais perd des fusibles, ton débit électrique est bridé et les sous-systèmes en surplus <strong>s'éteignent automatiquement</strong>.</li>
+          <li>Coupe temporairement le Quantum Drive ou un cooler pour sauver tes boucliers !</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU FURTIVITÉ */}
+  <div data-switcher-panel="stealth" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Réduire IR (Chaleur) &amp; EM (Électricité)"
+        subtitle="ATTÉNUÉES PRÈS DU SOL"
+        image="/images/img-firebird.webp"
+        imageAlt="Aegis Sabre Firebird en approche furtive à faible signature IR et EM"
+        verdict="0–40 % PIPS"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>IR</strong> : réduis les pips de propulsion/coolers et monte des composants <em>Stealth</em> (ex. cooler <em>HeatSink</em> C).</li>
+          <li><strong>EM</strong> : coupe les boucliers et évite le spooling Quantum (gros pic EM) à l'approche d'une cible.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Le mythe de la Cross-Section (CS)"
+        subtitle="SURFACE PHYSIQUE INCOMPRESSIBLE"
+        image="/images/img-eclipse.webp"
+        imageAlt="Profil plat de l'Aegis Eclipse réduisant sa Cross-Section radar"
+        verdict="ANGLE D'APPROCHE"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>La CS ne s'éteint jamais</strong> et le sol ne la masque pas : même éteint, un vaisseau moyen reste visible à plusieurs kilomètres.</li>
+          <li><strong>Seule astuce</strong> : choisis une silhouette fine et présente ta tranche la plus étroite au radar ennemi.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU MISSILES */}
+  <div data-switcher-panel="missiles" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Decoys (Flares) — Leurrer le missile"
+        subtitle="CONTRE LES MISSILES DÉJÀ TIRÉS"
+        image="/images/img-f7a.webp"
+        imageAlt="Chasseur déployant des contre-mesures"
+        verdict="TÊTES IR / EM / CS"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>En 5.0, les missiles infligent <strong>+145 % de dégâts</strong> : largue tes <strong>Decoys</strong> dès l'alerte missile et change aussitôt de trajectoire.</li>
+          <li><strong>Attention Capitaux</strong> : les contre-mesures des <em>Idris</em> ont été réduites d'environ <strong>90 %</strong> en 5.0.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Noise (J) — Casser le verrouillage"
+        subtitle="NUAGE DE BROUILLAGE RADAR"
+        image="/images/img-hornet-mk2.webp"
+        imageAlt="Vaisseau rompant le verrouillage radar dans un nuage Noise"
+        verdict="TOUCHE J"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Appuie sur <Keybind keys={["J"]} /> pour créer un <strong>nuage Noise</strong> qui brise le lock radar adverse et couvre ton décrochage.</li>
+          <li>Idéal pour fuir un combat mal engagé ou empêcher un tir de torpille.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Raccourcis vérifiés &amp; changement majeur Alpha 5.0
+
+<HudAccordion title="Purge des doublons &amp; Operator Modes en Alpha 5.0" tag="IMPORTANT 5.0" tone="red" open={true}>
+  CIG a purgé les raccourcis en double en 5.0 et passé les <strong>Operator Modes</strong> au <strong>relâchement de la touche (<em>on key release</em>)</strong>. Vérifie tes touches <Keybind keys={["H"]} /> (Decoy), <Keybind keys={["B"]} /> (SCM/NAV) et <Keybind keys={["U"]} /> / <Keybind keys={["I"]} /> / <Keybind keys={["O"]} /> / <Keybind keys={["P"]} /> dans le menu Keybindings si elles ne répondent plus comme avant.
+</HudAccordion>
+
+<HudAccordion title="Raccourcis confirmés en Alpha 5.0 LIVE" tag="KEYBINDS" tone="cyan">
+  <ul>
+    <li><Keybind keys={["J"]} /> : déployer un brouilleur <strong>Noise</strong></li>
+    <li><Keybind keys={["F8"]} /> : réinitialiser l'allocation d'énergie (<em>Reset Assignments</em>)</li>
+    <li><Keybind keys={["L-Alt", "F7"]} /> : diminuer le pool Boucliers</li>
+    <li><Keybind keys={["L-Alt", "F6"]} /> : diminuer un pool adjacent (Propulsion / Armes)</li>
+    <li><Keybind keys={["R-Alt", "K"]} /> : déverrouiller les ports physiques des composants (avant extraction au Tractor Beam)</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 3. Checklist énergie &amp; furtivité
+
+<Checklist
+  id="checklist-vaisseaux-energie"
+  title="Réflexes Énergie &amp; Signature"
+  items={[
+    "Vérifier ses keybinds dans les options Alpha 5.0 (Decoy, Noise J, Reset F8, SCM/NAV)",
+    "Adapter ses pips : 0–40 % en approche discrète, 80–100 % en combat",
+    "Présenter la tranche la plus fine du vaisseau en approche basse altitude (la CS reste visible)",
+    "Lancer Noise (J) + changer de cap dès qu'un verrouillage missile lourd menace"
+  ]}
+/>

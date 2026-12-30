@@ -1,0 +1,275 @@
+---
+title: "Bounty Hunting PvE"
+description: "Gravis les paliers de la Bounty Hunters Guild de VLRT à ERT en ~31 contrats en Alpha 5.0 LIVE : zones rapides, Reclusive Bounties, primes Pyro et revente NQA."
+section: "05-combat-loi"
+theme: "red"
+order: 3
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/img-f8c.webp"
+bannerAlt: "Anvil F8C Lightning engagé dans une mission de chasse aux primes dans Star Citizen"
+tldr:
+  goal: "Atteindre les primes ERT le plus vite possible (~31 contrats en enchaînant toujours le palier le plus haut) tout en débloquant Reclusive Bounties et blueprints Pyro."
+  keyAction: "Farme VLRT → MRT autour d'ArcCorp (Wala/Lyria, zéro atmosphère), bascule sur la ceinture de Yela dès les HRT, et équipe des canons haute alpha pour les VHRT/ERT."
+  avoid: "Sous-estimer les Reclusive Bounties (débloquées très tôt à 500 rép. mais très dures) ou compter sur le cargo loot ERT sans armes à distorsion."
+externalTools:
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "BUILDS PVE"
+    desc: "Configurer un chasseur léger (VLRT–MRT) ou une plateforme canons lourds (VHRT–ERT)."
+    accent: "red"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "VAISSEAUX"
+    desc: "Comparer la puissance de feu et la survie des Corsair, Constellation, Ares et Hornet."
+    accent: "amber"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX & NQA"
+    desc: "Vérifier les prix d'achat/location des vaisseaux de combat et les terminaux NQA."
+    accent: "cyan"
+  - name: "SCCrafter"
+    url: "https://sccrafter.com/"
+    tag: "BLUEPRINTS PYRO"
+    desc: "Consulter les blueprints de crafting obtenus via les 44 contrats de primes dans Pyro."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="VLRT → ERT (~31 RUNS)" />
+  <HudBadge type="warn" label="RECLUSIVE & PYRO" />
+  <HudBadge type="danger" label="PILLAGE NQA" />
+</div>
+
+La progression **Bounty Hunters Guild** double la réputation gagnée à chaque palier (`500` → `1 000` → `2 000` → `4 000` → `8 000` → `16 000`). En acceptant toujours le palier le plus élevé disponible, tu atteins les **ERT en ~31 contrats** depuis zéro !
+
+---
+
+## 1. Choisis ton palier de chasse aux primes
+
+Sélectionne ton niveau actuel pour voir les bons vaisseaux et la zone la plus rapide :
+
+<ProfileSwitcher
+  id="bounty-tier-selector"
+  label="À quel palier de Bounty Hunting es-tu ?"
+  options={[
+    {
+      id: "debut",
+      eyebrow: "0 → 17 200 RÉP. // ARCCORP",
+      label: "VLRT → MRT",
+      hint: "Sauts courts autour de Wala & Lyria en chasseur léger.",
+      accent: "emerald",
+    },
+    {
+      id: "endgame",
+      eyebrow: "17 200 → 128 550 RÉP. // YELA",
+      label: "HRT → VHRT & ERT",
+      hint: "Espace pur sans gravité et canons haute alpha.",
+      accent: "red",
+    },
+    {
+      id: "variantes",
+      eyebrow: "GROSSES PRIMES // BLUEPRINTS",
+      label: "Reclusive, Pyro & PvP",
+      hint: "Primes jusqu'à 457k aUEC et 44 contrats blueprints.",
+      accent: "amber",
+    },
+  ]}
+>
+  {/* PANNEAU VLRT-MRT */}
+  <div data-switcher-panel="debut">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Zone rapide : ArcCorp (Wala / Lyria)"
+        subtitle="VLRT (500) · LRT (1K) · MRT (2K RÉP.)"
+        image="/images/img-arccorp.webp"
+        imageAlt="Planète ArcCorp et ses lunes Wala et Lyria pour les primes rapides"
+        verdict="ZÉRO ATMOSPHÈRE"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Gain de temps massif :</strong> aucune prime ne spawn dans l'atmosphère d'ArcCorp — tous tes combats restent sur des sauts courts autour de <em>Wala</em> et <em>Lyria</em>.</li>
+          <li><strong>Certifications peu chères :</strong> <code>500</code> (VLRT), <code>1 000</code> (LRT) puis <code>2 500 aUEC</code> (MRT).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Vaisseaux conseillés (VLRT – MRT)"
+        subtitle="AVENGER TITAN · GLADIUS · ARROW · HORNET MK II"
+        image="/images/img-gladius.webp"
+        imageAlt="Aegis Gladius équipé de repeaters énergie pour VLRT à MRT"
+        verdict="AGILITÉ & CF-337"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Armement :</strong> des repeaters énergie (<em>CF-227 / CF-337</em>) suffisent largement contre les chasseurs légers.</li>
+          <li><strong>Transition MRT :</strong> passe sur un <em>F7C Hornet Mk II</em>, <em>Sabre</em> ou <em>Cutlass Black</em> (avec tireur) dès que les escadrons s'épaississent.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU HRT-ERT */}
+  <div data-switcher-panel="endgame" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Zone Endgame : Ceinture de Yela"
+        subtitle="HRT (4K) · VHRT (8K) · ERT (16K RÉP.)"
+        image="/images/img-yela.webp"
+        imageAlt="Ceinture d'astéroïdes de Yela idéale pour les primes HRT à ERT"
+        verdict="~10 VHRT → ERT"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Combat en espace pur :</strong> bascule vers <strong>Crusader (Yela)</strong> dès les HRT pour combattre en apesanteur sans te battre contre la gravité.</li>
+          <li><strong>Primes dynamiques :</strong> jusqu'à <code>50k–65k</code> en VHRT et <code>90k–120k aUEC</code> rapportés en ERT (à vérifier au mobiGlas).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Plateformes Lourdes (VHRT – ERT)"
+        subtitle="CONSTELLATION TAURUS · CORSAIR · ARES"
+        image="/images/img-corsair.webp"
+        imageAlt="Drake Corsair face à des vaisseaux lourds"
+        verdict="CANONS HAUTE ALPHA"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Référence solo :</strong> <em>Constellation Taurus</em> (louable à Lorville + soute <code>174 SCU</code>) ou <em>Drake Corsair</em> armés en canons lourds (série M / Deadbolt) pour percer l'Armure T0.</li>
+          <li><strong>En duo :</strong> <em>Ares Ion / Inferno</em> avec un ailier chasseur pour nettoyer l'escorte.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU VARIANTES */}
+  <div data-switcher-panel="variantes" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Reclusive Bounties"
+        subtitle="DÈS 500 RÉP. · 212K À 457K aUEC"
+        image="/images/img-ares-inferno.webp"
+        imageAlt="Crusader Ares Inferno engagé sur une prime Reclusive à haut risque"
+        verdict="PIÈGE DIFFICULTÉ"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Gros chèques très tôt :</strong> débloquées dès <code>500</code> de réputation (<code>212k–218,5k</code> en High Risk, <code>448k–457k</code> en Extreme Risk).</li>
+          <li><strong>Attention :</strong> l'opposition réelle est bien plus dangereuse que ne le laisse croire ce bas seuil de réputation !</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Primes Pyro (44 contrats) & PvP"
+        subtitle="BLUEPRINTS CRAFTING · CHOIX DE FACTION"
+        image="/images/banner-pyro.webp"
+        imageAlt="Espace sans loi du système Pyro pour les primes à blueprints"
+        verdict="BLUEPRINTS 5.0"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Pyro :</strong> <code>44</code> contrats de primes peuvent dropper des <strong>blueprints de crafting</strong> (<em>Rough &amp; Ready</em>, <em>CFP</em>, gangs). Choisis un camp pour ne pas ruiner ta réputation opposée.</li>
+          <li><strong>Bounty PvP :</strong> certif <code>500 aUEC</code>, mais rentabilité très irrégulière (localisation vague, déconnexions).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Feuille de route jusqu'aux ERT (4 étapes)
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Certif 500 aUEC & Rush ArcCorp"
+    subtitle="VLRT → LRT → MRT"
+    image="/images/img-hawk.webp"
+    imageAlt="Anvil Hawk spécialisé dans les premiers contrats de chasse aux primes"
+    verdict="DÉMARRAGE RAPIDE"
+    verdictTone="emerald"
+  >
+    Passe le <em>Tracker Training Permit</em> (<code>500 aUEC</code>) et enchaîne toujours le palier le plus haut autour d'<strong>ArcCorp</strong>. Dès qu'une nouvelle certification apparaît, passe-la immédiatement pour doubler ta réputation par run.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Passe en espace pur sur Yela"
+    subtitle="HRT (17 200) → VHRT (53 750 RÉP.)"
+    image="/images/img-cutlass-blue.webp"
+    imageAlt="Drake Cutlass Blue en patrouille de chasse aux primes autour de Yela"
+    verdict="ZÉRO GRAVITÉ"
+    verdictTone="cyan"
+  >
+    Rejoins <strong>Crusader (ceinture de Yela)</strong> dès les HRT. Le passage de VHRT à ERT (<code>128 550</code> rép.) ne demande ensuite qu'une dizaine de contrats VHRT (<code>8 000</code> rép./run).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Adapte ton arsenal aux coques lourdes"
+    subtitle="MÉTA HYBRIDE & CANONS S4–S5"
+    image="/images/img-constellation.webp"
+    imageAlt="RSI Constellation Taurus prêt pour les contrats VHRT et ERT"
+    verdict="ARMURE T0"
+    verdictTone="amber"
+  >
+    Contre les vaisseaux lourds et capitaux des VHRT/ERT, abandonne les petits calibres : passe sur une plateforme <em>Taurus</em> / <em>Corsair</em> en canons haute alpha (ou vérifie ton build sur <strong>Erkul</strong>).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Pillage Distorsion & Vente NQA"
+    subtitle="SHUTDOWN 0 EM → TERMINAUX NQA"
+    image="/images/img-grimhex.webp"
+    imageAlt="Station Grim HEX abritant un terminal NQA pour revendre le cargo pillé"
+    verdict="OPTION PILLAGE"
+    verdictTone="red"
+  >
+    En 5.0, l'<em>Engineering</em> provoque souvent une destruction explosive (<em>hard death</em>) et le loot cargo ERT a été fortement réduit. Pour piller intact, désactive la cible à la <strong>distorsion (0 EM)</strong> avant de transborder au <em>MaxLift</em>.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Où revendre le loot illégal (Terminaux NQA) & Nyx I
+
+<HudAccordion title="Liste des terminaux NQA (No Questions Asked) en Alpha 5.0" tag="REVENTE NQA" tone="red">
+  Si tu récupères du cargo volé ou illégal sur une épave, revends-le aux terminaux <strong>NQA</strong> :
+  <ul>
+    <li><strong>Stanton :</strong> <em>Grim HEX</em> (Yela), <em>CRU-L4</em> (Locker Room), <em>CRU-L5</em> (Maintenance Room) et les ferrailleurs planétaires (<em>Devlin Scrap &amp; Salvage</em>, <em>Samson &amp; Son's</em>).</li>
+    <li><strong>Pyro :</strong> tous les terminaux <strong>Admin</strong> de Pyro (hors stations Jump Gate). Note que les cibles de Pyro emportent rarement du cargo.</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Rappel réputation : Bounty Guild vs Nyx I" tag="INFO 5.0" tone="cyan">
+  Les tableaux de carrière disponibles dans les <em>Guild Halls</em> de <strong>Nyx I</strong> font monter une réputation distincte auprès de la <em>Mercenary Guild</em> et d'<em>InterSec</em> — ils ne font pas progresser ton rang <strong>Bounty Hunters Guild</strong> de Stanton.
+</HudAccordion>
+
+---
+
+## 4. Checklist Campagne Bounty Hunting PvE
+
+<Checklist
+  id="checklist-combat-bounty"
+  title="Checklist Progression Bounty Hunting"
+  items={[
+    "Tracker Training Permit (500 aUEC) validé et montée VLRT → MRT lancée autour d'ArcCorp (Wala / Lyria)",
+    "Bascule sur la ceinture de Yela (Crusader) ou Pyro dès le déblocage des HRT",
+    "Toujours enchaîner le palier le plus élevé disponible (~31 runs jusqu'aux ERT)",
+    "Arsenal adapté aux coques lourdes (hybride énergie + canons M5A/M7A/Deadbolt sur Taurus, Corsair ou Ares)",
+    "Armes à distorsion + MaxLift prévus et terminaux NQA repérés (Grim HEX, CRU-L4/L5, Pyro Admin) si pillage"
+  ]}
+/>

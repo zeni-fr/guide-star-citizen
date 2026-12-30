@@ -3,6 +3,8 @@
  * VisualCard.astro — Carte illustrée grand format (style Origin Systems)
  * avec zoom plein écran via <dialog> natif.
  */
+import { withBase } from '../utils/url';
+
 interface Props {
   title: string;
   subtitle?: string;
@@ -25,6 +27,8 @@ const {
   lowPriority = false,
 } = Astro.props;
 
+const resolvedImage = withBase(image);
+
 const toneClasses: Record<string, string> = {
   emerald: 'bg-[#10B981]/20 text-[#34D399] border-[#10B981]/50',
   cyan: 'bg-[#38BDF8]/20 text-[#7DD3FC] border-[#38BDF8]/50',
@@ -33,32 +37,34 @@ const toneClasses: Record<string, string> = {
 };
 ---
 
-<article class="visual-card group rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[#E5BE53]/45 overflow-hidden flex flex-col transition-all shadow-[0_12px_32px_rgba(0,0,0,0.3)]">
+<article class="visual-card group rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] overflow-hidden flex flex-col transition-all shadow-[0_12px_32px_rgba(0,0,0,0.3)]">
   <button
     type="button"
     data-lightbox-open
-    data-lightbox-src={image}
+    data-lightbox-src={resolvedImage}
     data-lightbox-alt={imageAlt}
     data-lightbox-title={title}
     data-lightbox-subtitle={subtitle ?? ''}
     aria-label={`Agrandir l'image : ${title}`}
-    class="relative block w-full aspect-[16/10] min-h-[210px] sm:min-h-[245px] overflow-hidden bg-[#090E17] text-left cursor-zoom-in border-0 p-0 focus-visible:outline-2 focus-visible:outline-[#E5BE53] focus-visible:outline-offset-[-2px]"
+    class="visual-card__media relative block w-full aspect-[16/10] min-h-[210px] sm:min-h-[245px] overflow-hidden bg-[#090E17] text-left cursor-zoom-in border-0 p-0 focus-visible:outline-2 focus-visible:outline-[var(--hud-accent)] focus-visible:outline-offset-[-2px]"
   >
     <img
-      src={image}
+      src={resolvedImage}
       alt={imageAlt}
+      width="800"
+      height="500"
       loading="lazy"
       decoding="async"
       fetchpriority={lowPriority ? 'low' : undefined}
       class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
     />
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090E17]/90 via-[#090E17]/15 to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090E17] via-[#090E17]/60 to-[#090E17]/15"
       aria-hidden="true"
     />
 
     {step && (
-      <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-[#090E17]/85 border border-[#E5BE53]/50 font-[var(--hud-font-mono)] text-[11px] font-bold tracking-wider text-[#E5BE53]">
+      <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-[#090E17]/85 border border-[var(--hud-border-strong)] font-[var(--hud-font-mono)] text-[11px] font-bold tracking-wider text-[var(--hud-accent-text)]">
         {step}
       </span>
     )}
@@ -66,7 +72,7 @@ const toneClasses: Record<string, string> = {
     {verdict && (
       <span
         class:list={[
-          'absolute top-3 right-3 px-2.5 py-0.5 rounded-md border backdrop-blur-sm font-[var(--hud-font-mono)] text-[10px] font-bold uppercase tracking-[0.08em]',
+          'absolute top-3 right-3 px-2.5 py-0.5 rounded-md border bg-[#090E17]/90 font-[var(--hud-font-mono)] text-[10px] font-bold uppercase tracking-[0.08em]',
           toneClasses[verdictTone],
         ]}
       >
@@ -76,14 +82,14 @@ const toneClasses: Record<string, string> = {
 
     <span
       aria-hidden="true"
-      class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] text-[#CBD5E1] opacity-80 group-hover:opacity-100 group-hover:border-[#E5BE53]/50 group-hover:text-white transition-all"
+      class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#090E17]/80 border border-white/12 font-[var(--hud-font-mono)] text-[10px] text-[#CBD5E1] opacity-80 group-hover:opacity-100 group-hover:border-[var(--hud-border-strong)] group-hover:text-white transition-all"
     >
       ⤢ AGRANDIR
     </span>
 
     <div class="absolute bottom-3 left-3.5 right-28">
       {subtitle && (
-        <div class="font-[var(--hud-font-sans)] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5BE53]">
+        <div class="font-[var(--hud-font-sans)] text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--hud-accent-text)]">
           {subtitle}
         </div>
       )}
@@ -99,6 +105,12 @@ const toneClasses: Record<string, string> = {
 </article>
 
 <style>
+  .visual-card__media {
+    background: #090E17 linear-gradient(135deg, #090E17 0%, #121B2D 55%, #090E17 100%);
+  }
+  :global(html[data-eco-mode='true']) .visual-card__media {
+    background: #090E17;
+  }
   .visual-card__body :global(ul) {
     margin: 0;
     padding-left: 1.1rem;

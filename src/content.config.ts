@@ -7,7 +7,7 @@ const externalToolSchema = z.object({
   url: z.string().url(),
   tag: z.string(),
   desc: z.string(),
-  accent: z.enum(['cyan', 'emerald', 'amber', 'red']).optional(),
+  accent: z.enum(['cyan', 'emerald', 'amber', 'red', 'gold']).optional(),
 });
 
 const docs = defineCollection({
@@ -15,8 +15,10 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
+    seoTitle: z.string().optional(),
+    datePublished: z.string().optional(),
     section: z.string().optional(),
-    theme: z.enum(['cyan', 'emerald', 'amber', 'red']).default('cyan'),
+    theme: z.enum(['cyan', 'emerald', 'amber', 'red', 'gold']).default('cyan'),
     order: z.number().optional(),
     status: z.enum(['complete', 'draft', 'styleguide']).default('draft'),
     banner: z.string().optional(),

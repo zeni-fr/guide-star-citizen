@@ -1,0 +1,49 @@
+---
+title: "Dictionnaire Star Citizen & du Guide"
+description: "Dictionnaire interactif de 150 termes et acronymes Star Citizen Alpha 5.0 : vol, combat, économie, crafting, survie, Pyro, Nyx et technique."
+section: "07-outils"
+theme: "cyan"
+order: 4
+status: "complete"
+difficulty: "Débutant"
+readingTime: "Consultation rapide"
+banner: "/images/img-mobiglas.webp"
+bannerAlt: "Dictionnaire et lexique interactif Star Citizen Alpha 5.0"
+tldr:
+  goal: "Décoder instantanément n'importe quel acronyme ou mot technique de Star Citizen (SCM, ASOP, RMC, TTK, Imprint, Blueprint, QED, Item Bricking...)."
+  keyAction: "Tape un terme dans la barre de recherche ci-dessous ou filtre par catégorie (Vol, Combat, Éco & Craft, Survie, Univers, Technique)."
+  avoid: "Rester bloqué sur du jargon anglophone ou des sigles du guide : chaque entrée te renvoie directement vers la fiche détaillée concernée."
+externalTools:
+  - name: "SC Crafter"
+    url: "https://sccrafter.com/"
+    tag: "CRAFT & BP"
+    desc: "Recettes, blueprints et seuils de qualité du Crafting Tier 0."
+    accent: "amber"
+  - name: "Erkul Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "COMPOSANTS"
+    desc: "Voir toutes les abréviations de stats (DPS, EM, IR, Power Pips) en pratique."
+    accent: "cyan"
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "OBJETS"
+    desc: "Rechercher le nom exact d'un objet ou d'une armure en boutique."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import GlossaryDirectory from '../../../components/GlossaryDirectory.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="profit" label="LEXIQUE COMPLET" />
+  <HudBadge type="info" label="RECHERCHE INSTANTANÉE" />
+</div>
+
+Star Citizen regorge d'acronymes anglais et de termes techniques (`ASOP`, `SCM/NAV`, `RMC`, `QED`, `Imprint`, `Item Bricking`, `Power Pips`, `Compboard`...). Utilise ce **dictionnaire interactif** pour retrouver une définition claire en quelques secondes — y compris en second écran pendant ta session de jeu.
+
+---
+
+## Explorer le Dictionnaire
+
+<GlossaryDirectory />

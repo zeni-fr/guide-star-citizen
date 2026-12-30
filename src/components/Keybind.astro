@@ -42,10 +42,12 @@ const { keys } = Astro.props;
     color: #FFFFFF;
     background: #172033;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: 2px solid #E2B747;
+    border-bottom: 2px solid var(--hud-accent);
     border-radius: 6px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .hud-keybind__sep {

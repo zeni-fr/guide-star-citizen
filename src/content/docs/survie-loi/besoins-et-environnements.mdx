@@ -1,0 +1,275 @@
+---
+title: "Besoins & Environnements"
+description: "Gère facilement ta faim, ta soif, les températures extrêmes, les radiations et l'oxygène en Alpha 5.0 LIVE grâce aux bons équipements."
+section: "02-bases-vol"
+theme: "amber"
+order: 2
+status: "complete"
+difficulty: "Débutant"
+readingTime: "2 min"
+banner: "/images/spawn-new-babbage.webp"
+bannerAlt: "Environnement glaciaire autour de New Babbage sur microTech dans Star Citizen"
+tldr:
+  goal: "Ne jamais mourir de faim, de soif, de froid, de chaleur ou d'asphyxie en sortie."
+  keyAction: "Emporte 2–3 bouteilles de CRUZ (soif + faim), retire ton casque avec L-Alt + H pour boire, et choisis la bonne combinaison Caldera."
+  avoid: "Boire du café ou de l'alcool en sortie (déshydratants), ou rééquiper une armure lootée en bloc sans la passer par l'inventaire."
+externalTools:
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "BOUTIQUES"
+    desc: "Trouver immédiatement où acheter tes combinaisons Caldera, CRUZ, OxyPen et DeconPen."
+    accent: "amber"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "CLIMATS & LUNES"
+    desc: "Vérifier la température et l'atmosphère d'une planète ou lune avant d'atterrir."
+    accent: "emerald"
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "CARTE 3 SYSTÈMES"
+    desc: "Repérer les boutiques et stations de ravitaillement dans Stanton, Pyro et Nyx."
+    accent: "cyan"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="SURVIE &amp; CLIMATS" />
+  <HudBadge type="info" label="CALDERA / LIFE SUPPORT" />
+</div>
+
+Tes jauges de **Nutrition** et d'**Hydratation** (en bas à gauche du HUD et dans le mobiGlas <Keybind keys={["F1"]} />) baissent plus vite quand tu cours, grimpes ou surchauffes (`38–43 °C`). Un bon kit de base coûte moins de 500 aUEC et t'évite 99 % des morts stupides.
+
+---
+
+## 1. Choisis ton équipement selon le terrain
+
+Clique sur l'environnement que tu vas explorer pour voir exactement quoi porter :
+
+<ProfileSwitcher
+  id="env-suit-selector"
+  label="Choisis ton environnement"
+  options={[
+    {
+      id: "cold",
+      eyebrow: "GLACIAL // -225 °C",
+      label: "Froid extrême",
+      hint: "microTech, Clio, Euterpe, Yela de nuit.",
+      accent: "cyan",
+    },
+    {
+      id: "heat",
+      eyebrow: "FOURNAISE // +225 °C",
+      label: "Chaleur & Radiations",
+      hint: "Aberdeen, Arial, Pyro, sites ASD / Lazarus.",
+      accent: "amber",
+    },
+    {
+      id: "combat",
+      eyebrow: "POLYVALENT // COMBAT",
+      label: "Combat & Vol spatial",
+      hint: "Bunkers, dogfight, stations et sorties standard.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU FROID */}
+  <div data-switcher-panel="cold">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Novikov Exploration Suit"
+        subtitle="CALDERA · -225 °C À +75 °C · SAC 180K µSCU"
+        image="/images/img-port-tressler.webp"
+        imageAlt="Station Port Tressler en orbite de microTech où acheter la combinaison Novikov"
+        verdict="ROI DU FROID"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Protection polaire totale</strong> : encaisse les pires blizzards sans hypothermie ni givre.</li>
+          <li><strong>Sac géant 180K µSCU</strong> et protection anti-radiations intégrée (<code>33 600 REM</code>).</li>
+          <li><strong>Achat facile</strong> (~15k aUEC la combinaison) dans les Cargo Supplies d'Everus, Port Tressler ou Pyro Gateway.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Attention à l'Hypothermie"
+        subtitle="SYMPÔMES &amp; RÉFLEXES"
+        image="/images/img-yela.webp"
+        imageAlt="Surface glaciale de la lune Yela en environnement polaire"
+        verdict="DANGER"
+        verdictTone="amber"
+      >
+        <ul>
+          <li><strong>Signaux d'alerte</strong> : givre sur la visière (essuyer avec <Keybind keys={["L-Alt", "X"]} />), tremblements et engelures T3.</li>
+          <li><strong>Piège critique</strong> : si tu tombes inconscient dans le froid, ton saignement s'accélère.</li>
+          <li><strong>Solution express</strong> : retourne au sas de ton vaisseau pour te réchauffer.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU CHALEUR & RADIATIONS */}
+  <div data-switcher-panel="heat" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Pembroke Exploration Suit"
+        subtitle="CALDERA · -75 °C À +225 °C · BUDGET MALIN"
+        image="/images/img-pyro-monox.webp"
+        imageAlt="Surface brûlante et hostile nécessitant la combinaison Pembroke"
+        verdict="MEILLEUR PRIX"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Même plage thermique</strong> que la Stirling pour environ <strong>moitié moins cher</strong> (~14k aUEC chez Tammany &amp; Sons à Lorville ou Skutters à Grim HEX).</li>
+          <li><strong>Sac 180K µSCU</strong> et armure <code>25 %</code> idéale pour le minage sur Aberdeen ou Arial.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Stirling + DeconPen"
+        subtitle="CALDERA · ZONES HAUTEMENT IRRADIÉES"
+        image="/images/banner-pyro.webp"
+        imageAlt="Environnement extrême et irradié dans le système Pyro"
+        verdict="ANTI-RADIATION"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Auto-décontamination rapide</strong> (<code>147,42 REM/s</code>) et meilleures résistances radiatives pour les sites ASD / Lazarus.</li>
+          <li><strong>Ajoute 1 DeconPen (Canoiodide)</strong> à <code>265 aUEC</code> : ton MedGun ne gère pas les radiations.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU COMBAT & VOL */}
+  <div data-switcher-panel="combat" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Armure Lourde (ex. Morozov-SH)"
+        subtitle="-90 °C À +115 °C · 40 % RÉDUCTION DÉGÂTS"
+        image="/images/img-fps.webp"
+        imageAlt="Soldat en armure lourde de combat FPS dans Star Citizen"
+        verdict="COMBAT FPS"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>40 % de protection</strong> contre <code>25 %</code> sur les Caldera standards : indispensable en bunker ou PvP.</li>
+          <li><strong>Plage thermique large</strong> suffisante pour 90 % des lunes de Stanton (CRU-L1, Orbituary, Ruin).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Flight Suit &amp; G-Forces"
+        subtitle="DOGFIGHT · ALPHA 4.8 → 5.0"
+        image="/images/banner-combat.webp"
+        imageAlt="Combat spatial intense dans Star Citizen"
+        verdict="PILOTAGE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Tolérance aux G-Forces</strong> : depuis la 4.8, ta résistance au voile gris / voile rouge dépend directement de la <em>Flight Suit</em> portée.</li>
+          <li><strong>Astuce</strong> : vérifie toujours ta combinaison avant un dogfight serré.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Les 4 réflexes survie à connaître par cœur
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="RÉFLEXE 01"
+    title="Le roi de la ration : CRUZ"
+    subtitle="6–7 aUEC · SOIF + FAIM EN 1 BOUTEILLE"
+    image="/images/spawn-everus-harbor.webp"
+    imageAlt="Station orbitale Everus Harbor pour se ravitailler"
+    verdict="MÉTA"
+    verdictTone="emerald"
+  >
+    Achète 2 à 3 bouteilles de <strong>CRUZ</strong> (Dark, Flow, Lux ou Pulse) dans les Cargo / Refinery Shops : une seule boisson remplit <strong>soif et faim</strong> tout en ralentissant le métabolisme (<em>Hypo-Metabolic</em>). Évite le café et l'alcool qui déshydratent.
+  </VisualCard>
+
+  <VisualCard
+    step="RÉFLEXE 02"
+    title="Retire ton casque avant de boire"
+    subtitle="RACCOURCI INDISPENSABLE"
+    image="/images/img-mobiglas.webp"
+    imageAlt="Interface mobiGlas et gestion des jauges de survie"
+    verdict="L-ALT + H"
+    verdictTone="cyan"
+  >
+    Appuie sur <Keybind keys={["L-Alt", "H"]} /> pour retirer ou remettre ton casque en 1 seconde. Consommer alors que ta jauge est déjà presque pleine gâche une grosse partie de l'effet : bois vers <strong>50–70 %</strong>.
+  </VisualCard>
+
+  <VisualCard
+    step="RÉFLEXE 03"
+    title="Oxygène &amp; OxyPen en poche"
+    subtitle="30–60 MIN D'AUTONOMIE · 260 aUEC"
+    image="/images/img-medgun.webp"
+    imageAlt="Matériel médical et stylos de survie OxyPen"
+    verdict="VITAL"
+    verdictTone="amber"
+  >
+    Dans le vide ou à Klescher, un <strong>OxyPen</strong> (<code>260 aUEC</code> en pharmacie) recharge ton O₂ sans augmenter ton niveau de drogue (<code>BDL</code>). Tomber à <code>0 %</code> d'O₂ en étant inconscient te tue immédiatement.
+  </VisualCard>
+
+  <VisualCard
+    step="RÉFLEXE 04"
+    title="Life Support de ton vaisseau"
+    subtitle="INGÉNIERIE ALPHA 5.0"
+    image="/images/img-components.webp"
+    imageAlt="Module interne Life Support et ingénierie du vaisseau"
+    verdict="TACTIQUE"
+    verdictTone="cyan"
+  >
+    Le module <strong>Life Support</strong> gère air, pression et température par salle. Dépressuriser (<em>vent</em>) une pièce étouffe un incendie ou prive d'air des intrus. Note : le remplacement des filtres n'est pas encore actif en 5.0 LIVE.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Pièges connus &amp; raccourcis utiles
+
+<HudAccordion title="Bug connu : perte d'isolation après un loot groupé" tag="BUG ALPHA 5.0" tone="red">
+  Si tu équipes directement une combinaison (<code>undersuit</code>) et son armure d'un seul bloc depuis un cadavre, l'isolation thermique peut sauter. Passe les pièces dans ton inventaire (<Keybind keys={["I"]} />) puis <strong>rééquipe-les une par une</strong> pour réactiver la protection.
+</HudAccordion>
+
+<HudAccordion title="Mémo des 6 touches survie par défaut" tag="RACCOURCIS" tone="cyan">
+  <ul>
+    <li><Keybind keys={["L-Alt", "H"]} /> : retirer / équiper le casque</li>
+    <li><Keybind keys={["L-Alt", "X"]} /> : essuyer le givre ou la pluie sur la visière</li>
+    <li><Keybind keys={["C"]} /> : équiper un stylo (maintenir pour la roue Med / Oxy / Decon)</li>
+    <li><Keybind keys={["I"]} /> : inventaire (maintenir pour l'écran de loot)</li>
+    <li><Keybind keys={["T"]} /> : lampe torche du casque</li>
+    <li><Keybind keys={["F1"]} /> : mobiGlas (jauges Nutrition / Hydration)</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist avant de quitter la station
+
+<Checklist
+  id="checklist-survie-equipement"
+  title="Préparation Survie &amp; Environnement"
+  items={[
+    "Glisser 2 à 3 bouteilles de CRUZ dans le sac à dos (remplit faim + soif)",
+    "Emporter au moins 1 OxyPen (260 aUEC) et 1 DeconPen (265 aUEC) pour le vide ou les zones irradiées",
+    "Vérifier la météo sur VerseGuide : Novikov en froid extrême, Pembroke/Stirling en chaleur extrême",
+    "Après tout loot de cadavre, rééquiper l'undersuit et l'armure pièce par pièce",
+    "Contrôler sa Flight Suit avant un dogfight pour préserver sa tolérance aux G-Forces"
+  ]}
+/>

@@ -1,0 +1,212 @@
+---
+import MobiGlasLayout from '../layouts/MobiGlasLayout.astro';
+import { ALL_GUIDE_PAGES } from '../data/navigation';
+import { GLOSSARY_ENTRIES } from '../data/glossaryTerms';
+import { SEARCH_INDEX_URL } from '../utils/url';
+---
+
+<MobiGlasLayout
+  title="Recherche dans le Guide & le Dictionnaire"
+  theme="gold"
+  description="Recherche plein texte dans toutes les fiches du Compagnon Star Citizen Alpha 5.0 LIVE et les 150 termes du dictionnaire."
+>
+  <section class="max-w-4xl mx-auto" id="sc-full-search" data-index-url={SEARCH_INDEX_URL}>
+    <header class="mb-6">
+      <div class="font-[var(--hud-font-mono)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text)] mb-1.5">
+        RECHERCHE PLEIN TEXTE &bull; {ALL_GUIDE_PAGES.length} FICHES &bull; {GLOSSARY_ENTRIES.length} TERMES
+      </div>
+      <h1 class="font-[var(--hud-font-display)] text-3xl sm:text-5xl font-bold uppercase tracking-[0.02em] text-white m-0">
+        Rechercher dans le Compagnon
+      </h1>
+    </header>
+
+    <div class="rounded-[14px] bg-[#101725] border border-white/[0.08] p-4 sm:p-5 mb-6 space-y-3.5">
+      <div class="relative">
+        <svg class="w-4 h-4 text-[var(--hud-accent-text)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <label for="page-search-input" class="sr-only">Rechercher une fiche ou un terme</label>
+        <input
+          id="page-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Ex : AZERTY, Nyx, Benny Henge, Quantainium, Erkul, global.ini, Red Wind..."
+          class="w-full h-11 pl-10 pr-4 rounded-lg bg-[#090E17] border border-white/[0.12] focus:border-[var(--hud-border-strong)] text-sm text-white placeholder-[#7D8A9F] focus:outline-none"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par type">
+          <button type="button" data-search-kind="all" aria-pressed="true" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-[var(--hud-accent)] text-[var(--hud-accent-contrast)] border border-[var(--hud-accent)] cursor-pointer">
+            Tout
+          </button>
+          <button type="button" data-search-kind="page" aria-pressed="false" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-[#090E17] text-[#CBD5E1] border border-white/10 cursor-pointer">
+            Fiches ({ALL_GUIDE_PAGES.length})
+          </button>
+          <button type="button" data-search-kind="glossary" aria-pressed="false" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-[#090E17] text-[#CBD5E1] border border-white/10 cursor-pointer">
+            Dictionnaire ({GLOSSARY_ENTRIES.length})
+          </button>
+        </div>
+        <span id="page-search-status" class="font-[var(--hud-font-mono)] text-xs text-[var(--hud-accent-text)]">
+          Chargement de l'index...
+        </span>
+      </div>
+    </div>
+
+    <div id="page-search-results" class="space-y-3"></div>
+    <div id="page-search-more-wrap" class="mt-5 flex justify-center" hidden>
+      <button
+        type="button"
+        id="page-search-show-all"
+        class="hud-btn min-h-[44px] text-xs"
+      >
+        Afficher tous les résultats
+      </button>
+    </div>
+  </section>
+</MobiGlasLayout>
+
+<script>
+  import {
+    runSearch,
+    escapeHtml,
+    type SearchPayload,
+    type SearchKindFilter,
+  } from '../utils/search';
+
+  const root = document.getElementById('sc-full-search');
+  const input = document.getElementById('page-search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('page-search-results');
+  const statusEl = document.getElementById('page-search-status');
+  const moreWrap = document.getElementById('page-search-more-wrap');
+  const showAllBtn = document.getElementById('page-search-show-all') as HTMLButtonElement | null;
+  const kindBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-search-kind]'));
+
+  if (root && input && resultsEl && statusEl) {
+    let kindFilter: SearchKindFilter = 'all';
+    let showAll = false;
+    let data: SearchPayload | null = null;
+
+    const render = () => {
+      if (!data) return;
+
+      const {
+        pages,
+        totalPages,
+        glossary,
+        totalGlossary,
+        isPagesTruncated,
+        isGlossaryTruncated,
+      } = runSearch(
+        data,
+        input.value,
+        showAll ? { kind: kindFilter } : { kind: kindFilter, pageLimit: 24, glossaryLimit: 24 }
+      );
+
+      const totalHits = totalPages + totalGlossary;
+      const anyTruncated = isPagesTruncated || isGlossaryTruncated;
+
+      const pageStatus =
+        kindFilter === 'glossary'
+          ? null
+          : isPagesTruncated
+            ? `${pages.length} / ${totalPages} fiche(s)`
+            : `${totalPages} fiche(s)`;
+      const glossaryStatus =
+        kindFilter === 'page'
+          ? null
+          : isGlossaryTruncated
+            ? `${glossary.length} / ${totalGlossary} terme(s)`
+            : `${totalGlossary} terme(s)`;
+
+      statusEl.textContent = [pageStatus, glossaryStatus].filter(Boolean).join(' • ');
+
+      if (moreWrap && showAllBtn) {
+        if (anyTruncated) {
+          moreWrap.hidden = false;
+          showAllBtn.textContent = `Afficher tous les résultats (${totalHits})`;
+        } else {
+          moreWrap.hidden = true;
+        }
+      }
+
+      if (pages.length + glossary.length === 0) {
+        resultsEl.innerHTML = `<div class="rounded-[12px] bg-[#101725] border border-white/[0.08] p-8 text-center text-sm text-[#94A3B8]">Aucun résultat pour « ${escapeHtml(input.value.trim())} ». Essaie un mot-clé plus simple (ex. <code>minage</code>, <code>Nyx</code>, <code>AZERTY</code>, <code>imprint</code>).</div>`;
+        return;
+      }
+
+      const out: string[] = [];
+      for (const p of pages) {
+        out.push(`
+          <a href="${escapeHtml(p.href)}" class="block rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong)] p-4 no-underline transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">${escapeHtml(p.title)}</span>
+              <span class="font-[var(--hud-font-mono)] text-[10.5px] uppercase tracking-wider text-[var(--hud-accent-text)]">FICHE &bull; ${escapeHtml(p.section)}</span>
+            </div>
+            <p class="text-sm text-[#CBD5E1] m-0">${escapeHtml(p.description)}</p>
+          </a>`);
+      }
+      for (const g of glossary) {
+        out.push(`
+          <a href="${escapeHtml(g.dictHref)}" class="block rounded-[12px] bg-[#101725] border border-white/[0.08] hover:border-[#38BDF8]/50 p-4 no-underline transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-[var(--hud-font-display)] text-xl font-bold uppercase text-white">${escapeHtml(g.title)}${g.aka ? ` <span class="text-xs font-[var(--hud-font-mono)] text-[var(--hud-accent-text)]">(${escapeHtml(g.aka)})</span>` : ''}</span>
+              <span class="font-[var(--hud-font-mono)] text-[10.5px] uppercase tracking-wider text-[#38BDF8]">DICTIONNAIRE</span>
+            </div>
+            <p class="text-sm text-[#CBD5E1] m-0">${escapeHtml(g.description)}</p>
+          </a>`);
+      }
+      resultsEl.innerHTML = out.join('');
+    };
+
+    const syncKinds = () => {
+      kindBtns.forEach((b) => {
+        const active = b.dataset.searchKind === kindFilter;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-[var(--hud-accent)]', active);
+        b.classList.toggle('text-[var(--hud-accent-contrast)]', active);
+        b.classList.toggle('border-[var(--hud-accent)]', active);
+        b.classList.toggle('bg-[#090E17]', !active);
+        b.classList.toggle('text-[#CBD5E1]', !active);
+        b.classList.toggle('border-white/10', !active);
+      });
+    };
+
+    kindBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        kindFilter = (b.dataset.searchKind as SearchKindFilter) || 'all';
+        showAll = false;
+        syncKinds();
+        render();
+      });
+    });
+
+    showAllBtn?.addEventListener('click', () => {
+      showAll = true;
+      render();
+    });
+
+    input.addEventListener('input', () => {
+      showAll = false;
+      const url = new URL(window.location.href);
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      window.history.replaceState({}, '', url.toString());
+      render();
+    });
+
+    const initQ = new URLSearchParams(window.location.search).get('q');
+    if (initQ) input.value = initQ;
+
+    fetch(root.dataset.indexUrl || '/search-index.json')
+      .then((r) => r.json())
+      .then((json: SearchPayload) => {
+        data = json;
+        render();
+      })
+      .catch(() => {
+        statusEl.textContent = 'Erreur de chargement de l’index.';
+      });
+  }
+</script>

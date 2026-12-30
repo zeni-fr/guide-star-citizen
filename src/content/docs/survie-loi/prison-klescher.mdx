@@ -1,0 +1,270 @@
+---
+title: "Prison de Klescher"
+description: "Sors vite de Klescher sur Aberdeen : contrats d'oxygène, minage de Merits, règles anti-bugs et plan complet d'évasion en 5 étapes."
+section: "05-combat-loi"
+theme: "red"
+order: 5
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/img-klescher.webp"
+bannerAlt: "Complexe pénitentiaire Klescher Rehabilitation Facility sur Aberdeen"
+tldr:
+  goal: "Réduire ta peine au maximum ou réussir ton évasion sans déclencher les bugs de prolongation."
+  keyAction: "Sous 1 h de peine, fais les contrats Maintenance O₂ (1k–15k Merits) ou déconnecte-toi : la peine continue de tourner hors-ligne."
+  avoid: "Mourir en prison, passer le sas avant 00:00 (prolonge la peine) ou t'évader sans vaisseau allié sur Aberdeen."
+externalTools:
+  - name: "Location Finder"
+    url: "https://citizen-starter-guide.com/star-citizen-location-finder/"
+    tag: "ABERDEEN & GRIM HEX"
+    desc: "Repérer Aberdeen, Grim HEX et SPK pour planifier une extraction après évasion."
+    accent: "red"
+  - name: "VerseGuide"
+    url: "https://verseguide.com/"
+    tag: "ABERDEEN"
+    desc: "Consulter les conditions climatiques extrêmes d'Aberdeen (surface hostile)."
+    accent: "amber"
+  - name: "RSI Known Issues"
+    url: "https://support.robertsspaceindustries.com/hc/en-us/sections/360002667153-Known-Issues"
+    tag: "OFFICIEL CIG"
+    desc: "Vérifier les bugs actifs liés aux timers de prison et au sas de libération."
+    accent: "cyan"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="danger" label="ABERDEEN / STANTON" />
+  <HudBadge type="warn" label="1 MERIT = 1 SECONDE" />
+</div>
+
+À **Klescher Rehabilitation Facility**, ton équipement personnel est gardé au chaud (restitué à ta libération légale) et tu reçois une combinaison carcérale + un **Multi-Tool minier**. Retiens un seul chiffre : **1 Merit = 1 seconde** (`3 600 Merits = 1 heure`), et le compteur continue de tourner **même quand tu es déconnecté**.
+
+---
+
+## 1. Comment veux-tu sortir de Klescher ?
+
+Choisis ta stratégie selon la durée de ta peine :
+
+<ProfileSwitcher
+  id="klescher-exit-selector"
+  label="Choisis ta méthode de sortie"
+  options={[
+    {
+      id: "oxygen",
+      eyebrow: "LE PLUS RAPIDE // 45–60K/H",
+      label: "Contrats Oxygène",
+      hint: "1k à 15k Merits par mission, zéro risque.",
+      accent: "emerald",
+    },
+    {
+      id: "mining",
+      eyebrow: "RÉPÉTABLE // ~45K/H",
+      label: "Minage en tunnel",
+      hint: "Cible l'Hadanite dans les Routes 1, 2 et 3.",
+      accent: "amber",
+    },
+    {
+      id: "escape",
+      eyebrow: "PEINE > 1H // RISQUÉ",
+      label: "Évasion sur Aberdeen",
+      hint: "Parcours souterrain + extraction alliée.",
+      accent: "red",
+    },
+  ]}
+>
+  {/* PANNEAU CONTRATS O2 */}
+  <div data-switcher-panel="oxygen">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Inmate Maintenance Opportunity"
+        subtitle="MOBIGLAS (F1) → ONGLET MAINTENANCE"
+        image="/images/img-mobiglas.webp"
+        imageAlt="Contrat de maintenance O2 dans le mobiGlas à Klescher"
+        verdict="MÉTHODE #1"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>1 000 à 15 000 Merits</strong> par contrat (jusqu'à <code>45–60k Merits/h</code>).</li>
+          <li>Prends 1 contrat à la fois, rejoins la profondeur indiquée dans le tunnel et clique sur <strong>Reset</strong> sur le kiosque O₂.</li>
+          <li><strong>Bonus</strong> : des bornes d'oxygène gratuites jalonnent tous les tunnels.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Alternative zéro effort : Déconnexion"
+        subtitle="3 600 MERITS / HEURE HORS-LIGNE"
+        image="/images/spawn-everus-harbor.webp"
+        imageAlt="Retour rapide en jeu après expiration de la peine"
+        verdict="100 % SÛR"
+        verdictTone="cyan"
+      >
+        <ul>
+          <li><strong>Décompte réel</strong> : quitte le jeu, reviens quand ta peine est finie et passe le sas.</li>
+          <li><strong>Astuce anti-bug</strong> : évite de te reconnecter 5 fois avant la fin (peut parfois réinitialiser le timer).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU MINAGE */}
+  <div data-switcher-panel="mining" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Miner l'Hadanite en profondeur"
+        subtitle="ROUTE 1 (PROF. 15) · ROUTES 2 &amp; 3 (PROF. 12)"
+        image="/images/img-multitool.webp"
+        imageAlt="Multi-Tool équipé d'un laser de minage pour l'Hadanite"
+        verdict="460–523 MERITS/U"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Cible l'Hadanite</strong> (violette, ~500 Merits/u) plutôt que l'Aphorite (~100) ou la Dolivine (~200).</li>
+          <li><strong>Contrôles</strong> : <Keybind keys={["4"]} /> pour le Multi-Tool, Clic gauche pour fracturer (<Keybind keys={["L-Alt", "Molette"]} /> puissance), <Keybind keys={["L-Alt", "Clic gauche"]} /> mode extraction.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Dépose avant de sortir !"
+        subtitle="MINERAL DEPOSIT KIOSK · NIVEAU 1"
+        image="/images/banner-minage.webp"
+        imageAlt="Extraction et dépôt de minerai pour encaisser des Merits"
+        verdict="IMPORTANT"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Dépose tes gemmes</strong> au kiosque du Niveau 1 pour encaisser tes Merits.</li>
+          <li><strong>Note Alpha 5.0</strong> : piller les détenus NPC sous Profondeur 7 n'est plus fiable (sacs presque toujours vides).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ÉVASION */}
+  <div data-switcher-panel="escape" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Quand tenter l'évasion ?"
+        subtitle="PEINE LONGUE + VAISSEAU ALLIÉ OBLIGATOIRE"
+        image="/images/img-crimestat.webp"
+        imageAlt="Alerte d'évasion et CrimeStat actif à Klescher"
+        verdict="RISQUÉ"
+        verdictTone="red"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Déconseillé sous 1 h</strong> : l'évasion <strong>n'efface pas ton CrimeStat</strong> et ajoute <em>Escaped from Custody</em> (+33 min si repris).</li>
+          <li><strong>Surface mortelle</strong> : la combinaison carcérale ne tient que <strong>~10 min</strong> dans la fournaise d'Aberdeen.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Extraction &amp; Suite logique"
+        subtitle="URSA ROVER OU VAISSEAU ALLIÉ → GRIM HEX → SPK"
+        image="/images/img-cutlass.webp"
+        imageAlt="Vaisseau d'exfiltration en attente hors portée des tourelles"
+        verdict="PLAN COMPLET"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li>Demande à un ami de t'attendre hors portée des tourelles de la prison (ou utilise un <strong>Ursa Rover</strong> des garages <em>Occupied</em>).</li>
+          <li>File à <strong>Grim HEX</strong> acheter une Tigersclaw, puis nettoie ton casier à <strong>SPK</strong>.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Le parcours d'évasion en 4 étapes visuelles
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Relève le code du ventilateur"
+    subtitle="WORKING MINES · VITRE DU BUREAU"
+    image="/images/img-hurston.webp"
+    imageAlt="Secteur carcéral de Hurston sur la lune Aberdeen"
+    verdict="CODE 4 CHIFFRES"
+    verdictTone="amber"
+  >
+    Franchis la première grille vers les <em>Working Mines</em> et regarde par la vitre à droite : maintiens <Keybind keys={["F"]} /> + <strong>Molette haut</strong> pour zoomer sur l'écran et noter le code à 4 chiffres.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Coupe le ventilateur Section 01"
+    subtitle="GRAVITÉ FAIBLE · VOYANT VERT OPEN"
+    image="/images/img-daymar.webp"
+    imageAlt="Conduit souterrain et grottes d'évasion en faible gravité"
+    verdict="SECTION 01"
+    verdictTone="cyan"
+  >
+    Reviens au hall central, entre en <strong>Section 01</strong>, saute sur la corniche face au grand ventilateur, tape le code et attends que les pales s'arrêtent complètement (voyant vert <em>Open</em>).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Grottes, sauts &amp; barrières lasers"
+    subtitle="LAMPE TORCHE (T) · POSITION ALLONGÉE"
+    image="/images/img-fps.webp"
+    imageAlt="Progression prudente dans les grottes"
+    verdict="PRUDENCE"
+    verdictTone="red"
+  >
+    Allume ta lampe (<Keybind keys={["T"]} />), descends les fosses <strong>palier par palier</strong> (une jambe cassée = fin de run), passe la 2e barrière laser allongé (<Keybind keys={["L-Ctrl"]} /> ou <Keybind keys={["X"]} />) et note les codes des garages <em>Occupied</em> dans le bureau.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Sors sur Aberdeen (~10 min max)"
+    subtitle="URSA ROVER OU VAISSEAU ALLIÉ"
+    image="/images/img-cyclone.webp"
+    imageAlt="Véhicule tout-terrain pour traverser la surface hostile d'Aberdeen"
+    verdict="EXFILTRATION"
+    verdictTone="emerald"
+  >
+    Dès que tu émerges à la surface, fonce vers le garage Ursa ou le vaisseau allié (hors portée des tourelles). Direction <strong>Grim HEX</strong> puis <strong>Security Post Kareah</strong> !
+  </VisualCard>
+</div>
+
+---
+
+## 3. Règles anti-bugs &amp; Commissary
+
+<HudAccordion title="2 erreurs qui rallongent ta peine (bugs critiques)" tag="DANGER" tone="red">
+  <ul>
+    <li><strong>Ne meurs jamais en prison</strong> : cela peut réinitialiser ou alourdir ton compteur.</li>
+    <li><strong>N'approche pas le sas avant 00:00</strong> : tenter de sortir trop tôt déclenche une prolongation de peine. Tout minerai non déposé ou excédent de Merits disparaît à la sortie.</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Achats d'urgence au Commissary (en Merits)" tag="BOUTIQUE" tone="amber">
+  Si tu manques de ravitaillement dans les mines : <strong>Vestal Water</strong> (<code>3 Merits</code>), <strong>Barre OneMeal</strong> (<code>5 Merits</code>), <strong>MedPen</strong> (<code>500 Merits</code>), <strong>Multi-Tool</strong> (<code>730 Merits</code>), <strong>OxyPen</strong> (<code>1 500 Merits</code>). Tu peux aussi recevoir des Merits d'un autre détenu via mobiGlas (<code>0,5 %</code> de frais).
+</HudAccordion>
+
+---
+
+## 4. Checklist sortie de Klescher
+
+<Checklist
+  id="checklist-klescher-evasion"
+  title="Stratégie Klescher sans erreur"
+  items={[
+    "Sous 1 h de peine : faire les contrats Maintenance O₂ (F1) ou déconnecter",
+    "En minage : viser l'Hadanite et déposer le minerai au kiosque Niveau 1 avant la fin du timer",
+    "Attendre 00:00 affiché avant de franchir le sas de libération",
+    "En évasion : confirmer un vaisseau allié sur Aberdeen avant de relever le code 4 chiffres",
+    "Après sortie sur Aberdeen (~10 min max) : filer à Grim HEX puis effacer son casier à SPK"
+  ]}
+/>

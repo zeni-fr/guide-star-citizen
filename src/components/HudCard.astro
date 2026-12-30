@@ -1,8 +1,10 @@
 ---
 /**
- * HudCard.astro — Carte éditoriale arrondie (#111726) avec bordure fine,
- * spotlight souris subtil, image optionnelle et hover fluide.
+ * HudCard.astro — Carte éditoriale arrondie (#101725) avec bordure fine,
+ * image optionnelle et hover fluide (compatible BASE_URL).
  */
+import { withBase } from '../utils/url';
+
 interface Props {
   title?: string;
   eyebrow?: string;
@@ -15,12 +17,13 @@ interface Props {
 
 const { title, eyebrow, meta, accent = 'gold', href, image, class: className = '' } = Astro.props;
 const Tag = href ? 'a' : 'div';
+const resolvedHref = href ? withBase(href) : undefined;
+const resolvedImage = image ? withBase(image) : undefined;
 ---
 
 <Tag
-  href={href}
+  href={resolvedHref}
   data-hud-theme={accent}
-  data-spotlight-card
   class:list={[
     'hud-card rsi-reveal group block relative overflow-hidden transition-all duration-200',
     href && 'hud-card--interactive hud-card-link no-underline',
@@ -28,14 +31,12 @@ const Tag = href ? 'a' : 'div';
     className,
   ]}
 >
-  {image && (
+  {resolvedImage && (
     <div class="hud-card__bg-wrap" aria-hidden="true">
-      <img src={image} alt="" loading="lazy" class="hud-card__bg-img" />
+      <img src={resolvedImage} alt="" width="800" height="450" loading="lazy" decoding="async" class="hud-card__bg-img" />
       <div class="hud-card__bg-overlay"></div>
     </div>
   )}
-
-  <div class="hud-card__spotlight" aria-hidden="true"></div>
 
   <div class="relative z-10 flex flex-col h-full">
     {(eyebrow || title || meta) && (
@@ -72,6 +73,12 @@ const Tag = href ? 'a' : 'div';
     inset: 0;
     overflow: hidden;
     z-index: 0;
+    aspect-ratio: 16 / 9;
+    background: #0D1420 linear-gradient(135deg, #0D1420 0%, #141E30 55%, #0D1420 100%);
+  }
+
+  :global(html[data-eco-mode='true']) .hud-card__bg-wrap {
+    background: #0D1420;
   }
 
   .hud-card__bg-img {
@@ -98,32 +105,14 @@ const Tag = href ? 'a' : 'div';
     );
   }
 
-  .hud-card__spotlight {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 280ms ease;
-    background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(226, 183, 71, 0.13),
-      transparent 65%
-    );
-  }
-
-  .hud-card:hover .hud-card__spotlight {
-    opacity: 1;
-  }
-
   .hud-card--interactive:hover {
-    border-color: rgba(226, 183, 71, 0.42);
+    border-color: var(--hud-border-strong);
     transform: translateY(-3px);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
   }
 
   .hud-card--interactive:focus-visible {
-    outline: 2px solid #E2B747;
+    outline: 2px solid var(--hud-accent);
     outline-offset: 2px;
   }
 
@@ -140,7 +129,7 @@ const Tag = href ? 'a' : 'div';
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #E2B747;
+    color: var(--hud-accent-text);
     margin-bottom: 0.2rem;
   }
 
@@ -158,7 +147,11 @@ const Tag = href ? 'a' : 'div';
   .hud-card__meta {
     font-family: var(--hud-font-mono);
     font-size: 0.68rem;
-    color: #E2B747;
+    color: var(--hud-accent-text);
+    background: var(--hud-accent-soft);
+    border: 1px solid var(--hud-border-strong);
+    border-radius: 6px;
+    padding: 0.18rem 0.5rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     white-space: nowrap;

@@ -1,0 +1,69 @@
+---
+/**
+ * MiningRefiningDiagram.astro — Schéma tactique vectoriel de la boucle Minage → Raffinage → Vente.
+ */
+---
+
+<figure class="hud-diagram" aria-label="Schéma tactique de la chaîne Minage, Raffinage et Vente en Alpha 5.0">
+  <svg viewBox="0 0 860 220" role="img" aria-labelledby="mining-diag-title" xmlns="http://www.w3.org/2000/svg">
+    <title id="mining-diag-title">Chaîne complète du minage Star Citizen : Scan 45°, Fracture totale, Tri Qualité T0, Raffinerie Dinyx et Revente Marché Libre</title>
+    <defs>
+      <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E5BE53" />
+      </marker>
+      <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+      </marker>
+    </defs>
+
+    <!-- Étape 1 -->
+    <rect x="12" y="34" width="145" height="118" rx="10" fill="#090E17" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.4" />
+    <text x="84" y="58" text-anchor="middle" fill="#38BDF8" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">01 · SCAN [V]</text>
+    <text x="84" y="82" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-display)" font-size="18" font-weight="700">CÔNE 45°</text>
+    <text x="84" y="106" text-anchor="middle" fill="#CBD5E1" font-family="var(--hud-font-sans)" font-size="11">Signature RS</text>
+    <text x="84" y="124" text-anchor="middle" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="10">Riccite: 3385</text>
+
+    <line x1="158" y1="93" x2="184" y2="93" stroke="#E5BE53" stroke-width="2" marker-end="url(#arr-gold)" />
+
+    <!-- Étape 2 -->
+    <rect x="188" y="34" width="150" height="118" rx="10" fill="#090E17" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.4" />
+    <text x="263" y="58" text-anchor="middle" fill="#F59E0B" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">02 · FRACTURE</text>
+    <text x="263" y="82" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-display)" font-size="18" font-weight="700">TOUT CASSER</text>
+    <text x="263" y="106" text-anchor="middle" fill="#CBD5E1" font-family="var(--hud-font-sans)" font-size="11">Avant d'aspirer</text>
+    <text x="263" y="124" text-anchor="middle" fill="#FCA5A5" font-family="var(--hud-font-mono)" font-size="9.5">Chrono Quantainium</text>
+
+    <line x1="339" y1="93" x2="365" y2="93" stroke="#E5BE53" stroke-width="2" marker-end="url(#arr-gold)" />
+
+    <!-- Étape 3 -->
+    <rect x="369" y="34" width="150" height="118" rx="10" fill="#090E17" stroke="#E5BE53" stroke-opacity="0.65" stroke-width="1.4" />
+    <text x="444" y="58" text-anchor="middle" fill="#E5BE53" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">03 · TRI &amp; EXTRACTION</text>
+    <text x="444" y="82" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-display)" font-size="18" font-weight="700">PURETÉ &amp; T0</text>
+    <text x="444" y="106" text-anchor="middle" fill="#CBD5E1" font-family="var(--hud-font-sans)" font-size="11">Ignorer l'inerte</text>
+    <text x="444" y="124" text-anchor="middle" fill="#F4D374" font-family="var(--hud-font-mono)" font-size="10">Qualité &gt;750 / 900+</text>
+
+    <line x1="520" y1="93" x2="546" y2="93" stroke="#E5BE53" stroke-width="2" marker-end="url(#arr-gold)" />
+
+    <!-- Étape 4 -->
+    <rect x="550" y="34" width="142" height="118" rx="10" fill="#090E17" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.4" />
+    <text x="621" y="58" text-anchor="middle" fill="#38BDF8" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">04 · RAFFINERIE</text>
+    <text x="621" y="82" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-display)" font-size="18" font-weight="700">DINYX / FERRON</text>
+    <text x="621" y="106" text-anchor="middle" fill="#CBD5E1" font-family="var(--hud-font-sans)" font-size="11">Rendement max</text>
+    <text x="621" y="124" text-anchor="middle" fill="#94A3B8" font-family="var(--hud-font-mono)" font-size="10">Stanton / Pyro / Nyx</text>
+
+    <line x1="693" y1="93" x2="719" y2="93" stroke="#10B981" stroke-width="2" marker-end="url(#arr-emerald)" />
+
+    <!-- Étape 5 -->
+    <rect x="723" y="34" width="125" height="118" rx="10" fill="#0A1A17" stroke="#10B981" stroke-opacity="0.8" stroke-width="1.6" />
+    <text x="785" y="58" text-anchor="middle" fill="#34D399" font-family="var(--hud-font-mono)" font-size="10" font-weight="700">05 · VENTE</text>
+    <text x="785" y="82" text-anchor="middle" fill="#FFFFFF" font-family="var(--hud-font-display)" font-size="18" font-weight="700">MARCHÉ LIBRE</text>
+    <text x="785" y="106" text-anchor="middle" fill="#34D399" font-family="var(--hud-font-sans)" font-size="11">2× à 4× vs Shubin</text>
+    <text x="785" y="124" text-anchor="middle" fill="#CBD5E1" font-family="var(--hud-font-mono)" font-size="9.5">ou Craft T0</text>
+
+    <!-- Bandeau bas -->
+    <rect x="12" y="172" width="836" height="34" rx="8" fill="#101725" stroke="rgba(255,255,255,0.08)" />
+    <text x="430" y="193" text-anchor="middle" fill="#E5BE53" font-family="var(--hud-font-mono)" font-size="11" font-weight="600">
+      ASTUCE 5.0 : NE LIVRE JAMAIS QUANTAINIUM, STILERON, SAVRILIUM OU RICCITE SUR LES CONTRATS SHUBIN
+    </text>
+  </svg>
+  <figcaption class="hud-diagram__caption">BOUCLE INDUSTRIELLE MINAGE → RAFFINAGE · ALPHA 5.0 LIVE</figcaption>
+</figure>

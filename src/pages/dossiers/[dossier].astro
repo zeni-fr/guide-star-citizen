@@ -1,0 +1,228 @@
+---
+import { getCollection } from 'astro:content';
+import MobiGlasLayout from '../../layouts/MobiGlasLayout.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
+import { GUIDE_SECTIONS, type GuideSection } from '../../data/navigation';
+import { withBase, pad2, canonicalUrl } from '../../utils/url';
+
+export async function getStaticPaths() {
+  return GUIDE_SECTIONS.map((sec) => ({
+    params: { dossier: sec.hubSlug },
+    props: { section: sec },
+  }));
+}
+
+interface Props {
+  section: GuideSection;
+}
+
+const { section } = Astro.props;
+const docs = await getCollection('docs');
+const docMap = new Map(docs.map((d) => [d.id, d]));
+
+const secIndex = GUIDE_SECTIONS.findIndex((s) => s.id === section.id);
+const prevSection = secIndex > 0 ? GUIDE_SECTIONS[secIndex - 1] : null;
+const nextSection =
+  secIndex >= 0 && secIndex < GUIDE_SECTIONS.length - 1 ? GUIDE_SECTIONS[secIndex + 1] : null;
+
+const pageCanonical = canonicalUrl(`/dossiers/${section.hubSlug}/`, Astro.site);
+const homeCanonical = canonicalUrl('/', Astro.site);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Dossier ${section.code} — ${section.title} | Guide Star Citizen`,
+    description: section.description,
+    url: pageCanonical,
+    inLanguage: 'fr-FR',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: section.pages.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: p.title,
+        url: canonicalUrl(`/${p.slug}/`, Astro.site),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: homeCanonical },
+      { '@type': 'ListItem', position: 2, name: `${section.code}. ${section.title}`, item: pageCanonical },
+    ],
+  },
+];
+---
+
+<MobiGlasLayout
+  title={`Dossier ${section.code} : ${section.title}`}
+  description={section.description}
+  theme={section.theme}
+  sectionId={section.id}
+  ogImage={section.banner ?? '/images/hero-stanton-orison.webp'}
+  ogImageAlt={section.bannerAlt ?? section.title}
+  jsonLd={jsonLd}
+>
+  <header
+    data-hud-theme={section.theme}
+    class="relative overflow-hidden rounded-[14px] bg-[#101725] border border-white/[0.08] mb-7 min-h-[210px] sm:min-h-[270px] flex items-end shadow-[0_14px_38px_rgba(0,0,0,0.38)]"
+  >
+    {section.banner && (
+      <img
+        src={withBase(section.banner)}
+        alt={section.bannerAlt ?? section.title}
+        width="1600"
+        height="640"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+      />
+    )}
+    <div class="absolute inset-0 bg-gradient-to-t from-[#090E17] via-[#090E17]/65 to-transparent" aria-hidden="true" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#090E17]/92 via-[#090E17]/40 to-transparent" aria-hidden="true" />
+
+    <div class="relative z-10 w-full p-5 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 mb-2.5">
+        <span class="inline-flex items-center gap-1.5 font-[var(--hud-font-sans)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--hud-accent-text,var(--hud-accent))]">
+          <SectionIcon section={section.id} class="w-4 h-4 shrink-0" />
+          <span>DOSSIER {section.code} &bull; {section.pages.length} FICHES</span>
+        </span>
+        <span
+          id="hub-progress-badge"
+          data-hub-slugs={JSON.stringify(section.pages.map((p) => p.slug))}
+          class="px-2.5 py-0.5 rounded-md bg-[#090E17]/85 border border-[var(--hud-border-strong,var(--hud-accent))] font-[var(--hud-font-mono)] text-[10px] uppercase tracking-wider text-[var(--hud-accent-text,var(--hud-accent))]"
+        >
+          0 / {section.pages.length} MAÎTRISÉES
+        </span>
+      </div>
+
+      <h1 class="font-[var(--hud-font-display)] text-3xl sm:text-5xl font-bold uppercase tracking-[0.02em] text-white leading-[1.04] m-0">
+        {section.title}
+      </h1>
+      <p class="mt-2.5 max-w-3xl text-sm sm:text-base text-[#CBD5E1] leading-relaxed m-0">
+        {section.description}
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a href={withBase(`/${section.pages[0].slug}/`)} class="hud-btn hud-btn--primary min-h-[44px] text-xs">
+          <span>Commencer par la fiche 01 : {section.pages[0].title}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section
+    aria-label={`Fiches du dossier ${section.title}`}
+    data-hud-theme={section.theme}
+    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+  >
+    {section.pages.map((page, idx) => {
+      const doc = docMap.get(page.slug);
+      const desc = doc?.data.description ?? '';
+      const diff = doc?.data.difficulty ?? 'Guide';
+      return (
+        <a
+          href={withBase(`/${page.slug}/`)}
+          data-hub-card={page.slug}
+          data-hud-theme={page.theme}
+          class="group rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong,var(--hud-accent))] hover:bg-[#151F32] p-5 min-h-[44px] flex flex-col justify-between gap-3 no-underline transition-all duration-200 hover:-translate-y-0.5 shadow-[0_12px_30px_rgba(0,0,0,0.3)]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-[var(--hud-font-mono)] text-[11px] font-bold tracking-wider uppercase text-[var(--hud-accent-text,var(--hud-accent))]">
+                ÉTAPE {pad2(idx + 1)} &bull; {diff}
+              </span>
+              <span
+                data-hub-done
+                hidden
+                class="px-2 py-0.5 rounded bg-[#10B981]/20 border border-[#10B981]/50 font-[var(--hud-font-mono)] text-[10px] font-bold text-[#34D399]"
+              >
+                ✓ MAÎTRISÉE
+              </span>
+            </div>
+            <h2 class="font-[var(--hud-font-display)] text-2xl font-bold uppercase tracking-[0.02em] text-white group-hover:text-[var(--hud-accent-text,var(--hud-accent))] m-0 leading-tight transition-colors">
+              {page.title}
+            </h2>
+            {desc && (
+              <p class="mt-2 text-[13.5px] text-[#CBD5E1] leading-relaxed m-0">
+                {desc}
+              </p>
+            )}
+          </div>
+          <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs font-[var(--hud-font-mono)] text-[#94A3B8] group-hover:text-white">
+            <span>Lire la fiche complète</span>
+            <span class="text-[var(--hud-accent)]" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  {(prevSection || nextSection) && (
+    <nav
+      aria-label="Navigation entre dossiers"
+      data-hud-theme={section.theme}
+      class="mt-10 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4"
+    >
+      <div>
+        {prevSection && (
+          <a
+            href={withBase(`/dossiers/${prevSection.hubSlug}/`)}
+            data-hud-theme={prevSection.theme}
+            class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong,var(--hud-accent))] p-4 min-h-[44px] flex flex-col gap-1 hover:bg-[#151F32] transition-all no-underline"
+          >
+            <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[#8E9BB0]">
+              &larr; Dossier précédent
+            </span>
+            <span class="font-[var(--hud-font-display)] font-bold text-lg uppercase tracking-wider text-white">
+              {prevSection.code}. {prevSection.title}
+            </span>
+          </a>
+        )}
+      </div>
+      <div class="sm:text-right">
+        {nextSection && (
+          <a
+            href={withBase(`/dossiers/${nextSection.hubSlug}/`)}
+            data-hud-theme={nextSection.theme}
+            class="rounded-[14px] bg-[#101725] border border-white/[0.08] hover:border-[var(--hud-border-strong,var(--hud-accent))] p-4 min-h-[44px] flex flex-col gap-1 sm:items-end hover:bg-[#151F32] transition-all no-underline"
+          >
+            <span class="font-[var(--hud-font-mono)] text-[11px] uppercase tracking-wider text-[var(--hud-accent-text,var(--hud-accent))]">
+              Dossier suivant &rarr;
+            </span>
+            <span class="font-[var(--hud-font-display)] font-bold text-lg uppercase tracking-wider text-white">
+              {nextSection.code}. {nextSection.title}
+            </span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+</MobiGlasLayout>
+
+<script>
+  const badge = document.getElementById('hub-progress-badge');
+  if (badge) {
+    let mastered = new Set<string>();
+    try {
+      const raw = localStorage.getItem('sc-guide-mastered-v1');
+      if (raw) mastered = new Set(JSON.parse(raw));
+    } catch {}
+    let slugs: string[] = [];
+    try {
+      slugs = JSON.parse(badge.dataset.hubSlugs || '[]');
+    } catch {}
+    const doneCount = slugs.filter((s) => mastered.has(s)).length;
+    badge.textContent = `${doneCount} / ${slugs.length} MAÎTRISÉES`;
+    document.querySelectorAll<HTMLElement>('[data-hub-card]').forEach((card) => {
+      const slug = card.dataset.hubCard || '';
+      const tag = card.querySelector<HTMLElement>('[data-hub-done]');
+      if (tag) tag.hidden = !mastered.has(slug);
+    });
+  }
+</script>

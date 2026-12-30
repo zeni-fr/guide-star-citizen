@@ -1,0 +1,289 @@
+---
+title: "Bases du Dogfight"
+description: "Domine le combat spatial en Alpha 5.0 LIVE : Master Modes (SCM/NAV), Armure T0, méta hybride énergie-balistique, Lead vs Lag Pip et protocole d'évasion."
+section: "05-combat-loi"
+theme: "red"
+order: 1
+status: "complete"
+difficulty: "Intermédiaire"
+readingTime: "3 min"
+banner: "/images/banner-combat.webp"
+bannerAlt: "Chasseurs engagés dans un dogfight spatial intense dans Star Citizen"
+tldr:
+  goal: "Survivre et percer les coques en Alpha 5.0 en combinant discipline SCM, armement hybride contre l'Armure T0 et bon choix de réticule."
+  keyAction: "Fais tomber les boucliers et décape l'armure à l'énergie (×1,4), puis finis les composants internes en balistique haute alpha avec le Lag Pip."
+  avoid: "Jouer en 100 % balistique (ne vide jamais un bouclier à 0 %) ou passer en NAV devant un ennemi (boucliers instantanément à zéro)."
+externalTools:
+  - name: "Erkul DPS Calculator"
+    url: "https://erkul.games/calculator"
+    tag: "LOADOUTS & DPS"
+    desc: "Assembler un build hybride aux vélocités alignées et trouver où acheter chaque arme."
+    accent: "red"
+  - name: "SPViewer"
+    url: "https://www.spviewer.eu/"
+    tag: "STATS ARMURE T0"
+    desc: "Comparer la maniabilité, les seuils de déflexion et les courbes d'accélération des chasseurs."
+    accent: "amber"
+  - name: "Cornerstone Finder"
+    url: "https://finder.cstone.space/"
+    tag: "FLIGHT SUITS"
+    desc: "Trouver les flight suits et boutiques d'armement spatial dans Stanton, Pyro et Nyx."
+    accent: "cyan"
+  - name: "UEX Corp"
+    url: "https://uexcorp.space/"
+    tag: "PRIX CHASSEURS"
+    desc: "Consulter les prix en aUEC des chasseurs légers, moyens et lourds en jeu."
+    accent: "emerald"
+---
+
+import HudBadge from '../../../components/HudBadge.astro';
+import VisualCard from '../../../components/VisualCard.astro';
+import ProfileSwitcher from '../../../components/ProfileSwitcher.astro';
+import HudAccordion from '../../../components/HudAccordion.astro';
+import Keybind from '../../../components/Keybind.astro';
+import Checklist from '../../../components/Checklist.astro';
+
+<div class="hud-badge-row">
+  <HudBadge type="info" label="ALPHA 5.0 LIVE" />
+  <HudBadge type="warn" label="MASTER MODES" />
+  <HudBadge type="danger" label="ARMURE T0" />
+  <HudBadge type="info" label="MÉTA HYBRIDE" />
+</div>
+
+En **Alpha 5.0 LIVE**, trois règles dictent chaque duel : **Master Modes (`SCM` ↔ `NAV`)** reste le modèle de vol actif, le blindage fonctionne en **Armure T0** (qui défléchit totalement les petits calibres) et les duels entre chasseurs légers sont plus rapides tandis que les coques lourdes encaissent bien davantage.
+
+| Type d'armement / Visée | Rôle en Alpha 5.0 | Exemples clés | Erreur à éviter |
+| :--- | :--- | :--- | :--- |
+| **Armes Énergie** | Tomber les boucliers + décaper l'Armure T0 (`×1,4`) | *CF-337 Panther*, *Attrition*, *NDB-30* (loot) | Ne pas aligner la vélocité des projectiles |
+| **Armes Balistiques** | Finir les composants internes haute alpha | Canons *M5A / M7A*, *Deadbolt* | Jouer 100 % balistique (ne vide jamais un bouclier à 0 %) |
+| **Lead Pip** *(défaut)* | Suivre un chasseur léger très agile | Point d'anticipation devant la cible | Mélanger armes rapides et lentes (*pip spread*) |
+| **Lag Pip + Sub-Target (`R`)** | Sniper Power Plant &amp; moteurs de grosses coques | À mapper dans *Keybindings* + `RMB` | Oublier de rebasculer contre des cibles agiles |
+
+---
+
+## 1. Les 3 piliers du combat spatial 5.0
+
+Clique sur le pilier que tu veux maîtriser en priorité :
+
+<ProfileSwitcher
+  id="dogfight-role-selector"
+  label="Quel pilier du dogfight veux-tu explorer ?"
+  options={[
+    {
+      id: "modes",
+      eyebrow: "PILOTAGE // [B] & [C]",
+      label: "Master Modes (SCM vs NAV)",
+      hint: "Boucliers actifs en SCM, zéro bouclier en NAV.",
+      accent: "red",
+    },
+    {
+      id: "armure",
+      eyebrow: "ARMURE T0 // HYBRIDE",
+      label: "Méta Énergie + Balistique",
+      hint: "Pourquoi le 100 % balistique est un piège en 5.0.",
+      accent: "amber",
+    },
+    {
+      id: "reticule",
+      eyebrow: "PRÉCISION // [R] & [RMB]",
+      label: "Lead Pip vs Lag Pip",
+      hint: "Suivre un chasseur agile ou sniper un Power Plant.",
+      accent: "cyan",
+    },
+  ]}
+>
+  {/* PANNEAU MASTER MODES */}
+  <div data-switcher-panel="modes">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="SCM — Mode Engagement"
+        subtitle="BOUCLIERS & ARMES ON · VOL DÉCOUPLÉ [C]"
+        image="/images/img-gladius.webp"
+        imageAlt="Aegis Gladius en manœuvre de dogfight en mode SCM"
+        verdict="COMBAT ACTIF"
+        verdictTone="emerald"
+      >
+        <ul>
+          <li><strong>Vol découplé (<Keybind keys={["C"]} />) :</strong> conserve ton vecteur pour orbiter autour de ta cible (désactive le <em>Cruise Mode</em>).</li>
+          <li><strong>Tolérance G-LOC :</strong> dépend directement de ta <strong>flight suit</strong> équipée !</li>
+          <li><strong>Bascule 5.0 :</strong> le changement d'opérateur (<Keybind keys={["B"]} />) s'exécute désormais <strong>au relâchement de la touche</strong>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="NAV — Mode Transit"
+        subtitle="BOUCLIERS À 0 % · QUANTUM TRAVEL"
+        image="/images/img-arrow.webp"
+        imageAlt="Anvil Arrow accélérant en transit spatial"
+        verdict="EXPOSITION MAX"
+        verdictTone="red"
+      >
+        <ul>
+          <li><strong>Dès que tu passes en NAV :</strong> tes boucliers tombent à <code>0 %</code> et tes armes se coupent instantanément.</li>
+          <li><strong>Anticipe le retour SCM :</strong> le délai de recharge des boucliers après chute a été allongé de <code>×1,4</code> en 5.0.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU ARMURE T0 */}
+  <div data-switcher-panel="armure" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="1. Énergie : Boucliers & Décapage"
+        subtitle="CF-337 · ATTRITION · NDB-30 · YENG'TU"
+        image="/images/img-f8c.webp"
+        imageAlt="Anvil F8C Lightning ouvrant le feu à l'armement énergie"
+        verdict="×1,4 ARMURE"
+        verdictTone="cyan"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Indispensable en 5.0 :</strong> l'énergie fait tomber les boucliers et inflige <code>×1,4</code> dégâts à l'armure T0 pour ouvrir le cône de pénétration.</li>
+          <li><strong>Hit Markers :</strong> surveille les marqueurs visuels (bouclier, armure, pénétration, composant) et ta réserve d'armure sur l'<em>Engineering MFD</em>.</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="2. Balistique : Finition Composants"
+        subtitle="CANONS SÉRIE M (M5A/M7A) & DEADBOLT"
+        image="/images/img-corsair.webp"
+        imageAlt="Drake Corsair équipé de canons lourds"
+        verdict="HAUTE ALPHA"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Piège 100 % balistique :</strong> la balistique seule ne vide <em>jamais</em> un bouclier à <code>0 %</code> (maintient ~50 % de mitigation).</li>
+          <li><strong>Franchir la déflexion :</strong> les seuils ayant monté (<code>+60 %</code> bal. / <code>+80 %</code> én.), privilégie les canons lourds à forte alpha sur grosses coques (gatlings AD4B/AD5B bridées).</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+
+  {/* PANNEAU RETICULES */}
+  <div data-switcher-panel="reticule" hidden="until-found">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <VisualCard
+        title="Lead Pip (Par défaut)"
+        subtitle="POINT D'ANTICIPATION DEVANT LA CIBLE"
+        image="/images/img-sabre.webp"
+        imageAlt="Aegis Sabre poursuivant un chasseur agile"
+        verdict="CHASSEURS AGILES"
+        verdictTone="emerald"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>Idéal contre chasseurs légers :</strong> tu lis instantanément leurs esquives et trajectoires.</li>
+          <li><strong>Évite le pip spread :</strong> ne mélange pas dans le même groupe des armes aux vélocités trop différentes (vérifie sur <strong>Erkul</strong>).</li>
+        </ul>
+      </VisualCard>
+
+      <VisualCard
+        title="Lag Pip + Sub-Targeting"
+        subtitle="SNIPING MOTEURS & POWER PLANT"
+        image="/images/img-constellation.webp"
+        imageAlt="Visée précise sur les sous-systèmes d'une grande coque"
+        verdict="GROSSES COQUES"
+        verdictTone="amber"
+        lowPriority={true}
+      >
+        <ul>
+          <li><strong>À mapper soi-même :</strong> assigne <code>Switch Flight Lead / Lag Reticle</code> dans <em>Options &gt; Keybindings</em>.</li>
+          <li><strong>Combo chirurgical :</strong> combine <strong>Precision Targeting</strong> (<Keybind keys={["RMB"]} />) et <strong>Sub-Target</strong> (<Keybind keys={["R"]} />) pour détruire Power Plant et propulseurs.</li>
+        </ul>
+      </VisualCard>
+    </div>
+  </div>
+</ProfileSwitcher>
+
+---
+
+## 2. Protocole d'évasion d'urgence (SCM → NAV)
+
+Si le duel tourne mal, n'attends pas que tes boucliers cèdent — applique cette séquence en 4 réflexes :
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+  <VisualCard
+    step="ÉTAPE 01"
+    title="Casse la ligne de mire en Découplé"
+    subtitle="TOUCHE [C] · AVANT BOUCLIERS À 0 %"
+    image="/images/img-f7a.webp"
+    imageAlt="Anvil F7A Hornet effectuant une manœuvre d'esquive en vol découplé"
+    verdict="ANTICIPATION"
+    verdictTone="cyan"
+  >
+    Passe en vol découplé (<Keybind keys={["C"]} />) et utilise un astéroïde ou un strafe violent pour briser la ligne de mire <strong>avant</strong> que tes boucliers ne tombent à zéro.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 02"
+    title="Sature en Decoys & Noise"
+    subtitle="[H] DECOYS · [J] NOISE"
+    image="/images/img-hornet-mk2.webp"
+    imageAlt="Hornet Mk II déployant ses contre-mesures en combat"
+    verdict="BROUILLAGE"
+    verdictTone="amber"
+  >
+    Largues une salve de <strong>Decoys</strong> (<Keybind keys={["H"]} />) et pose un nuage <strong>Noise</strong> (<Keybind keys={["J"]} />) pour casser le verrouillage radar ennemi pendant ta manœuvre.
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 03"
+    title="Pips Moteurs, Boost & Transition NAV"
+    subtitle="[F6] HOLD · [L-SHIFT] · [B] HOLD"
+    image="/images/img-scorpius.webp"
+    imageAlt="Postcombustion engagée pour accélérer hors de portée"
+    verdict="ACCÉLÉRATION"
+    verdictTone="red"
+  >
+    Transfère tes pips aux propulseurs (maintien <Keybind keys={["F6"]} />), enclenche le <strong>Boost</strong> (<Keybind keys={["L-Shift"]} />) et bascule en <strong>NAV Mode</strong> (<Keybind keys={["B"]} /> au relâchement).
+  </VisualCard>
+
+  <VisualCard
+    step="ÉTAPE 04"
+    title="Saut Quantum vers balise OM"
+    subtitle="[LMB] MAINTENU · HORS DAMPENER"
+    image="/images/img-vanguard.webp"
+    imageAlt="Aegis Vanguard préparant sa sortie de combat en saut Quantum"
+    verdict="SAUVÉ"
+    verdictTone="emerald"
+  >
+    Calibre immédiatement une balise orbitale (OM) ou une station et saute (<Keybind keys={["LMB"]} /> maintenu) dès que tu es hors de portée d'un éventuel <em>Quantum Dampener</em>.
+  </VisualCard>
+</div>
+
+---
+
+## 3. Raccourcis Dogfight & armement clé Alpha 5.0
+
+<HudAccordion title="Raccourcis clavier essentiels (Alpha 5.0 LIVE)" tag="KEYBINDS" tone="red">
+  <ul>
+    <li><strong>Vol &amp; Modes :</strong> <Keybind keys={["R-Alt", "R"]} /> (Flight Ready — <code>U</code> seul n'allume plus les moteurs), <Keybind keys={["B"]} /> (SCM ↔ NAV), <Keybind keys={["C"]} /> (Découplé), <Keybind keys={["L-Shift"]} /> (Boost), <Keybind keys={["X"]} /> (Spacebrake), <Keybind keys={["L-Alt", "Molette"]} /> (Speed Limiter).</li>
+    <li><strong>Ciblage :</strong> <Keybind keys={["T"]} /> (Verrouiller / hold Auto-Target), <Keybind keys={["4"]} /> / <Keybind keys={["5"]} /> (Cycler Attaquant / Hostile), <Keybind keys={["L-Alt", "1/2/3"]} /> (Épingler), <Keybind keys={["G"]} /> (Gimbal), <Keybind keys={["RMB"]} /> (Precision Targeting), <Keybind keys={["R"]} /> (Sub-Target).</li>
+    <li><strong>Énergie &amp; Vision :</strong> <Keybind keys={["F5"]} /> / <Keybind keys={["F6"]} /> / <Keybind keys={["F7"]} /> / <Keybind keys={["F8"]} /> (Pips Armes / Propulseurs / Boucliers / Reset — hold pour Max), <Keybind keys={["R-Alt", "L"]} /> (Vision nocturne LAMP).</li>
+  </ul>
+</HudAccordion>
+
+<HudAccordion title="Quelles armes S3–S5 choisir en 5.0 ?" tag="ARMEMENT" tone="amber">
+  <ul>
+    <li><strong>S3 Énergie :</strong> <em>CF-337 Panther</em> (polyvalent haute vélocité), <em>Attrition</em> (pression cibles plus lentes), <em>NDB-30</em> (plus haut burst DPS, <strong>loot uniquement</strong>), <em>Yeng'tu</em> (économe en pips).</li>
+    <li><strong>S4–S5+ Balistique :</strong> privilégie les canons <strong>M5A / M7A</strong> ou <strong>Deadbolt</strong> pour percer les seuils de déflexion des coques lourdes. Compare toutes les vélocités sur <strong>Erkul</strong> dans le rail de droite !</li>
+  </ul>
+</HudAccordion>
+
+---
+
+## 4. Checklist Préparation Dogfight
+
+<Checklist
+  id="checklist-combat-dogfight"
+  title="Checklist Préparation Dogfight 5.0"
+  items={[
+    "Flight suit équipée pour la tolérance G-Force souhaitée (G-LOC lié à la combinaison)",
+    "Loadout hybride vérifié sur Erkul (énergie + balistique haute alpha aux vélocités alignées)",
+    "Touche Switch Flight Lead / Lag Reticle mappée dans Options > Keybindings",
+    "Pips réglés (F5/F6/F7) et mode SCM actif avant l'entrée en zone hostile",
+    "Jauge d'armure T0 surveillée sur l'Engineering MFD et balise OM prête en cas de repli"
+  ]}
+/>

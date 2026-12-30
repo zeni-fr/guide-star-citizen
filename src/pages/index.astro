@@ -1,12 +1,68 @@
 ---
 import { getEntry, render } from 'astro:content';
 import MobiGlasLayout from '../layouts/MobiGlasLayout.astro';
+import { canonicalUrl } from '../utils/url';
 
 const entry = await getEntry('docs', 'index');
 if (!entry) {
   throw new Error('Fichier src/content/docs/index.mdx introuvable.');
 }
 const { Content } = await render(entry);
+
+const homeUrl = canonicalUrl('/', Astro.site);
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Compagnon Star Citizen',
+    url: homeUrl,
+    inLanguage: 'fr-FR',
+    description: entry.data.description,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${canonicalUrl('/recherche/', Astro.site)}?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Peut-on jouer à Star Citizen en français\u00A0?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Oui. La communauté francophone (Circus PES / SCEFRA) maintient un fichier global.ini officiellement supporté par CIG qui traduit menus, contrats, bornes ASOP et inventaires en 2 minutes sans aucun risque de bannissement.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Quel Starter Pack choisir pour débuter sur Star Citizen\u00A0?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Un Game Package de base (~45–60 €) suffit pour accéder à 100 % du contenu. L’Aegis Avenger Titan est le meilleur choix polyvalent, mais même un pack minimal permet de louer des vaisseaux métiers (Golem, Prospector, RAFT) en aUEC dès le Jour 1.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Quelle ville de départ choisir dans Star Citizen Alpha 5.0\u00A0?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Lorville (Hurston) ou New Babbage (microTech) dans le système Stanton sont les meilleurs choix débutants. Décolle ensuite vers la station orbitale au-dessus (Everus Harbor ou Port Tressler) pour y transférer ton imprint médical.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Comment gagner vite des aUEC sans capital de départ\u00A0?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Complète le tutoriel (+45 000 aUEC), enchaîne le contrat Ling Family (476 500 aUEC pour 9 SCU), puis utilise la location 24h (RAFT, Freelancer MAX, Prospector ou Golem) pour monter Red Wind Linehaul ou le minage.',
+        },
+      },
+    ],
+  },
+];
 ---
 
 <MobiGlasLayout
@@ -14,6 +70,9 @@ const { Content } = await render(entry);
   description={entry.data.description}
   theme={entry.data.theme}
   isHome={true}
+  ogImage="/images/hero-stanton-orison.webp"
+  ogImageAlt="Compagnon Star Citizen — Guide francophone complet Alpha 5.0 LIVE"
+  jsonLd={homeSchemas}
 >
   <Content />
 </MobiGlasLayout>
